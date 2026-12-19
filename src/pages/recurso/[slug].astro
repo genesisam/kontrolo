@@ -1,7 +1,7 @@
 ---
-import MainLayout from '../../layouts/MainLayout.astro';
+import V2Layout from '../../layouts/V2Layout.astro';
 import { sanityClient } from "sanity:client";
-import OptimizedImage from '../../components/OptimizedImage.astro';
+import Faq from '../../components/v2/Faq.astro';
 
 import UvtCalculator from '../../components/resources/tools/UvtCalculator';
 import EmployeeCostCalculator from '../../components/resources/tools/EmployeeCostCalculator';
@@ -72,21 +72,19 @@ if (['calculator', 'ai-tool'].includes(resource.resourceType)) {
   });
 }
 
-// 2. FAQ Schema para Fragmentos Destacados en Google
-if (resource.faqs && resource.faqs.length > 0) {
-  schemas.push({
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": resource.faqs.map((faq: any) => ({
-      "@type": "Question",
-      "name": faq.question,
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": typeof faq.answer === 'string' ? faq.answer : faq.answer?.map((block: any) => block.children?.map((child: any) => child.text).join('')).join('\\n')
-      }
-    }))
-  });
-}
+// 2. FAQPage: lo emite el componente Faq (evita duplicar el JSON-LD)
+const faqItems = (resource.faqs || []).map((faq: any) => ({
+  q: faq.question,
+  a: typeof faq.answer === 'string' ? faq.answer : (faq.answer?.map((block: any) => block.children?.map((child: any) => child.text).join('')).join('\n') || ''),
+}));
+
+const typeLabels: Record<string, string> = { calculator: 'Calculadora', 'ai-tool': 'Herramienta IA', template: 'Plantilla', video: 'Video', guide: 'Guía' };
+const typeLabel = typeLabels[resource.resourceType] || 'Recurso';
+const fileUrl = resource.fileUrl || resource.fileAttachment?.asset?.url || '#';
+const hasVisual = resource.resourceType === 'template'
+  || (resource.resourceType === 'video' && resource.videoUrl)
+  || (['calculator', 'ai-tool', 'guide'].includes(resource.resourceType) && resource.imageUrl);
+const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 
 // Use SEO from Sanity or fallback
 const seoData = {
@@ -98,140 +96,82 @@ const seoData = {
 };
 ---
 
-<MainLayout seo={seoData}>
-  <div class="page-wrap">
-    
-    {/* HERO CONDICIONAL SEGÚN TIPO */}
-    <section class="section recurso-hero-section">
-      <div class="container w-container">
-        <div style="display: flex; gap: 60px; align-items: center; flex-wrap: wrap;">
-          
-          <div style="flex: 1; min-width: 300px;">
-            <div class="subtitle">
-              {resource.category || 'Recurso'} • {resource.resourceType || 'SIN TIPO'}
-            </div>
-            <h1 class="title-heading" style="font-size: 48px; line-height: 1.1; margin-bottom: 24px;">{resource.title}</h1>
-            <p class="title-paragraph black" style="font-size: 18px; margin-bottom: 32px; color: var(--color-gray-500);">{resource.description}</p>
-          </div>
-          
-          {resource.resourceType === 'template' && (
-            <div class="template-download-card">
-              <h3 style="font-size: 24px; margin-bottom: 16px;">Descargar Material</h3>
-              <p style="color: var(--color-gray-800); margin-bottom: 24px;">Acceso instantáneo gratuito.</p>
-              <a href={resource.fileUrl || '#'} download class="primary-button w-button" style="width: 100%; justify-content: center;">Descargar Ahora</a>
-            </div>
-          )}
+<V2Layout seo={seoData}>
+  <section class={`k-hero${hasVisual ? '' : ' k-hero--center'}`} style="--c:var(--blue)">
+    <div class="k-hero-in">
+      <div class="k-hero-copy">
+        <nav class="k-crumbs" aria-label="Migas de pan">
+          <a href="/recursos">Recursos</a><span aria-hidden="true">/</span><span aria-current="page">{typeLabel}</span>
+        </nav>
+        <span class="k-eyebrow"><i class="dot" style="--c:var(--blue)"></i>{resource.category || 'Recurso'} · {typeLabel}</span>
+        <h1 class="split" data-split>{resource.title}</h1>
+        <p class="k-lead rv">{resource.description}</p>
+      </div>
 
-          {resource.resourceType === 'video' && resource.videoUrl && (
-            <div style="flex: 1; min-width: 300px;">
-               <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 24px; box-shadow: 0 20px 40px rgba(0,0,0,0.1);">
-                <iframe src={resource.videoUrl} style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;" frameborder="0" allow="autoplay; fullscreen" allowfullscreen></iframe>
-              </div>
-            </div>
-          )}
-
-          {['calculator', 'ai-tool', 'guide'].includes(resource.resourceType) && resource.imageUrl && (
-            <div style="flex: 1; min-width: 300px;">
-               <OptimizedImage src={resource.imageUrl} alt={resource.title} style="width: 100%; border-radius: 24px; box-shadow: 0 20px 40px rgba(0,0,0,0.1);" />
-            </div>
-          )}
-
+      {resource.resourceType === 'template' && (
+        <div class="k-card rv rs-download">
+          <h2>Descargar material</h2>
+          <p>Acceso instantáneo gratuito.</p>
+          <a href={fileUrl} download class="btn btn-blue">Descargar ahora <span class="arr" set:html={arrow} /></a>
         </div>
+      )}
+
+      {resource.resourceType === 'video' && resource.videoUrl && (
+        <div class="rs-video rv">
+          <iframe src={resource.videoUrl} title={resource.title} frameborder="0" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe>
+        </div>
+      )}
+
+      {['calculator', 'ai-tool', 'guide'].includes(resource.resourceType) && resource.imageUrl && (
+        <div class="k-art rv"><img class="k-art-photo" src={resource.imageUrl} alt={resource.title} /></div>
+      )}
+    </div>
+  </section>
+
+  {['calculator', 'ai-tool'].includes(resource.resourceType) && (
+    <section class="k-sec" style="padding-top:0" aria-label="Herramienta interactiva">
+      <div class="k-in tool-scope">
+        {resource.toolId === 'uvt-calculator' ? (
+          <UvtCalculator client:load />
+        ) : resource.toolId === 'employee-cost' ? (
+          <EmployeeCostCalculator client:load />
+        ) : resource.toolId === 'liquidation-calculator' ? (
+          <LaborSettlementCalculator client:load />
+        ) : resource.toolId === 'dian-interest' ? (
+          <DianInterestCalculator client:load />
+        ) : resource.toolId === 'contract-generator' ? (
+          <ContractGenerator client:load />
+        ) : resource.toolId === 'ciiu-search' ? (
+          <CiiuSearch client:load />
+        ) : (
+          <div class="k-card rs-fallback">
+            <h2>Herramienta en construcción</h2>
+            <p>Estamos afinando los detalles de esta herramienta. ¡Vuelve pronto!</p>
+          </div>
+        )}
+
+        <LeadMagnetCTA />
       </div>
     </section>
+  )}
 
-    {/* ZONA INTERACTIVA / TOOL MOUNT */}
-    {['calculator', 'ai-tool'].includes(resource.resourceType) && (
-      <section class="section" style="padding: 40px 0 80px; background: var(--color-gray-50);">
-        <div class="container w-container">
-          
-          {resource.toolId === 'uvt-calculator' ? (
-             <UvtCalculator client:load />
-          ) : resource.toolId === 'employee-cost' ? (
-             <EmployeeCostCalculator client:load />
-          ) : resource.toolId === 'liquidation-calculator' ? (
-             <LaborSettlementCalculator client:load />
-          ) : resource.toolId === 'dian-interest' ? (
-             <DianInterestCalculator client:load />
-          ) : resource.toolId === 'contract-generator' ? (
-             <ContractGenerator client:load />
-          ) : resource.toolId === 'ciiu-search' ? (
-             <CiiuSearch client:load />
-          ) : (
-            <div class="fallback-card">
-               <div style="text-align: center;">
-                 <h4 style="font-size: 24px; color: var(--color-dark); margin-bottom: 8px;">Herramienta en Construcción</h4>
-                 <p style="color: var(--color-gray-800);">Estamos afinando los detalles de esta herramienta. ¡Vuelve pronto!</p>
-               </div>
-            </div>
-          )}
-
-          {/* BANNER CRO: LLAMADO A LA ACCIÓN GLOBAL */}
-          <LeadMagnetCTA />
-          
-        </div>
-      </section>
-    )}
-
-    {/* FAQS */}
-    {resource.faqs && resource.faqs.length > 0 && (
-      <section class="section" style="padding: 80px 0; background: var(--color-white);">
-        <div class="container w-container">
-          <h2 style="font-size: 32px; margin-bottom: 40px; text-align: center;">Preguntas Frecuentes</h2>
-          <div style="max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px;">
-            {resource.faqs.map((faq: any) => (
-              <div style="border: 1px solid var(--color-gray-100); border-radius: 16px; padding: 24px;">
-                <h4 style="margin-top: 0; margin-bottom: 12px; font-size: 18px;">{faq.question}</h4>
-                <p style="margin: 0; color: var(--color-gray-500);">
-                  {typeof faq.answer === 'string' 
-                    ? faq.answer 
-                    : faq.answer?.map((block: any) => block.children?.map((child: any) => child.text).join('')).join('\n')}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-    )}
-
-  </div>
-  </div>
-</MainLayout>
+  {faqItems.length > 0 && <Faq items={faqItems} title="Preguntas frecuentes" note="Sobre esta herramienta" id="rfaq" glow={false} />}
+</V2Layout>
 
 <style>
-  .template-download-card {
-    flex: 1;
-    min-width: 300px;
-    max-width: 500px;
-    background: var(--color-gray-50);
-    padding: 40px;
-    border-radius: 24px;
-  }
-  .fallback-card {
-    background: var(--color-white);
-    border-radius: 24px;
-    padding: 40px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
-    min-height: 400px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border: 2px dashed var(--color-gray-300);
-  }
-
-  .recurso-hero-section {
-    padding-top: 140px;
-    padding-bottom: 60px;
-    background: var(--color-white);
-  }
-
-  @media (max-width: 767px) {
-    .template-download-card, .fallback-card {
-      padding: 24px;
-    }
-    .recurso-hero-section {
-      padding-top: 100px;
-      padding-bottom: 40px;
-    }
+  .rs-download{max-width:480px;justify-self:center;gap:16px}
+  .rs-download h2{font-size:26px}
+  .rs-download .btn{align-self:flex-start}
+  .rs-download .arr{width:16px;height:16px;display:inline-block}
+  .rs-video{position:relative;aspect-ratio:16/9;border-radius:var(--r-lg);overflow:hidden;box-shadow:0 30px 80px -30px rgba(0,25,56,.4)}
+  .rs-video iframe{position:absolute;inset:0;width:100%;height:100%}
+  .rs-fallback{min-height:320px;align-items:center;justify-content:center;text-align:center;border-style:dashed}
+  .rs-fallback h2{font-size:26px}
+  /* Las calculadoras (React) usan variables heredadas del sistema anterior: se mapean a los tokens v2 */
+  .tool-scope{
+    --color-primary:var(--blue);--color-dark:var(--navy);--color-white:#fff;
+    --color-gray-50:var(--paper);--color-gray-100:var(--line);--color-gray-200:var(--line);--color-gray-300:#c9d1de;
+    --color-gray-500:var(--mute);--color-gray-800:#3a4a66;--color-danger:#c53030;
+    font-family:var(--body);color:var(--navy)
   }
 </style>

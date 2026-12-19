@@ -1,0 +1,28 @@
+---
+// Testimonios: titular grande y columna de tarjetas que sube sola (pausa con el cursor).
+export interface Props {
+  title?: string;
+  quotes: { c: string; t: string; q: string; n: string }[];
+}
+const { title = 'Escucha a nuestros clientes', quotes } = Astro.props;
+const copies = quotes.length <= 3 ? 4 : 2;
+const initials = (n: string) => n.split(' ').filter(Boolean).map(s => s[0]).join('').slice(0, 2).toUpperCase();
+const hid = 'q-' + Math.random().toString(36).slice(2, 7);
+---
+{quotes.length > 0 && (
+<section class="voices" aria-labelledby={hid}>
+  <h2 id={hid} class="voices-h split" data-split>{title}</h2>
+  <div class="voices-col">
+    <div class="voices-track">
+      {Array.from({ length: copies }).map((_, copy) => quotes.map(q => (
+        <figure class="v" style={`--c:${q.c}`} aria-hidden={copy > 0 ? 'true' : undefined}>
+          <span class="v-bar" aria-hidden="true"><i></i><i></i><i></i></span>
+          <figcaption class="v-t">{q.t}</figcaption>
+          <blockquote>{q.q}</blockquote>
+          <footer><span class="av" aria-hidden="true">{initials(q.n)}</span>{q.n}</footer>
+        </figure>
+      )))}
+    </div>
+  </div>
+</section>
+)}

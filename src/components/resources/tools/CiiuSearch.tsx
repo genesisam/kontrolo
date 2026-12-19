@@ -64,7 +64,6 @@ export default function CiiuSearch() {
         
         {filteredCodes.length === 0 ? (
           <div style={{ textAlign: 'center', padding: '60px 0', color: 'var(--color-gray-500)' }}>
-            <div style={{ fontSize: '40px', marginBottom: '16px' }}>🔍</div>
             <p style={{ fontSize: '16px' }}>No encontramos ningún código CIIU que coincida con tu búsqueda.</p>
           </div>
         ) : (

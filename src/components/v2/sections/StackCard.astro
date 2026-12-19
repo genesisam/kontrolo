@@ -1,0 +1,50 @@
+---
+// Tarjeta apilada de la home (sección "Tres softwares"): texto a la izquierda y,
+// a la derecha, campo de color con una ventana del producto (slot) o una foto.
+import KMark from '../KMark.astro';
+import { I, swColor, type Sw } from '../icons';
+
+export interface Props {
+  i: number;
+  sw?: Sw;
+  color?: string;
+  who: string;
+  title: string;
+  text: string;
+  feats?: { icon: string; text: string }[];
+  impact?: string;
+  link?: { label: string; href: string };
+  app?: { title: string; place?: string };
+  photo?: string;
+}
+const { i, sw = 'pms', color, who, title, text, feats = [], impact, link, app, photo } = Astro.props;
+---
+<article class="card" style={`--c:${color ?? swColor[sw]};--i:${i}`}>
+  <div class="card-copy">
+    <span class="who"><span class="dot"></span>{who}</span>
+    <h3>{title}</h3>
+    <p>{text}</p>
+    {feats.length > 0 && (
+      <ul class="feats">
+        {feats.map(f => <li><span set:html={I(f.icon)} />{f.text}</li>)}
+      </ul>
+    )}
+    {impact && <p class="impact"><span set:html={impact} /></p>}
+    {link && <a class="go" href={link.href}>{link.label} <span class="arr" style="width:16px" set:html={I('arrow')} /></a>}
+  </div>
+  <div class="card-art">
+    {photo && <img class="card-photo" src={photo} alt="" loading="lazy" decoding="async" />}
+    {app ? (
+      <div class="app">
+        <div class="app-top"><KMark class="k" /><b>{app.title}</b>{app.place && <span>· {app.place}</span>}</div>
+        <div class="view on" style="position:relative"><slot /></div>
+      </div>
+    ) : <slot />}
+  </div>
+</article>
+
+<style is:global>
+  .card-art .card-photo{position:absolute;inset:-30px;width:calc(100% + 60px);height:calc(100% + 60px);object-fit:cover;filter:blur(12px) saturate(.6) brightness(.6)}
+  .card-art:has(.card-photo)::after{content:"";position:absolute;inset:0;background:rgba(11,13,16,.25)}
+  .card-art:has(.card-photo) > :not(.card-photo){position:relative;z-index:1}
+</style>

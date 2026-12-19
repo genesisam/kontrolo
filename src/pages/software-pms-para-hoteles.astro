@@ -1,253 +1,109 @@
 ---
-import { sanityClient } from "sanity:client";
-import OptimizedImage from '../components/OptimizedImage.astro';
-import MainLayout from '../layouts/MainLayout.astro';
-import Testimonial from '../components/Testimonial.astro';
-import Hero from '../components/Hero.astro';
-import Footer from '../components/Footer.astro';
+import { sanityClient } from 'sanity:client';
+import V2Layout from '../layouts/V2Layout.astro';
+import ProductHero from '../components/v2/sections/ProductHero.astro';
+import Mock from '../components/v2/sections/Mock.astro';
+import Verbs from '../components/v2/sections/Verbs.astro';
+import Stack from '../components/v2/sections/Stack.astro';
+import StackCard from '../components/v2/sections/StackCard.astro';
+import Orbit from '../components/v2/sections/Orbit.astro';
+import VsSection from '../components/v2/sections/VsSection.astro';
+import Integrations from '../components/v2/sections/Integrations.astro';
+import DianDocs from '../components/v2/sections/DianDocs.astro';
+import Voices from '../components/v2/sections/Voices.astro';
+import Steps from '../components/v2/sections/Steps.astro';
+import { quotes } from '../components/v2/icons';
 
-const pageData = await sanityClient.fetch('*[_type == "solutionPage" && slug.current == "software-pms-para-hoteles"][0]');
+const pageData = await sanityClient.fetch('*[_type == "solutionPage" && slug.current == "software-pms-para-hoteles"][0]').catch(() => null);
 
 const seo = {
-  title: pageData?.seo?.metaTitle || "Software PMS para hoteles en Colombia | Kontrolo",
-  description: pageData?.seo?.metaDescription || "Software PMS para hoteles en Colombia: Kontrolo centraliza reservas, limpieza de habitaciones, check-in/out e inventario, con facturación electrónica DIAN y reportes en tiempo real.",
+  title: pageData?.seo?.metaTitle || 'Software PMS para hoteles en Colombia | Kontrolo',
+  description: pageData?.seo?.metaDescription || 'Software PMS para hoteles en Colombia: Kontrolo centraliza reservas, limpieza de habitaciones, check-in/out e inventario, con facturación electrónica DIAN y reportes en tiempo real.',
   structuredData: {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    "name": "Kontrolo Software PMS",
-    "description": "Software PMS en la nube para gestión de hoteles y hostales, con integraciones de facturación electrónica DIAN.",
-    "brand": {
-      "@type": "Brand",
-      "name": "Kontrolo"
-    }
-  }
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: 'Kontrolo Software PMS',
+    description: 'Software PMS en la nube para gestión de hoteles y hostales, con integraciones de facturación electrónica DIAN.',
+    brand: { '@type': 'Brand', name: 'Kontrolo' },
+  },
 };
+
+const integrations = [
+  { logo: '/images/room-cloud.svg', n: 'RoomCloud', k: 'Channel manager y motor de reservas', d: 'Sincroniza inventario y precios con Booking, Expedia y Airbnb y evita sobreventas desde un solo panel.', c: 'var(--pms)' },
+  { logo: '/images/myhotel.svg', n: 'myHotel', k: 'Experiencia del huésped', d: 'Encuestas, reseñas y NPS conectados a tu PMS para fidelizar y vender más.', c: 'var(--pos)' },
+  { logo: '/images/omnibees.svg', n: 'Omnibees', k: 'Distribución hotelera', d: 'Marketplace, OTAs y reservas directas con tarifas actualizadas en tiempo real.', c: 'var(--erp)' },
+];
 ---
-<MainLayout seo={seo}>
-<div class="page-wrap">
-<Hero 
-  label={pageData?.hero?.label || "SOLUCIÓN TODO EN UNO PARA HOTELES"}
-  titleHtml={pageData?.hero?.headline || "Software PMS para hoteles y <span class='kontrolo-primary-text'>hostales en Colombia</span>"}
-  subtitleHtml={pageData?.hero?.subheadline || "Centraliza reservas, limpieza de habitaciones, facturación electrónica DIAN y reportes en tiempo real desde una sola plataforma en la nube. Evita sobreventas, mejora la experiencia de tus huéspedes y toma decisiones con datos precisos y actualizados."}
-  primaryButtonText={pageData?.hero?.primaryButtonText || "Comenzar Prueba Gratis"}
-  primaryButtonLink={pageData?.hero?.primaryButtonLink || "/contacto"}
-  imageDesktop="/images/software-pms-desktop.png"
-  imageMobile="/images/software-pms-movil.png"
-  bgColor="#f8f2f6"
-/>
-<section class="section to-top">
-<div class="w-layout-blockcontainer container w-container">
-<div class="title-wrap" style="text-align: center; max-width: 800px; margin: 0 auto 50px;">
-  <div class="subtitle"><div class="caption">{pageData?.overview?.caption || "BENEFICIOS CLAVE"}</div></div>
-  <h2 class="title-heading animate-on-scroll animate-fade-up">{pageData?.overview?.title || "Eleva la gestión de tu hotel al siguiente nivel"}</h2>
-  <p class="title-paragraph black" style="margin: 0 auto;">{pageData?.overview?.description || "Simplifica tu operación diaria, reduce la carga administrativa y mejora la experiencia de tus huéspedes con un sistema diseñado para hacerte la vida más fácil."}</p>
-</div>
-<div class="feature-outer feature-software-pms">
-<div class="feature-card animate-on-scroll animate-fade-up" >
-<div class="feature-img"><OptimizedImage alt="Característica de software Kontrolo" class="cover-image" loading="eager" src="/images/kontrol-card-pms-1.jpg"/></div>
-<div class="data-inner animate-on-scroll animate-fade-up">
-<h4 class="heading-6">Automatiza toda la operación hotelera</h4>
-<p>Reduce errores y tiempos muertos con un PMS inteligente en la nube. Automatiza reservas, limpieza, facturación y tareas administrativas. Optimiza el flujo operativo y mejora la experiencia de tus huéspedes.</p>
-</div>
-</div>
-<div class="feature-card animate-on-scroll animate-fade-up" id="w-node-_2fc916ed-0867-2277-56c6-83d7afeab241-465d100d" >
-<div class="feature-img"><OptimizedImage alt="Característica de software Kontrolo" class="cover-image" loading="eager" src="/images/kontrol-card-pms-2.jpg"/></div>
-<div class="data-inner animate-on-scroll animate-fade-up">
-<h4 class="heading-7">Administra tu hotel desde cualquier lugar</h4>
-<p>Supervisa todas tus sedes desde una sola plataforma. Controla ocupación, inventarios, tarifas y disponibilidad en tiempo real desde cualquier dispositivo. Ideal para hoteles, hostales o cadenas con múltiples ubicaciones.</p>
-</div>
-</div>
-<div class="feature-card animate-on-scroll animate-fade-up flex" id="w-node-_2fc916ed-0867-2277-56c6-83d7afeab24c-465d100d" >
-<div class="feature-img"><OptimizedImage alt="Característica de software Kontrolo" class="cover-image" loading="eager" src="/images/kontrol-card-pms-3.jpg"/></div>
-<div class="data-inner animate-on-scroll animate-fade-up small">
-<h4 class="heading-8">Toma decisiones estratégicas en tiempo real</h4>
-<p>Convierte tus datos en reportes visuales con métricas clave: ocupación, ingresos, costos y rentabilidad. Anticípate con dashboards inteligentes que impulsan decisiones precisas y maximizan beneficios.</p>
-</div>
-</div>
-<div class="feature-flex" id="w-node-_2fc916ed-0867-2277-56c6-83d7afeab25a-465d100d">
-<div class="fill-block">
-<div class="feature-card animate-on-scroll animate-fade-up" >
-<div class="feature-img large"><OptimizedImage alt="Característica de software Kontrolo" class="cover-image" loading="lazy" src="/images/kontrol-card-pms-4-1.jpg"/></div>
-<div class="data-inner animate-on-scroll animate-fade-up">
-<h4 class="heading-4">Aumenta la eficiencia operativa</h4>
-<p>Simplifica tareas diarias con flujos automatizados para limpieza, mantenimiento e inventario. Tu equipo ahorra tiempo, mejora la coordinación y logra más productividad con menos esfuerzo.</p>
-</div>
-</div>
-</div>
-<div class="fill-block">
-<div class="feature-card animate-on-scroll animate-fade-up" >
-<div class="feature-img large"><OptimizedImage alt="Característica de software Kontrolo" class="cover-image" loading="lazy" src="/images/kontrol-card-pms-5-1.jpg"/></div>
-<div class="data-inner animate-on-scroll animate-fade-up">
-<h4 class="heading-5">Cumple y protege con total seguridad</h4>
-<p>Garantiza el cumplimiento DIAN y normativas locales con un sistema seguro respaldado por la nube. Disfruta de cifrado avanzado, copias automáticas y control de accesos, asegurando tus datos 24/7.</p>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="data-button center" >
-<a class="primary-button w-button" href="#"><em>Solicitar demo gratuita del PMS</em></a>
-</div>
-</section>
-<section class="section black-section">
-<div class="w-layout-blockcontainer container w-container">
-<div class="section-inner">
-<div class="title-wrap">
-<div class="title-inner">
-<div class="subtitle-black">
-<div class="caption">{pageData?.features?.caption || "FUNCIONALIDADES DESTACADAS"}</div>
-</div>
-<h2 class="title-heading animate-on-scroll animate-fade-up color-white">{pageData?.features?.title || "Descubre las potentes funciones del software PMS para hoteles Kontrolo"}</h2>
-</div>
-<p class="title-paragraph">{pageData?.features?.description || "Kontrolo reúne todas las herramientas necesarias para digitalizar la gestión hotelera, optimizar tu operación y ofrecer una experiencia de huésped impecable."}</p>
-</div>
-<div class="choose-wrap">
-  {(pageData?.features?.cards || [
-    { icon: '📅', title: 'Gestión integral de reservas', description: 'Administra tus reservas y disponibilidad en tiempo real, evitando sobreventas.' },
-    { icon: '📱', title: 'Check-in y check-out digital', description: 'Agiliza el registro y salida de huéspedes con formularios digitales y llaves electrónicas.' },
-    { icon: '📊', title: 'Reportes y análisis en tiempo real', description: 'Genera reportes automáticos sobre ocupación, ingresos y gastos.' },
-    { icon: '🧹', title: 'Control de limpieza y mantenimiento', description: 'Coordina tareas de limpieza y mantenimiento desde cualquier dispositivo.' },
-    { icon: '📄', title: 'Facturación electrónica DIAN integrada', description: 'Cumple con la normativa DIAN y automatiza la facturación.' },
-    { icon: '🔗', title: 'Integración total con sistemas externos', description: 'Conecta Kontrolo con CRM, ERP, POS y Channel Manager.' }
-  ]).map((card: any) => (
-    <div class="choose-card" >
-      <div class="emoji-icon" style="font-size: 24px; background: rgba(255,255,255,0.05); width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; border-radius: 12px; margin-bottom: 20px;">{card.icon}</div>
-      <div class="data-inner animate-on-scroll animate-fade-up">
-        <h4 class="color-white">{card.title}</h4>
-        <p>{card.description}</p>
-      </div>
-    </div>
-  ))}
-</div>
-</div>
-</div>
-</section>
-<section class="section white-bg">
-<div class="w-layout-blockcontainer container w-container">
-<div class="section-wrap">
-<div class="fill-wrap spacing-large">
-<div class="fill-block">
-<div class="data-content">
-<div class="title-inner align-left">
-<div class="subtitle bg-white">
-<div class="caption">SOFTWARE HOTELERO TODO EN UNO</div>
-</div>
-<h2 class="title-heading animate-on-scroll animate-fade-up">Un <strong class="bold-text-5">software </strong><span class="title-span"><strong class="bold-text-2">hotelero en la nube</strong></span> que se adapta a tu negocio</h2>
-</div>
-<p >En Kontrolo desarrollamos un <strong>software PMS para hoteles y hostales</strong> que centraliza toda la operación en un solo lugar. Gestiona reservas, facturación, limpieza y reportes de forma digital, mejorando la experiencia del huésped sin instalaciones complejas.</p>
-<div class="data-list" >
-<div class="data-item"><OptimizedImage alt="Tick Icon" id="w-node-_4f1e8907-930d-fb28-b9ce-46688c288df2-465d100d" loading="lazy" src="/images/pricing-tick.svg"/>
-<h6 class="heading-9">Escalabilidad y crecimiento continuo</h6>
-<div></div>
-<p>Kontrolo crece con tu negocio. Puedes empezar con lo esencial y agregar módulos según tus necesidades: <strong>reservas online, facturación electrónica DIAN, inventarios o CRM hotelero</strong>.</p>
-</div>
-<div class="data-item"><OptimizedImage alt="Tick Icon" id="w-node-_4f1e8907-930d-fb28-b9ce-46688c288df9-465d100d" loading="lazy" src="/images/pricing-tick.svg"/>
-<h6 class="heading-10">Fácil de usar y accesible desde cualquier lugar</h6>
-<div></div>
-<p>Nuestra <strong>interfaz intuitiva</strong> está pensada para equipos de recepción, administración y limpieza. Todo el personal puede operar desde computador, tablet o celular, garantizando una gestión ágil y sin errores.</p>
-</div>
-</div>
-<div class="data-button" >
-<a class="primary-button w-button" href="#"><strong>Agendar demo</strong></a>
-</div>
-</div>
-</div>
-<div class="fill-block">
-<div class="about-img" ><OptimizedImage alt="Feature Image 01
-" class="cover-image" loading="lazy" src="/images/feature-image-01.jpg"/></div>
-</div>
-</div>
-<div class="data-wrap swap">
-<div class="fill-block">
-<div class="data-content">
-<div class="title-inner align-left">
-<div class="subtitle bg-white">
-<div class="caption">CRECIMIENTO DIGITAL HOTELERO</div>
-</div>
-<h2 class="title-heading animate-on-scroll animate-fade-up">Haz crecer tu hotel con <span class="title-span"><strong class="bold-text">innovación digital</strong></span></h2>
-</div>
-<p >La tecnología cambia la forma de gestionar un hotel. Con <strong>Kontrolo</strong>, automatiza tareas repetitivas, <strong>optimiza la operación diaria</strong> y ofrece una experiencia más rápida, conectada y rentable para tus huéspedes.</p>
-<div class="data-list" >
-<div class="data-item"><OptimizedImage alt="Tick Icon" id="w-node-bb5a9cca-1ac7-c4b0-d25b-f60139c9d51e-465d100d" loading="lazy" src="/images/pricing-tick.svg"/>
-<h6 class="heading-11">Integración con tus herramientas favoritas</h6>
-<div></div>
-<p>Conecta Kontrolo con <strong>Channel Manager, POS, CRM, ERP, sistemas de pago y DIAN</strong>.Toda la información se sincroniza automáticamente para que tus reservas, ingresos y reportes estén siempre actualizados.</p>
-</div>
-<div class="data-item"><OptimizedImage alt="Tick Icon" id="w-node-bb5a9cca-1ac7-c4b0-d25b-f60139c9d525-465d100d" loading="lazy" src="/images/pricing-tick.svg"/>
-<h6 class="heading-12">Crecimiento digital sin límites</h6>
-<div></div>
-<p>Tu hotel evoluciona, y Kontrolo evoluciona contigo. Agrega nuevas funciones cuando las necesites como <strong>reportes avanzados, analítica de ingresos o gestión de mantenimiento</strong> sin cambiar de sistema.</p>
-</div>
-</div>
-<div class="data-button" >
-<a class="primary-button w-button" href="#">Cómo funciona</a>
-</div>
-</div>
-</div>
-<div class="fill-block">
-<div class="about-img" ><OptimizedImage alt="Feature Image 02" class="cover-image" loading="lazy" src="/images/feature-image-02.jpg"/></div>
-</div>
-</div>
-</div>
-</div>
-</section>
-<section class="section">
-<div class="w-layout-blockcontainer container w-container">
-<div class="section-inner">
-<div class="title-wrap">
-<div class="title-inner">
-<div class="subtitle">
-<div class="caption">{pageData?.integrations?.caption || "INTEGRACIONES PMS"}</div>
-</div>
-<h2 class="title-heading animate-on-scroll animate-fade-up integration-width">{pageData?.integrations?.title || "Integraciones sin fricción con tu software hotelero"}</h2>
-</div>
-<p class="title-paragraph black">{pageData?.integrations?.description || "Kontrolo PMS se conecta con channel manager, motor de reservas, DIAN, pasarelas de pago y CRM para sincronizar disponibilidad, tarifas y facturación electrónica en tiempo real, sin migraciones complejas."}</p>
-</div>
-<div class="choose-wrap" >
-<div class="choose-card white-background"><OptimizedImage alt="Característica de software Kontrolo" loading="lazy" src="/images/room-cloud.svg" width="130"/>
-<div class="data-inner animate-on-scroll animate-fade-up">
-<h4 class="ubuntu-black">RoomCloud</h4>
-<p>Channel Manager + Booking Engine + GDS Sincroniza inventario y precios con OTAs (Booking, Expedia, Airbnb), evita sobreventas y potencia ventas directas con motor de reservas y conectividad GDS desde un solo panel.</p>
-</div>
-</div>
-<div class="choose-card white-background"><OptimizedImage alt="Característica de software Kontrolo" loading="lazy" src="/images/myhotel.svg" width="130"/>
-<div class="data-inner animate-on-scroll animate-fade-up">
-<h4 class="ubuntu-black">myHotel</h4>
-<p>Experiencia del huésped y reputación Automatiza encuestas, centraliza reseñas y mide NPS para mejorar la satisfacción. Integra recordatorios y mensajes posestancia conectados a tu PMS para fidelizar y vender más.</p>
-</div>
-</div>
-<div class="choose-card white-background"><OptimizedImage alt="Característica de software Kontrolo" loading="lazy" src="/images/omnibees.svg" width="130"/>
-<div class="data-inner animate-on-scroll animate-fade-up">
-<h4 class="ubuntu-black">Omnibees</h4>
-<p>Distribución hotelera y motor de reservas Amplía alcance con su marketplace, integra OTAs y habilita reservas directas. Mejora revenue management con actualizaciones en tiempo real y reportes para decisiones más rentables.</p>
-</div>
-</div>
-</div>
-<div class="button-wrap" >
-<a class="primary-button w-button" href="/integraciones">Ver integraciones</a>
-</div>
-</div>
-</div>
-</section>
+<V2Layout seo={seo}>
+  <ProductHero
+    sw="pms"
+    pill="PMS · Hoteles y alojamientos"
+    title="Tu hotel lleno, sin sobreventas."
+    sub="Reservas, check-in, housekeeping y facturación DIAN en un calendario que se sincroniza con Booking, Airbnb y Expedia."
+    photo="/images/v2/hero-pms.webp"
+    app={{ title: 'Disponibilidad', place: 'Hotel Casa Ámbar', tag: 'PMS' }}
+    toasts={[
+      { title: 'Nueva reserva · Booking.com', sub: 'Hab. 102 · 3 noches', icon: 'sync' },
+      { title: 'Factura FE-1042 aceptada', sub: 'Enviada a la DIAN y al huésped', icon: 'check' },
+    ]}
+  >
+    <Mock kind="cal" />
+  </ProductHero>
 
-<Testimonial />
-<section class="section cta">
-<div class="w-layout-blockcontainer container w-container">
-<div class="cta-wrap">
-<div class="title-wrap">
-<div class="title-inner">
-<div class="subtitle bg-white">
-<div class="caption">{pageData?.cta?.caption || "COMIENZA HOY"}</div>
-</div>
-<h2 class="title-heading animate-on-scroll animate-fade-up">{pageData?.cta?.title || "Activa Kontrolo y centraliza<br>tu operación en la nube"}</h2>
-</div>
-<p class="cta-paragraph">{pageData?.cta?.description || "Transforma tu negocio con Kontrolo, la suite de gestión empresarial que integra PMS, ERP y POS con facturación electrónica DIAN, pagos y CRM. Automatiza procesos, reduce errores y toma decisiones con datos en tiempo real."}</p>
-</div>
-<a class="primary-button w-button" href={pageData?.cta?.buttonLink || "/contacto"}>{pageData?.cta?.buttonText || "Solicitar demo gratuita"}</a>
-</div>
-</div>
-</section>
-</div>
-</MainLayout>
+  <Verbs
+    srTitle="Qué haces con el PMS"
+    items={[
+      { word: 'Reserva', color: 'var(--pms)', glyph: '<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4M8.8 15l2.2 2.2 4.2-4.6"/>' },
+      { word: 'Hospeda', color: 'var(--pos)', glyph: '<path d="M3 18V8M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5M7 11.5a1.5 1.5 0 1 0 0-.01"/>' },
+      { word: 'Factura', color: 'var(--erp)', ink: 'var(--navy)', glyph: '<path d="M6.5 2.5h8l4 4v15h-12z"/><path d="M14.5 2.5v4h4M9.5 14l2 2 3.5-4"/>' },
+    ]}
+    sub="De la reserva al check-out, todo el hotel en una sola pantalla."
+  />
 
+  <Stack title="Todo el hotel, en un solo sistema." lead="Cada área trabaja sobre los mismos datos: recepción ve lo que limpieza termina y la factura sale sola al hacer check-out.">
+    <StackCard i={0} sw="pms" who="Reservas y canales" title="Un calendario, todas tus ventas."
+      text="Booking, Airbnb, Expedia y tu web en el mismo calendario. Cambias una tarifa y se actualiza en todos los canales."
+      feats={[{ icon: 'sync', text: 'Channel manager conectado' }, { icon: 'globe', text: 'Motor de reservas en tu web' }, { icon: 'calendar', text: 'Tarifas por temporada' }]}
+      app={{ title: 'Canales', place: 'hoy' }}>
+      <Mock kind="channels" />
+    </StackCard>
+    <StackCard i={1} sw="erp" who="Recepción y housekeeping" title="Habitaciones listas a tiempo."
+      text="Recepción ve en vivo qué habitación está lista. Limpieza actualiza el estado desde el celular."
+      feats={[{ icon: 'id', text: 'Check-in digital y registro TRA' }, { icon: 'broom', text: 'Tareas de limpieza por camarera' }, { icon: 'key', text: 'Asignación automática de habitación' }]}
+      app={{ title: 'Housekeeping', place: 'hoy' }}>
+      <Mock kind="hk" />
+    </StackCard>
+    <StackCard i={2} sw="pos" who="Consumos y facturación" title="La cuenta del huésped, cerrada en un clic."
+      text="Restaurante, minibar y servicios cargan a la habitación. Al salir, la factura electrónica llega a la DIAN y al correo."
+      feats={[{ icon: 'chef', text: 'Restaurante y bar conectados' }, { icon: 'receipt', text: 'Factura DIAN al check-out' }, { icon: 'chart', text: 'Ocupación, ADR y RevPAR al día' }]}
+      app={{ title: 'Documentos', place: 'Hotel Casa Ámbar' }}>
+      <Mock kind="docs" place="Huésped · Familia Ruiz" />
+    </StackCard>
+  </Stack>
+
+  <Orbit left="Tu hotel," right="conectado."
+    nodes={[['Reservas', 'var(--pms)'], ['Channel manager', 'var(--pms)'], ['Check-in', 'var(--pms)'], ['Housekeeping', 'var(--erp)'], ['Restaurante', 'var(--pos)'], ['Inventario', 'var(--erp)'], ['Contabilidad', 'var(--erp)'], ['Facturación DIAN', 'var(--blue)']]}
+    note="El huésped consume en el restaurante, <b>el cargo cae en su habitación</b> y al salir <b>la factura llega a la DIAN</b>. Sin digitar dos veces." />
+
+  <VsSection
+    title="Menos planillas, más huéspedes felices."
+    bad={{ title: 'Recepción a mano', items: ['Disponibilidad en Excel o en un cuaderno', 'Tarifas cambiadas canal por canal', 'Dos huéspedes en la misma habitación', 'Limpieza coordinada por WhatsApp', 'Facturas hechas en otro sistema'] }}
+    good={{ title: 'Recepción con Kontrolo', items: ['Disponibilidad en vivo en un calendario', 'Una tarifa, todos los canales', 'Cero sobreventas', 'Estado de cada habitación en el celular', 'Factura DIAN al hacer check-out'] }}
+  />
+
+  <Integrations title="Se conecta con lo que ya usas." lead="Trabaja con los canales y herramientas que tu hotel ya tiene, sin cambiar tu forma de vender." items={integrations} />
+
+  <DianDocs
+    title="Facturas al huésped, sin filas en recepción."
+    lead="Hospedaje, restaurante y servicios en una sola factura electrónica, enviada a la DIAN y al correo del huésped."
+    docs={[{ name: 'Consumo restaurante', amount: '$186.400' }, { name: 'Factura hospedaje', amount: '$980.000' }, { name: 'Factura FE-1042', amount: '$1.260.000' }]}
+  />
+
+  <Voices title="Hoteles que ya trabajan con Kontrolo" quotes={quotes.filter(q => q.sw === 'pms')} />
+
+  <Steps title="Empieza a operar en tres pasos." steps={[
+    { t: 'Escríbenos', d: 'Cuéntanos por WhatsApp cuántas habitaciones tienes y qué canales usas.', c: 'var(--pms)' },
+    { t: 'Configuramos tu hotel', d: 'Cargamos habitaciones, tarifas y canales contigo, con tus datos reales.', c: 'var(--erp)' },
+    { t: 'Recibe huéspedes', d: 'Durante 15 días usas Kontrolo gratis, sin tarjeta ni permanencia.', c: 'var(--pos)' },
+  ]} />
+</V2Layout>

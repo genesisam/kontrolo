@@ -1,0 +1,142 @@
+---
+// Pantallas de ejemplo del producto (las mismas piezas de la home), para usar dentro de
+// ProductHero o StackCard. Todo es "Datos de ejemplo".
+import { I } from '../icons';
+export type MockKind = 'cal' | 'hk' | 'inv' | 'kpi' | 'pos' | 'kds' | 'channels' | 'cash' | 'docs' | 'list';
+export interface Props {
+  kind: MockKind;
+  /** Para kind="list": filas [texto, estado]; el estado usa el color --c de la tarjeta. */
+  rows?: [string, string][];
+  /** Nombre del negocio de ejemplo (aparece en algunas pantallas). */
+  place?: string;
+}
+const { kind, rows = [], place } = Astro.props;
+
+const days = ['Lu 12', 'Ma 13', 'Mi 14', 'Ju 15', 'Vi 16', 'Sá 17', 'Do 18'];
+const rooms = [
+  { r: 'Hab. 101', b: [{ s: 0, n: 2, t: 'in', l: 'L. Gómez' }, { s: 3, n: 3, t: 'direct', l: 'Directa' }] },
+  { r: 'Hab. 102', b: [{ s: 1, n: 3, t: 'ota', l: 'Booking.com' }, { s: 5, n: 2, t: 'direct', l: 'Directa' }] },
+  { r: 'Hab. 201', b: [{ s: 0, n: 1, t: 'block', l: 'Mant.' }, { s: 2, n: 4, t: 'ota', l: 'Airbnb' }] },
+  { r: 'Hab. 202', b: [{ s: 0, n: 4, t: 'in', l: 'Familia Ruiz' }, { s: 4, n: 3, t: 'ota', l: 'Expedia' }] },
+  { r: 'Suite 301', b: [{ s: 2, n: 2, t: 'direct', l: 'Directa' }, { s: 5, n: 2, t: 'ota', l: 'Booking.com' }] },
+];
+const months = [['Jul', 46], ['Ago', 58], ['Sep', 52], ['Oct', 67], ['Nov', 74], ['Dic', 92]] as const;
+const tables = [['1', ''], ['2', 'busy'], ['3', 'busy'], ['4', ''], ['5', 'bill'], ['6', ''], ['7', 'busy sel'], ['8', 'busy'], ['9', ''], ['10', 'bill'], ['11', ''], ['12', 'busy']];
+---
+{kind === 'cal' && (
+  <>
+    <div class="cal">
+      <span></span>
+      {days.map((d, i) => <span class={`d ${i === 2 ? 'today' : ''}`}>{d}</span>)}
+      {rooms.map((room, ri) => (
+        <>
+          <span class="r">{room.r}</span>
+          <div class="lane">{room.b.map((b, bi) => <span class={`bk ${b.t}`} style={`--s:${b.s};--n:${b.n};--i:${ri * 2 + bi}`}>{b.l}</span>)}</div>
+        </>
+      ))}
+    </div>
+    <div class="legend">
+      <span><i style="background:var(--pms)"></i>Directa</span>
+      <span><i style="background:#d7f8ff;border:1px solid #9eeeff"></i>Booking, Airbnb, Expedia</span>
+      <span><i style="background:var(--navy)"></i>En casa</span>
+    </div>
+  </>
+)}
+{kind === 'hk' && (
+  <div class="hk">
+    <div><b>101</b><span>Salida 11:00 · L. Gómez</span><span class="st out">Check-out</span></div>
+    <div><b>102</b><span>Llega 15:00 · Booking.com</span><span class="st dirty">Por limpiar</span></div>
+    <div><b>201</b><span>Asignada a Marta</span><span class="st wip">Limpiando</span></div>
+    <div><b>202</b><span>Familia Ruiz · 2 noches más</span><span class="st ok">Lista</span></div>
+    <div><b>301</b><span>Llega 18:30 · Directa</span><span class="st ok">Lista</span></div>
+  </div>
+)}
+{kind === 'inv' && (
+  <>
+    <div class="inv">
+      <div><span>Cemento gris 50 kg</span><span class="bar"><i style="--w:82%"></i></span><span>412</span></div>
+      <div><span>Tubo PVC 1/2"</span><span class="bar"><i style="--w:64%"></i></span><span>230</span></div>
+      <div><span>Pintura blanca galón</span><span class="bar"><i class="low" style="--w:12%"></i></span><span>18</span></div>
+      <div><span>Varilla corrugada 3/8"</span><span class="bar"><i style="--w:48%"></i></span><span>156</span></div>
+      <div><span>Guantes de nitrilo</span><span class="bar"><i class="low" style="--w:9%"></i></span><span>11</span></div>
+    </div>
+    <div class="rows"><div><span>Orden de compra sugerida</span><b>2 ítems bajo mínimo</b></div></div>
+  </>
+)}
+{kind === 'kpi' && (
+  <>
+    <div class="kpis">
+      <div class="kpi"><small>Ventas del mes</small><strong>$428,6 M</strong><em>+24 %</em></div>
+      <div class="kpi"><small>Margen bruto</small><strong>31,4 %</strong><em>+2,1 pts</em></div>
+      <div class="kpi"><small>Ítems en bodega</small><strong>1.284</strong><em>12 por reponer</em></div>
+    </div>
+    <div class="chart">{months.map(([, h], i) => <i class={i === months.length - 1 ? 'hi' : ''} style={`--h:${h}%;--i:${i}`}></i>)}</div>
+    <div class="chart-x">{months.map(([m]) => <span>{m}</span>)}</div>
+  </>
+)}
+{kind === 'pos' && (
+  <div class="pos">
+    <div class="tables">{tables.map(([n, s]) => <span class={`tb ${s}`}>{n}</span>)}</div>
+    <div class="ticket">
+      <h4>Mesa 7 · 4 personas</h4>
+      <div class="it"><span>2 × Bandeja paisa</span><span>$76.000</span></div>
+      <div class="it"><span>1 × Ajiaco santafereño</span><span>$34.000</span></div>
+      <div class="it"><span>4 × Limonada de coco</span><span>$48.000</span></div>
+      <hr />
+      <div class="tot"><span>Total</span><span>$158.000</span></div>
+      <div class="tk-dian"><span set:html={I('shield')} />Documento equivalente POS electrónico</div>
+    </div>
+  </div>
+)}
+{kind === 'kds' && (
+  <div class="kds">
+    <div class="new"><b>Mesa 7 <span>2 min</span></b><span>2 × Bandeja paisa</span><span>1 × Ajiaco</span><em>Nueva</em></div>
+    <div class="cook"><b>Mesa 3 <span>9 min</span></b><span>1 × Trucha al ajillo</span><span>2 × Patacón</span><em>En preparación</em></div>
+    <div class="done"><b>Domicilio <span>14 min</span></b><span>3 × Empanadas</span><span>1 × Sancocho</span><em>Lista</em></div>
+  </div>
+)}
+{kind === 'channels' && (
+  <div class="m-rows">
+    <div><span class="m-ch" style="--k:#003580">B</span><span><b>Booking.com</b><small>Tarifa y cupo actualizados hace 1 min</small></span><em class="m-ok">Sincronizado</em></div>
+    <div><span class="m-ch" style="--k:#ff385c">A</span><span><b>Airbnb</b><small>2 reservas nuevas hoy</small></span><em class="m-ok">Sincronizado</em></div>
+    <div><span class="m-ch" style="--k:#1e243a">E</span><span><b>Expedia</b><small>Cierre de venta Suite 301</small></span><em class="m-ok">Sincronizado</em></div>
+    <div><span class="m-ch" style="--k:var(--blue)">K</span><span><b>Reservas directas</b><small>Motor de reservas en tu web</small></span><em class="m-hi">0 % comisión</em></div>
+  </div>
+)}
+{kind === 'cash' && (
+  <>
+    <div class="m-rows">
+      <div><span class="m-ch" style="--k:var(--navy)">#</span><span><b>Venta 1021 · Efectivo</b><small>Caja 1 · 10:42</small></span><em>$48.500</em></div>
+      <div><span class="m-ch" style="--k:var(--navy)">#</span><span><b>Venta 1022 · Tarjeta</b><small>Caja 1 · 10:47</small></span><em>$126.000</em></div>
+      <div><span class="m-ch" style="--k:var(--navy)">#</span><span><b>Venta 1023 · Transferencia</b><small>Caja 2 · 10:51</small></span><em>$73.900</em></div>
+    </div>
+    <div class="rows"><div><span>Arqueo del turno</span><b>Cuadrado · $0 de diferencia</b></div></div>
+  </>
+)}
+{kind === 'docs' && (
+  <div class="m-rows">
+    <div><span class="m-ch" style="--k:var(--blue)" set:html={I('receipt')} /><span><b>Factura FE-1042</b><small>{place ?? 'Distribuciones Andina'} · $1.260.000</small></span><em class="m-ok">Aceptada DIAN</em></div>
+    <div><span class="m-ch" style="--k:var(--blue)" set:html={I('receipt')} /><span><b>Documento POS 3381</b><small>Consumidor final · $173.800</small></span><em class="m-ok">Aceptado DIAN</em></div>
+    <div><span class="m-ch" style="--k:var(--blue)" set:html={I('people')} /><span><b>Nómina electrónica</b><small>Diciembre · 14 empleados</small></span><em class="m-ok">Transmitida</em></div>
+    <div><span class="m-ch" style="--k:var(--blue)" set:html={I('doc')} /><span><b>Nota crédito NC-88</b><small>Devolución parcial · $42.000</small></span><em class="m-hi">Enviando…</em></div>
+  </div>
+)}
+{kind === 'list' && (
+  <div class="m-rows">
+    {rows.map(([a, b]) => <div class="m-simple"><span><b>{a}</b></span><em class="m-hi">{b}</em></div>)}
+  </div>
+)}
+
+<style is:global>
+  .m-rows{display:grid;gap:8px;font-size:13px}
+  .m-rows > div{display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;background:var(--paper)}
+  .m-rows > div.m-simple{grid-template-columns:minmax(0,1fr) auto}
+  .m-rows b{display:block;color:var(--navy);font-weight:600}
+  .m-rows small{display:block;color:var(--mute);font-size:12px;margin-top:2px}
+  .m-rows em{font-style:normal;font-weight:600;font-size:12px;white-space:nowrap}
+  .m-rows em.m-ok{background:var(--erp);border-radius:999px;padding:4px 10px}
+  .m-rows em.m-hi{background:color-mix(in srgb,var(--c,var(--pms)) 30%,#fff);border-radius:999px;padding:4px 10px}
+  .m-ch{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--k);color:#fff;font:600 15px/1 var(--head)}
+  .m-ch svg{width:18px;height:18px}
+  @media(max-width:520px){.m-rows > div{grid-template-columns:30px minmax(0,1fr)}.m-rows > div > em{grid-column:2;justify-self:start}.m-rows > div.m-simple{grid-template-columns:minmax(0,1fr)}.m-rows > div.m-simple > em{grid-column:1}}
+</style>

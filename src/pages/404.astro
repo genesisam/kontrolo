@@ -1,20 +1,30 @@
 ---
-import MainLayout from '../layouts/MainLayout.astro';
+import V2Layout from '../layouts/V2Layout.astro';
 
 const seo = {
   title: "Página no encontrada | Kontrolo",
   description: "La página que buscas no existe o ha sido movida."
 };
+const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 ---
-<MainLayout seo={seo}>
-  <section class="section" style="padding: 120px 0; text-align: center; min-height: 70vh; display: flex; align-items: center; justify-content: center; background-color: #f8fafc;">
-    <div class="container w-container">
-      <div style="max-width: 600px; margin: 0 auto; background: white; padding: 60px 40px; border-radius: 24px; box-shadow: 0 20px 40px rgba(0,0,0,0.05);">
-        <div style="font-size: 120px; font-weight: 800; color: var(--color-primary); line-height: 1; margin-bottom: 20px;">404</div>
-        <h1 class="title-heading" style="margin-bottom: 20px; font-size: 32px;">Página no encontrada</h1>
-        <p style="font-size: 18px; color: #475569; margin-bottom: 40px;">Parece que te has perdido en la nube. La página que estás buscando no existe o ha sido movida.</p>
-        <a href="/" class="primary-button w-button" style="display: inline-block;">Volver a Kontrolo</a>
+<V2Layout seo={seo} cta={false} noindex={true}>
+  <section class="k-hero k-hero--center nf" style="--c:var(--blue)">
+    <div class="k-hero-in">
+      <div class="k-hero-copy">
+        <span class="k-eyebrow"><i class="dot"></i>Error 404</span>
+        <p class="nf-num" aria-hidden="true">404</p>
+        <h1 class="split" data-split>Página no encontrada</h1>
+        <p class="k-lead rv">Parece que te has perdido en la nube. La página que buscas no existe o ha sido movida.</p>
+        <div class="k-btns rv">
+          <a class="btn btn-blue" href="/">Volver al inicio <span class="arr" set:html={arrow} /></a>
+          <a class="btn btn-outline" href="/blog">Ir al blog</a>
+        </div>
       </div>
     </div>
   </section>
-</MainLayout>
+</V2Layout>
+
+<style>
+  .nf{min-height:80vh;display:grid;align-items:center}
+  .nf-num{font:600 clamp(110px,22vw,260px)/.85 var(--head);letter-spacing:-.05em;color:var(--blue);margin:0}
+</style>

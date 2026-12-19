@@ -1,0 +1,65 @@
+---
+// Layout compartido del sitio v2: cabecera (MegaNav), contenido y cierre (SiteFooter).
+// Las páginas componen su contenido con los bloques de src/styles/v2-kit.css.
+import SEO from '../components/SEO.astro';
+import MegaNav from '../components/v2/MegaNav.astro';
+import SiteFooter from '../components/v2/SiteFooter.astro';
+import '../styles/v2.css';
+import '../styles/v2-kit.css';
+
+export interface Props {
+  seo?: {
+    title?: string;
+    description?: string;
+    image?: string;
+    canonical?: string;
+    type?: string;
+    structuredData?: any;
+  };
+  /** Muestra la llamada "Pruébalo 15 días, gratis." encima del footer. */
+  cta?: boolean;
+  noindex?: boolean;
+}
+const { seo = {}, cta = true, noindex = false } = Astro.props;
+---
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <SEO {...seo} />
+  {noindex && <meta name="robots" content="noindex" />}
+  <link rel="preload" href="/fonts/Ninetea-SemiBold.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="/images/favicon.png" rel="shortcut icon" type="image/x-icon" />
+  <link href="/images/webclip.png" rel="apple-touch-icon" />
+  <slot name="head" />
+</head>
+<body>
+  <MegaNav />
+  <main class="k-page" id="contenido">
+    <slot />
+  </main>
+  <SiteFooter cta={cta} />
+
+  <script>
+    // Titulares palabra por palabra (.split[data-split]) y aparición suave (.rv) al entrar en pantalla.
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    for (const el of Array.from(document.querySelectorAll<HTMLElement>('[data-split]'))) {
+      const words = (el.textContent || '').trim().split(/\s+/);
+      el.setAttribute('aria-label', words.join(' '));
+      el.innerHTML = words.map((w, i) => `<span class="w" aria-hidden="true"><span style="--i:${i}">${w}</span></span>`).join(' ');
+    }
+    const targets = Array.from(document.querySelectorAll<HTMLElement>('.split, .rv'));
+    if (reduce || !('IntersectionObserver' in window)) targets.forEach(el => el.classList.add('in'));
+    else {
+      const io = new IntersectionObserver((es) => {
+        for (const e of es) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      }, { threshold: 0.15, rootMargin: '0px 0px -6% 0px' });
+      targets.forEach(el => io.observe(el));
+    }
+  </script>
+</body>
+</html>

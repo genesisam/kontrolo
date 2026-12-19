@@ -176,7 +176,7 @@ export default function LaborSettlementCalculator() {
             </select>
             {reason === 'despido_injusto' && (
               <div style={{ fontSize: '11px', color: 'var(--color-danger)', marginTop: '6px' }}>
-                ⚠ Incluye indemnización penal (Art. 64 CST).
+                Incluye indemnización penal (Art. 64 CST).
               </div>
             )}
           </div>

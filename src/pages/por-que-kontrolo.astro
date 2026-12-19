@@ -1,199 +1,83 @@
 ---
-import OptimizedImage from '../components/OptimizedImage.astro';
-import MainLayout from '../layouts/MainLayout.astro';
-import Footer from '../components/Footer.astro';
+import V2Layout from '../layouts/V2Layout.astro';
+import ProductHero from '../components/v2/sections/ProductHero.astro';
+import Mock from '../components/v2/sections/Mock.astro';
+import Verbs from '../components/v2/sections/Verbs.astro';
+import Stack from '../components/v2/sections/Stack.astro';
+import StackCard from '../components/v2/sections/StackCard.astro';
+import Orbit from '../components/v2/sections/Orbit.astro';
+import VsSection from '../components/v2/sections/VsSection.astro';
+import Voices from '../components/v2/sections/Voices.astro';
+import Steps from '../components/v2/sections/Steps.astro';
+import { quotes } from '../components/v2/icons';
 
 const seo = {
-  title: "Kontrolo",
-  description: ""
+  title: "Por qué Kontrolo | Menos tareas, mejores decisiones",
+  description: "Impulsamos a contadores y empresarios con automatización, cumplimiento DIAN/NIIF y datos en tiempo real para decidir mejor."
 };
 ---
-<MainLayout seo={seo}>
-<div class="page-wrap">
-<section class="title-section">
-<div class="w-layout-blockcontainer container w-container">
-<div class="title-wrap">
-<div class="title-inner">
-<div class="subtitle">
-<div class="caption">BENEFICIOS KONTROLO</div>
-</div>
-<h2 class="title-heading animate-on-scroll animate-fade-up"><span class="title-span">Menos tareas,</span> <br/>mejores decisiones con Kontrolo</h2>
-</div>
-<p class="title-paragraph black">Impulsamos a contadores y empresarios con automatización, cumplimiento y datos en tiempo real para decidir mejor.</p>
-</div>
-</div>
-</section>
-<section class="section to-top">
-<div class="w-layout-blockcontainer container w-container">
-<div class="gallery-wrap">
-<div class="gallery-img" id="w-node-_4747418b-ca67-e8eb-af92-e92b13a35511-465d1015" ><OptimizedImage alt="Por qu� Kontrolo" class="cover-image" loading="eager" src="/images/por-que-kontrolo-01.jpg" style="border-radius: 20px;" /></div>
-<div class="about-card career" id="w-node-bcf46c55-a0e1-aa6e-04bd-3ae7c6a6f730-465d1015" >
-<h2 class="color-primary">60%</h2>
-<h6>menos tareas manuales</h6>
-</div>
-<div class="about-card career" id="w-node-_7ea6c7f7-0b17-cddc-2312-e2b03a0dd0cf-465d1015" >
-<h2 class="color-primary">90%</h2>
-<h6>satisfacción de clientes</h6>
-</div>
-<div class="gallery-image" id="w-node-d14f517a-7756-5df4-a9bc-b23bf7de005e-465d1015" ><OptimizedImage alt="Beneficios Kontrolo" class="cover-image" loading="eager" src="/images/por-que-kontrolo-02.jpg" style="border-radius: 20px;" /></div>
-</div>
-</div>
-</section>
-<section class="section white-bg why-kontrolo">
-<div class="w-layout-blockcontainer container w-container">
-<div class="fill-wrap spacing-large">
-<div class="fill-block">
-<div class="data-content">
-<div class="title-inner align-left">
-<div class="subtitle bg-white">
-<div class="caption">OPTIMIZA TU TIEMPO</div>
-</div>
-<h2 class="title-heading animate-on-scroll animate-fade-up"><span class="title-span">Ahorro operativo y reportes</span> profesionales al instante</h2>
-</div>
-<p >Kontrolo automatiza la contabilidad, asegura cumplimiento DIAN/NIIF y te da datos en tiempo real para decidir mejor. Menos tareas manuales, más control y crecimiento para tu empresa.</p>
-<div class="data-list" >
-<div class="data-item"><OptimizedImage alt="Tick Icon" id="w-node-_512e7747-c4b0-ab8e-a2b9-f3ce6d21bc4b-465d1015" loading="lazy" src="/images/pricing-tick.svg"/>
-<h6 class="heading-30">Automatización que ahorra tiempo</h6>
-<div></div>
-<p>Elimina redigitación y tareas repetitivas; reduce hasta 60% del trabajo operativo y acelera informes profesionales.</p>
-</div>
-<div class="data-item"><OptimizedImage alt="Tick Icon" id="w-node-_512e7747-c4b0-ab8e-a2b9-f3ce6d21bc52-465d1015" loading="lazy" src="/images/pricing-tick.svg"/>
-<h6 class="heading-31">Cumplimiento DIAN y NIIF</h6>
-<div></div>
-<p>Facturación y nómina electrónica, cuentas e impuestos preconfigurados y actualizaciones automáticas para cumplir siempre.</p>
-</div>
-<div class="data-item"><OptimizedImage alt="Tick Icon" id="w-node-f558fae2-64b6-ea9c-2aa1-067568a0b429-465d1015" loading="lazy" src="/images/pricing-tick.svg"/>
-<h6 class="heading-32">Visibilidad en tiempo real</h6>
-<div></div>
-<p>Paneles y reportes al instante desde la nube para controlar ventas, costos y flujo de caja, desde cualquier lugar.</p>
-</div>
-</div>
-<div class="data-button" >
-<a class="primary-button w-button" href="#">Solicitar cotización</a>
-</div>
-</div>
-</div>
-<div class="fill-block">
-<div class="about-img" ><OptimizedImage alt="Optimiza tu tiempo" class="cover-image" loading="lazy" src="/images/optimiza-tu-tiempo-2.jpg" style="border-radius: 20px;" /></div>
-</div>
-</div>
-</div>
-</section>
-<section class="section black-section">
-<div class="w-layout-blockcontainer container w-container">
-<div class="section-inner">
-<div class="title-wrap">
-<div class="title-inner">
-<div class="subtitle-black">
-<div class="caption">NUESTROS PRINCIPALES BENEFICIOS</div>
-</div>
-<h2 class="title-heading animate-on-scroll animate-fade-up color-white">Beneficios que impulsan <span class="title-span">tu contabilidad<br/></span>y gestión empresarial</h2>
-</div>
-<p class="title-paragraph">En Kontrolo simplificamos la gestión contable y administrativa para que contadores y empresarios ganen tiempo, control y tranquilidad.</p>
-</div>
-<div class="choose-wrap">
-<div class="choose-card" >
-<div class="emoji-icon" style="font-size: 24px; background: rgba(255,255,255,0.05); width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; border-radius: 12px; margin-bottom: 20px;">⚡</div>
-<div class="data-inner animate-on-scroll animate-fade-up">
-<h4 class="color-white">Automatización Contable</h4>
-<p>Procesa comprobantes, facturas y reportes sin tareas manuales. Ahorra tiempo y reduce errores operativos.</p>
-</div>
-</div>
-<div class="choose-card" >
-<div class="emoji-icon" style="font-size: 24px; background: rgba(255,255,255,0.05); width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; border-radius: 12px; margin-bottom: 20px;">✅</div>
-<div class="data-inner animate-on-scroll animate-fade-up">
-<h4 class="color-white">Cumplimiento DIAN y NIIF</h4>
-<p>Emite facturación y nómina electrónica con actualizaciones automáticas según la normativa vigente.</p>
-</div>
-</div>
-<div class="choose-card" >
-<div class="emoji-icon" style="font-size: 24px; background: rgba(255,255,255,0.05); width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; border-radius: 12px; margin-bottom: 20px;">☁️</div>
-<div class="data-inner animate-on-scroll animate-fade-up">
-<h4 class="color-white">Gestión 100% en la Nube</h4>
-<p>Accede a tu información desde cualquier dispositivo con respaldo automático y datos en tiempo real.</p>
-</div>
-</div>
-<div class="choose-card" >
-<div class="emoji-icon" style="font-size: 24px; background: rgba(255,255,255,0.05); width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; border-radius: 12px; margin-bottom: 20px;">👥</div>
-<div class="data-inner animate-on-scroll animate-fade-up">
-<h4 class="color-white">Soporte y Capacitación</h4>
-<p>Recibe atención personalizada y formación continua para aprovechar todo el potencial del software.</p>
-</div>
-</div>
-<div class="choose-card" >
-<div class="emoji-icon" style="font-size: 24px; background: rgba(255,255,255,0.05); width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; border-radius: 12px; margin-bottom: 20px;">🔒</div>
-<div class="data-inner animate-on-scroll animate-fade-up">
-<h4 class="color-white">Seguridad y Escalabilidad</h4>
-<p>Protege tu información con cifrado avanzado y adapta Kontrolo al crecimiento de tu empresa.</p>
-</div>
-</div>
-<div class="choose-card" >
-<div class="emoji-icon" style="font-size: 24px; background: rgba(255,255,255,0.05); width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; border-radius: 12px; margin-bottom: 20px;">📊</div>
-<div class="data-inner animate-on-scroll animate-fade-up">
-<h4 class="color-white">Informes y Decisiones Inteligentes</h4>
-<p>Genera reportes profesionales y analiza resultados para tomar decisiones estratégicas al instante.</p>
-</div>
-</div>
-</div>
-</div>
-</div>
-</section>
-<section class="section white-bg why-kontrolo">
-<div class="w-layout-blockcontainer container w-container">
-<div class="fill-wrap spacing-large">
-<div class="fill-block">
-<div class="data-content">
-<div class="title-inner align-left">
-<div class="subtitle bg-white">
-<div class="caption">POR QUÉ ELEGIRNOS</div>
-</div>
-<h2 class="title-heading animate-on-scroll animate-fade-up"><span class="title-span">Por qué trabajar</span> con Kontrolo</h2>
-</div>
-<p >Kontrolo automatiza tu contabilidad, garantiza cumplimiento DIAN/NIIF y te entrega datos en tiempo real para decidir mejor. Menos tareas manuales, más control y crecimiento.</p>
-<div class="data-list" >
-<div class="data-item"><OptimizedImage alt="Tick Icon" id="w-node-_9a4957ce-ab95-b5d7-0a59-8c5aad49b721-465d1015" loading="lazy" src="/images/pricing-tick.svg"/>
-<h6 class="heading-27">Automatización que ahorra tiempo</h6>
-<div></div>
-<p>Elimina redigitación y tareas repetitivas; acelera cierres e informes profesionales sin esfuerzo.</p>
-</div>
-<div class="data-item"><OptimizedImage alt="Tick Icon" id="w-node-_9a4957ce-ab95-b5d7-0a59-8c5aad49b728-465d1015" loading="lazy" src="/images/pricing-tick.svg"/>
-<h6 class="heading-28">Cumplimiento sin fricción</h6>
-<div></div>
-<p>Facturación y nómina electrónica con actualizaciones automáticas y cuentas/impuestos preconfigurados.</p>
-</div>
-<div class="data-item"><OptimizedImage alt="Tick Icon" id="w-node-_9a4957ce-ab95-b5d7-0a59-8c5aad49b72f-465d1015" loading="lazy" src="/images/pricing-tick.svg"/>
-<h6 class="heading-29">Visibilidad en tiempo real</h6>
-<div></div>
-<p>Paneles y reportes al instante desde la nube para controlar ventas, costos y flujo de caja.</p>
-</div>
-</div>
-<div class="data-button" >
-<a class="primary-button w-button" href="#">Solicitar demo</a>
-</div>
-</div>
-</div>
-<div class="fill-block">
-<div class="about-img" ><OptimizedImage alt="Preguntas Frecuentes" class="cover-image" loading="lazy" src="/images/por-que-elegirnos.jpg" style="border-radius: 20px;" /></div>
-</div>
-</div>
-</div>
-</section>
-<section class="section cta">
-<div class="w-layout-blockcontainer container w-container">
-<div class="cta-wrap">
-<div class="title-wrap">
-<div class="title-inner">
-<div class="subtitle bg-white">
-<div class="caption">COMIENZA HOY</div>
-</div>
-<h2 class="title-heading animate-on-scroll animate-fade-up"><span class="title-span">Activa Kontrolo </span>y centraliza tu operación en la nube</h2>
-</div>
-<p class="cta-paragraph">Transforma tu negocio con Kontrolo, la suite de gestión empresarial que integra PMS, ERP y POS con facturación electrónica DIAN, pagos y CRM. Automatiza procesos, reduce errores y toma decisiones con datos en tiempo real.</p>
-</div>
-<a class="primary-button w-button" href="#">Solicitar demo gratuita</a>
-</div>
-</div>
-</section>
-</div>
-</MainLayout>
+<V2Layout seo={seo}>
+  <ProductHero
+    sw="blue"
+    pill="Por qué Kontrolo"
+    title="Menos tareas, mejores decisiones."
+    sub="Automatización, cumplimiento DIAN y datos en tiempo real para contadores y empresarios."
+    photo="/images/v2/voices.webp"
+    app={{ title: 'Documentos', place: 'Distribuciones Andina', tag: 'Kontrolo' }}
+    toasts={[
+      { title: 'Factura FE-1042 aceptada', sub: 'Enviada a la DIAN y al cliente', icon: 'check' },
+      { title: 'Nómina electrónica transmitida', sub: 'Diciembre · 14 empleados', icon: 'sync' },
+    ]}
+  >
+    <Mock kind="docs" />
+  </ProductHero>
 
+  <Verbs
+    srTitle="Qué haces con Kontrolo"
+    items={[
+      { word: 'Reserva', color: 'var(--pms)', glyph: '<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4M8.8 15l2.2 2.2 4.2-4.6"/>' },
+      { word: 'Vende', color: 'var(--pos)', glyph: '<rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M9 6.5h6M9 10.5h.01M12 10.5h.01M15 10.5h.01M9 14h.01M12 14h.01M15 14h.01M9 17.5h6"/>' },
+      { word: 'Factura', color: 'var(--erp)', ink: 'var(--navy)', glyph: '<path d="M6.5 2.5h8l4 4v15h-12z"/><path d="M14.5 2.5v4h4M9.5 14l2 2 3.5-4"/>' },
+    ]}
+    sub="Reservas, ventas, inventario y facturación DIAN en un solo sistema."
+  />
+
+  <Stack title="Lo que ganas con Kontrolo." lead="Menos digitación, cumplimiento al día y números claros para decidir.">
+    <StackCard i={0} sw="pms" who="Automatización" title="Menos tareas manuales."
+      text="Comprobantes, facturas y reportes se generan solos, sin volver a digitar."
+      feats={[{ icon: 'bolt', text: 'Sin redigitación' }, { icon: 'sync', text: 'Procesos conectados' }, { icon: 'doc', text: 'Informes al instante' }]}
+      app={{ title: 'Documentos', place: 'hoy' }}>
+      <Mock kind="docs" />
+    </StackCard>
+    <StackCard i={1} sw="erp" who="Cumplimiento" title="DIAN y NIIF sin sobresaltos."
+      text="Facturación y nómina electrónica con actualizaciones automáticas según la norma vigente."
+      feats={[{ icon: 'shield', text: 'Facturación electrónica DIAN' }, { icon: 'people', text: 'Nómina electrónica' }, { icon: 'lock', text: 'Datos cifrados y con respaldo' }]}
+      app={{ title: 'Inventario', place: 'Bodega principal' }}>
+      <Mock kind="inv" />
+    </StackCard>
+    <StackCard i={2} sw="pos" who="Visibilidad" title="Tus números, en tiempo real."
+      text="Ventas, costos y flujo de caja desde la nube, en cualquier dispositivo."
+      feats={[{ icon: 'chart', text: 'Paneles y reportes' }, { icon: 'globe', text: 'Acceso desde cualquier lugar' }, { icon: 'people', text: 'Soporte y capacitación' }]}
+      app={{ title: 'Tablero', place: 'este mes' }}>
+      <Mock kind="kpi" />
+    </StackCard>
+  </Stack>
+
+  <VsSection
+    title="Del trabajo manual a un solo sistema."
+    bad={{ title: 'Herramientas sueltas', items: ['Digitas lo mismo varias veces', 'Facturas hechas en otro sistema', 'Reportes armados a mano', 'Normas que cambian sin aviso', 'Un soporte distinto por cada licencia'] }}
+    good={{ title: 'Con Kontrolo', items: ['Cada dato se registra una vez', 'Factura DIAN desde la misma venta', 'Reportes en tiempo real', 'Actualizaciones automáticas', 'Un solo equipo de soporte'] }}
+  />
+
+  <Orbit left="Tu operación," right="conectada."
+    nodes={[['Reservas', 'var(--pms)'], ['Channel manager', 'var(--pms)'], ['Caja y arqueo', 'var(--pos)'], ['Comandas', 'var(--pos)'], ['Inventario', 'var(--erp)'], ['Nómina', 'var(--erp)'], ['Contabilidad', 'var(--erp)'], ['Facturación DIAN', 'var(--blue)']]}
+    note="Cierras una venta, <b>el inventario baja</b> y <b>la factura llega a la DIAN</b>. Sin digitar dos veces." />
+
+  <Voices title="Lo que dicen nuestros clientes" quotes={quotes} />
+
+  <Steps title="Empieza en tres pasos." steps={[
+    { t: 'Escríbenos', d: 'Cuéntanos por WhatsApp qué negocio tienes.', c: 'var(--pms)' },
+    { t: 'Configuramos contigo', d: 'Cargamos tus datos y dejamos todo listo.', c: 'var(--erp)' },
+    { t: 'Usa Kontrolo 15 días gratis', d: 'Sin tarjeta ni permanencia.', c: 'var(--pos)' },
+  ]} />
+</V2Layout>

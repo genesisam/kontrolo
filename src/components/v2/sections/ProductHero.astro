@@ -1,0 +1,80 @@
+---
+// Hero de dos columnas como el de la home: columna azul con el texto y, a la derecha,
+// foto desenfocada con velo oscuro detrás de una ventana del producto (contenido por slot).
+import KMark from '../KMark.astro';
+import { I, swColor, waTrial, waDemo, type Sw } from '../icons';
+
+export interface Props {
+  pill: string;
+  title: string;
+  sub: string;
+  sw?: Sw;
+  photo: string;
+  checks?: string[];
+  primary?: { label: string; href: string };
+  secondary?: { label: string; href: string };
+  app: { title: string; place?: string; tag?: string };
+  toasts?: { title: string; sub: string; icon?: string }[];
+  /** Ventana más angosta (p. ej. para un ticket o una lista corta). */
+  narrow?: boolean;
+}
+const {
+  pill, title, sub, sw = 'pms', photo, checks = ['Facturación DIAN incluida', 'Sin permanencia', 'Prueba sin tarjeta'],
+  primary = { label: 'Prueba gratis 15 días', href: waTrial },
+  secondary = { label: 'Agendar una demo', href: waDemo },
+  app, toasts = [], narrow = false,
+} = Astro.props;
+const ext = (h: string) => h.startsWith('http');
+---
+<section class="hero p-hero" style={`--c:${swColor[sw]}`}>
+  <div class="hero-copy">
+    <span class="pill">{pill}</span>
+    <h1 class="split" data-split>{title}</h1>
+    <p class="hero-sub rv">{sub}</p>
+    <div class="hero-btns rv">
+      <a class="btn btn-light" href={primary.href} target={ext(primary.href) ? '_blank' : undefined} rel={ext(primary.href) ? 'noopener' : undefined}>{primary.label} <span class="arr" set:html={I('arrow')} /></a>
+      {secondary && <a class="btn btn-ghost" href={secondary.href} target={ext(secondary.href) ? '_blank' : undefined} rel={ext(secondary.href) ? 'noopener' : undefined}>{secondary.label}</a>}
+    </div>
+    {checks.length > 0 && (
+      <ul class="hero-checks rv">
+        {checks.map(c => <li><span set:html={I('check')} />{c}</li>)}
+      </ul>
+    )}
+  </div>
+  <div class="stage" data-p-stage>
+    <div class="stage-photos" aria-hidden="true">
+      <img class="on" src={photo} alt="" width="1100" height="1375" fetchpriority="high" />
+    </div>
+    <i class="corner"></i><i class="corner"></i><i class="corner"></i><i class="corner"></i>
+    <div class={`app${narrow ? ' p-narrow' : ''}`}>
+      <div class="app-top">
+        <KMark class="k" />
+        <b>{app.title}</b>{app.place && <span>· {app.place}</span>}
+        {app.tag && <span class="tag"><span class="dot" style="--c:var(--navy)"></span><span>{app.tag}</span></span>}
+      </div>
+      <div class="views p-views"><div class="view on"><slot /></div></div>
+      <span class="sample">Datos de ejemplo</span>
+    </div>
+    {toasts.length > 0 && (
+      <div class="toasts" aria-hidden="true">
+        {toasts.slice(0, 2).map((t, i) => (
+          <div class={`toast t${i + 1}`} data-p-toast><span class="ic" set:html={I(t.icon ?? (i ? 'check' : 'sync'))} /><span><b>{t.title}</b><span>{t.sub}</span></span></div>
+        ))}
+      </div>
+    )}
+  </div>
+</section>
+
+<style is:global>
+  .p-hero .p-views{min-height:0}
+  .p-hero .p-views .view{position:relative;inset:auto}
+  .p-hero .app.p-narrow{max-width:460px}
+</style>
+
+<script>
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll<HTMLElement>('[data-p-toast]').forEach((t, i) => {
+    if (reduce) t.classList.add('on');
+    else setTimeout(() => t.classList.add('on'), 1100 + i * 1300);
+  });
+</script>

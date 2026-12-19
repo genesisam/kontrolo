@@ -1,0 +1,22 @@
+---
+// Palabras grandes con ícono glass (como "Reserva / Vende / Factura" de la home).
+import GlassIcon from '../GlassIcon.astro';
+export interface Props {
+  items: { word: string; color: string; glyph: string; ink?: string }[];
+  sub?: string;
+  srTitle?: string;
+}
+const { items, sub, srTitle = 'Qué haces con Kontrolo' } = Astro.props;
+const hid = 'verbs-' + Math.random().toString(36).slice(2, 7);
+---
+<section class="verbs" aria-labelledby={hid}>
+  <h2 class="sr-only" id={hid}>{srTitle}</h2>
+  <ul class="verbs-list">
+    {items.map((v, i) => (
+      <li class="rv" style={`--ink:${v.color};transition-delay:${i * 0.08}s`}>
+        <GlassIcon size=".82em" color={v.color} ink={v.ink} glyph={v.glyph} />{v.word}
+      </li>
+    ))}
+  </ul>
+  {sub && <p class="verbs-sub rv">{sub}</p>}
+</section>

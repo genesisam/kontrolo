@@ -1,0 +1,28 @@
+---
+// Antes / después (dos tarjetas: "Hoy" y "Con Kontrolo").
+import { I } from '../icons';
+type Side = { label?: string; title: string; items: string[]; res?: string };
+export interface Props { title: string; lead?: string; bad: Side; good: Side }
+const { title, lead, bad, good } = Astro.props;
+const hid = 'vs-' + Math.random().toString(36).slice(2, 7);
+---
+<section class="vs" aria-labelledby={hid}>
+  <div class="wrap">
+    <h2 id={hid} class="split" data-split>{title}</h2>
+    {lead ? <p class="lead rv">{lead}</p> : <div style="height:48px"></div>}
+    <div class="vs-grid">
+      <div class="vs-card rv">
+        <small>{bad.label ?? 'Hoy'}</small>
+        <h3>{bad.title}</h3>
+        <ul>{bad.items.map(t => <li><span set:html={I('x')} />{t}</li>)}</ul>
+        {bad.res && <p class="res">{bad.res}</p>}
+      </div>
+      <div class="vs-card good rv">
+        <small>{good.label ?? 'Con Kontrolo'}</small>
+        <h3>{good.title}</h3>
+        <ul>{good.items.map(t => <li><span set:html={I('check')} />{t}</li>)}</ul>
+        {good.res && <p class="res">{good.res}</p>}
+      </div>
+    </div>
+  </div>
+</section>

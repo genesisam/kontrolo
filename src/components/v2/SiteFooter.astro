@@ -1,0 +1,50 @@
+---
+// Cierre del sitio: llamada final + footer en un solo bloque (ref. Attio). Compartido por todas las páginas v2.
+interface Props { cta?: boolean }
+const { cta = true } = Astro.props;
+const wa = 'https://api.whatsapp.com/send/?phone=573166973362&text=Hola,+me+gustaría+agendar+una+demo+de+Kontrolo';
+const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+---
+<footer class="end">
+  {cta && (<div class="end-cta">
+    <div class="end-photo" aria-hidden="true"><img src="/images/v2/voices.webp" alt="" loading="lazy" decoding="async" /></div>
+    <h2 class="split" data-split>Pruébalo 15 días, gratis.</h2>
+    <p class="rv">Sin tarjeta y sin permanencia. Te acompañamos a configurar tu negocio desde el primer día.</p>
+    <div class="end-btns rv">
+      <a class="btn btn-ghost" href={wa}>Hablar por WhatsApp</a>
+      <a class="btn btn-light" href="https://api.whatsapp.com/send/?phone=573166973362&text=Hola,+quiero+empezar+la+prueba+gratis+de+15+días+de+Kontrolo" target="_blank" rel="noopener">Empezar la prueba <span class="arr" set:html={arrow} /></a>
+    </div>
+  </div>)}
+  <div class="end-foot">
+    <div class="end-grid">
+      <a class="end-logo" href="/" aria-label="Kontrolo, inicio"><img src="/images/Logo-blanco-1.svg" alt="Kontrolo" /></a>
+      <nav aria-label="Soluciones"><h4>Soluciones</h4><ul>
+        <li><a href="/software-pms-para-hoteles">PMS para hoteles</a></li>
+        <li><a href="/software-erp">ERP para empresas</a></li>
+        <li><a href="/software-pos">POS para restaurantes</a></li>
+        <li><a href="/facturacion-electronica">Facturación electrónica</a></li>
+        <li><a href="/integraciones">Integraciones</a></li>
+      </ul></nav>
+      <nav aria-label="Aprende"><h4>Aprende</h4><ul>
+        <li><a href="/blog">Blog</a></li>
+        <li><a href="/recursos">Recursos</a></li>
+        <li><a href="/calendario-tributario">Calendario tributario</a></li>
+        <li><a href="/alternativas">Kontrolo vs. alternativas</a></li>
+      </ul></nav>
+      <nav aria-label="Empresa"><h4>Empresa</h4><ul>
+        <li><a href="/por-que-kontrolo">Por qué Kontrolo</a></li>
+        <li><a href="/contacto">Contacto</a></li>
+        <li><a href="https://kontrololatam.com/my/LOGINEMPRESA/">Ingresar ↗</a></li>
+        <li><a href={wa}>WhatsApp ↗</a></li>
+      </ul></nav>
+    </div>
+    <div class="end-bottom">
+      <div class="end-social">
+          <a href="https://www.instagram.com/kontrolo.co/" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></svg></a>
+          <a href="https://www.linkedin.com/company/kontrolo/" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8 10.5V16M8 7.8v.01M11.5 16v-5.5M11.5 13c0-1.6 1-2.6 2.3-2.6s2.2.9 2.2 2.6V16"/></svg></a>
+          <a href="https://www.youtube.com/@kontrolocolombia9976" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10.5 9.5v5l4.3-2.5z" fill="currentColor"/></svg></a>
+      </div>
+      <div class="end-legal"><span>© 2026 Kontrolo. Todos los derechos reservados.</span><a href="/privacy-policy">Política de privacidad</a><a href="/terms-conditions">Términos y condiciones</a></div>
+    </div>
+  </div>
+</footer>

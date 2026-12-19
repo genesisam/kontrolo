@@ -1,181 +1,148 @@
 ---
-import MainLayout from '../layouts/MainLayout.astro';
-import OptimizedImage from '../components/OptimizedImage.astro';
+import V2Layout from '../layouts/V2Layout.astro';
 
 const seo = {
   title: "Calendario Tributario 2026 Colombia | Kontrolo",
   description: "Consulta las fechas de vencimiento de la DIAN para 2026. Ingresa tu NIT y descubre cuándo te toca declarar Renta, IVA y Retefuente. ¡No pagues sanciones!",
 };
+
+const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+const check = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>';
 ---
 
-<MainLayout seo={seo}>
-  <div class="page-wrap">
-    
-    <!-- Hero Section con Buscador -->
-    <section class="section" style="background: linear-gradient(135deg, #05192D 0%, var(--color-primary) 100%); color: white; padding: 100px 20px 60px;">
-      <div class="container w-container" style="max-width: 800px; text-align: center;">
-        <div style="display: inline-block; background: rgba(255,255,255,0.1); padding: 6px 12px; border-radius: 20px; font-size: 13px; font-weight: 600; margin-bottom: 20px;">
-          📅 ACTUALIZADO 2026
-        </div>
-        <h1 style="font-size: 48px; font-weight: 800; line-height: 1.1; margin-bottom: 20px; color: white;">
-          Calendario Tributario DIAN
-        </h1>
-        <p style="font-size: 18px; color: rgba(255,255,255,0.8); margin-bottom: 40px;">
-          No dejes que los vencimientos te tomen por sorpresa. Ingresa los últimos 2 dígitos de tu NIT y averigua al instante tus fechas límite de pago.
-        </p>
+<V2Layout seo={seo}>
+  <section class="k-hero k-hero--center" style="--c:var(--blue)">
+    <div class="k-hero-in">
+      <div class="k-hero-copy">
+        <span class="k-eyebrow"><i class="dot" style="--c:var(--blue)"></i>Actualizado 2026</span>
+        <h1 class="split" data-split>Calendario Tributario DIAN</h1>
+        <p class="k-lead rv">No dejes que los vencimientos te tomen por sorpresa. Ingresa los últimos 2 dígitos de tu NIT y averigua al instante tus fechas límite de pago.</p>
 
-        <!-- Filtro Interactivo -->
-        <div class="nit-search-box" style="grid-template-columns: auto 1fr auto !important; padding-left: 0;">
-          <select id="tipoContribuyente" class="nit-input" style="padding-left: 20px; border-right: 1px solid var(--color-gray-100); cursor: pointer; max-width: 200px;">
-            <option value="natural">Persona Natural</option>
-            <option value="juridica">Persona Jurídica</option>
-            <option value="grandes">Gran Contribuyente</option>
-          </select>
-          <input type="number" id="nitInput" class="nit-input" style="padding-left: 15px;" placeholder="Dígito(s) NIT" max="99" min="0" />
-          <button id="btnBuscar" class="primary-button w-button nit-btn">
-            Consultar
-          </button>
-        </div>
-        <div id="errorMsg" style="color: #ffb4b4; font-size: 14px; margin-top: 15px; display: none;">Por favor ingresa 1 o 2 dígitos válidos.</div>
+        <form class="k-form nit-form rv" id="nitForm" novalidate>
+          <div class="nit-row">
+            <div class="k-field">
+              <label for="tipoContribuyente">Tipo de contribuyente</label>
+              <select id="tipoContribuyente" class="k-select">
+                <option value="natural">Persona Natural</option>
+                <option value="juridica">Persona Jurídica</option>
+                <option value="grandes">Gran Contribuyente</option>
+              </select>
+            </div>
+            <div class="k-field">
+              <label for="nitInput">Últimos dígitos del NIT</label>
+              <input type="number" id="nitInput" class="k-input" placeholder="Últimos 2 dígitos (Ej. 89)" max="99" min="0" inputmode="numeric" aria-describedby="errorMsg" />
+            </div>
+            <button type="button" id="btnBuscar" class="btn btn-blue">Consultar <span class="arr" set:html={arrow} /></button>
+          </div>
+          <div id="errorMsg" class="nit-error" role="alert" style="display:none">Por favor ingresa 1 o 2 dígitos válidos.</div>
+        </form>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- Resultados -->
-    <section class="section" style="padding: 60px 20px; background: var(--color-gray-50);">
-      <div class="container w-container" style="max-width: 900px;">
-        <div id="resultadosHeader" style="display: none; text-align: center; margin-bottom: 40px;">
-          <h3 style="font-size: 28px; color: var(--color-dark);">Vencimientos para el NIT terminado en <span id="nitDisplay" style="color: var(--color-primary); font-weight: 800;"></span></h3>
-          <p style="color: var(--color-gray-800);">Basado en el Decreto Oficial de la DIAN para 2026.</p>
-        </div>
-
-        <div id="defaultMsg" style="text-align: center; padding: 40px; color: var(--color-gray-500);">
-          <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="var(--color-gray-300)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom: 20px;"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
-          <h4>Ingresa tu NIT arriba para ver tus fechas exactas</h4>
-        </div>
-
-        <!-- Tarjetas de Vencimientos (Ocultas inicialmente) -->
-        <div id="tarjetasContainer" style="display: none; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px;">
-</div>
+  <section class="k-sec" style="padding-top:0" aria-live="polite">
+    <div class="k-in">
+      <div id="resultadosHeader" class="nit-results-head" style="display:none">
+        <h2>Vencimientos para el NIT terminado en <span id="nitDisplay"></span></h2>
+        <p>Basado en el Decreto Oficial de la DIAN para 2026.</p>
       </div>
-    </section>
 
-    <!-- Lead Capture / CTA -->
-    <section class="section" style="padding: 80px 20px; background: white;">
-      <div class="container w-container" style="max-width: 1100px;">
-        
-        <!-- Fila 1: Imagen | Texto -->
-        <div class="lead-grid" style="margin-bottom: 100px;">
-          <div>
-            <OptimizedImage src="/images/calendario-mujer.jpg" alt="Contador automatizando procesos con Kontrolo" class="rounded-feature-image" />
-          </div>
-          <div class="lead-content">
-            <h2 style="font-size: 36px; font-weight: 800; color: var(--color-dark); margin-bottom: 20px;">¿Cansado de calcular fechas a mano?</h2>
-            <p style="font-size: 16px; color: var(--color-gray-500); margin-bottom: 30px; line-height: 1.6;">
-              Únete a cientos de contadores que ya centralizan su operación con Kontrolo. Nuestro software ERP te alerta automáticamente de los vencimientos DIAN y genera los archivos XML en segundos.
-            </p>
-            <ul class="lead-list" style="list-style: none; padding: 0; margin-bottom: 30px;">
-              <li style="margin-bottom: 10px;">✅ Alertas automáticas de vencimientos</li>
-              <li style="margin-bottom: 10px;">✅ Integración directa con SIIGO y Alegra</li>
-              <li style="margin-bottom: 10px;">✅ Facturación electrónica ilimitada</li>
-            </ul>
-            <a href="/partners/contadores" class="primary-button w-button">Descubre el Programa para Contadores</a>
-          </div>
-        </div>
-
-        <!-- Fila 2: Formulario | Imagen -->
-        <div class="lead-grid">
-          <div style="background: #f4f6fa; padding: 40px; border-radius: 24px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.05);">
-            <h3 style="font-size: 24px; margin-bottom: 15px; font-weight: 700; color: var(--color-dark);">Descarga el Calendario en PDF</h3>
-            <p style="font-size: 14px; color: var(--color-gray-800); margin-bottom: 25px;">Obtén la versión completa para imprimir y pegar en tu oficina.</p>
-            <form class="w-form" style="display: flex; flex-direction: column; gap: 15px;">
-              <input type="email" placeholder="Tu correo electrónico" required style="padding: 15px; border-radius: 8px; border: 1px solid var(--color-gray-300); width: 100%; outline: none;" />
-              <button type="button" class="primary-button w-button" style="width: 100%; border: none; cursor: pointer; margin-top: 0;">Descargar PDF Gratis</button>
-            </form>
-            <div style="font-size: 12px; color: var(--color-gray-500); margin-top: 20px;">No enviamos SPAM. Solo herramientas útiles.</div>
-          </div>
-          <div>
-            <OptimizedImage src="/images/calendario-hombre.jpg" alt="Calendario Tributario PDF" class="rounded-feature-image" />
-          </div>
-        </div>
-
+      <div id="defaultMsg" class="nit-empty">
+        <span class="k-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg></span>
+        <h2>Ingresa tu NIT arriba para ver tus fechas exactas</h2>
       </div>
-    </section>
 
-    <style>
-      .rounded-feature-image {
-        width: 100%;
-        border-radius: 22px;
-        box-shadow: 0 20px 40px rgba(0,0,0,0.1);
-        display: block;
-      }
-      .nit-search-box {
-        background: white;
-        padding: 6px 6px 6px 20px;
-        border-radius: 50px;
-        display: grid !important;
-        grid-template-columns: 1fr auto;
-        align-items: center;
-        box-shadow: 0 15px 35px rgba(0,0,0,0.2);
-        max-width: 480px;
-        width: 100% !important;
-        margin: 0 auto;
-        box-sizing: border-box;
-      }
-      .nit-input {
-        border: none;
-        outline: none;
-        padding: 10px 0;
-        font-size: 16px;
-        color: var(--color-dark);
-        background: transparent;
-        width: 100%;
-      }
-      .nit-btn {
-        background: var(--color-primary) !important;
-        color: white !important;
-        border-radius: 40px;
-        margin-top: 0;
-        padding: 12px 28px;
-        white-space: nowrap;
-        border: none;
-        font-weight: 600;
-        cursor: pointer;
-        display: block !important;
-        visibility: visible !important;
-        opacity: 1 !important;
-      }
+      <div id="tarjetasContainer" class="k-grid" style="display:none"></div>
+    </div>
+  </section>
 
-      .lead-grid {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 60px;
-        align-items: center;
-      }
+  <section class="k-sec" aria-labelledby="cal-h">
+    <div class="k-in">
+      <div class="k-row" style="--c:var(--blue)">
+        <div class="k-row-copy">
+          <h2 id="cal-h" class="k-row-h">¿Cansado de calcular fechas a mano?</h2>
+          <p>Únete a cientos de contadores que ya centralizan su operación con Kontrolo. Nuestro software ERP te alerta automáticamente de los vencimientos DIAN y genera los archivos XML en segundos.</p>
+          <ul class="k-list">
+            <li><span class="k-chk" set:html={check} />Alertas automáticas de vencimientos</li>
+            <li><span class="k-chk" set:html={check} />Integración directa con SIIGO y Alegra</li>
+            <li><span class="k-chk" set:html={check} />Facturación electrónica ilimitada</li>
+          </ul>
+          <div class="k-btns"><a class="btn btn-blue" href="/partners/contadores">Descubre el Programa para Contadores <span class="arr" set:html={arrow} /></a></div>
+        </div>
+        <div class="k-row-art" aria-hidden="true">
+          <div class="k-win">
+            <div class="k-win-bar"><i></i><i></i><i></i><b>Vencimientos</b></div>
+            <div class="k-win-body">
+              <div class="k-win-row"><b>IVA bimestral</b><span class="k-tag">En 3 días</span></div>
+              <div class="k-win-row"><b>Retención en la fuente</b><span class="k-tag">En 12 días</span></div>
+              <div class="k-win-row"><b>Renta personas jurídicas</b><span class="k-tag">En 45 días</span></div>
+            </div>
+            <div class="k-sample">Datos de ejemplo</div>
+          </div>
+        </div>
+      </div>
 
-      @media (max-width: 768px) {
-        .nit-search-box {
-          padding: 6px 6px 6px 15px;
-        }
-        .nit-btn {
-          padding: 10px 20px;
-          font-size: 14px;
-        }
+      <div class="k-row k-row--rev" style="--c:var(--erp)">
+        <div class="k-row-copy">
+          <h2 class="k-row-h">Descarga el Calendario en PDF</h2>
+          <p>Obtén la versión completa para imprimir y pegar en tu oficina.</p>
+          <form class="k-form pdf-form">
+            <div class="k-field">
+              <label for="pdfEmail">Tu correo electrónico</label>
+              <input id="pdfEmail" type="email" class="k-input" placeholder="Tu correo electrónico" required autocomplete="email" />
+            </div>
+            <button type="button" class="btn btn-dark">Descargar PDF gratis</button>
+            <p class="k-note">No enviamos SPAM. Solo herramientas útiles.</p>
+          </form>
+        </div>
+        <div class="k-row-art" aria-hidden="true">
+          <div class="k-win">
+            <div class="k-win-bar"><i></i><i></i><i></i><b>Calendario 2026</b></div>
+            <div class="k-win-body">
+              <div class="k-win-row"><b>Febrero</b><span class="k-tag">Retefuente · Grandes</span></div>
+              <div class="k-win-row"><b>Marzo</b><span class="k-tag">IVA bimestral</span></div>
+              <div class="k-win-row"><b>Agosto</b><span class="k-tag">Renta personas naturales</span></div>
+            </div>
+            <div class="k-sample">Datos de ejemplo</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</V2Layout>
 
-        .lead-grid {
-          grid-template-columns: 1fr;
-          text-align: center;
-          gap: 40px;
-        }
-        .lead-list {
-          text-align: left;
-          display: inline-block;
-        }
-      }
-    </style>
+<style>
+  .nit-form{width:100%;max-width:760px;text-align:left}
+  .nit-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:12px;align-items:end;background:#fff;border:1px solid var(--line);border-radius:22px;padding:16px}
+  .nit-row .btn{height:50px}
+  .nit-row .arr,.k-btns .arr{width:16px;height:16px;display:inline-block}
+  .nit-error{color:#b42318;font-size:14px;font-weight:500;text-align:center}
+  .nit-results-head{text-align:center;margin-bottom:36px}
+  .nit-results-head h2{font-size:clamp(26px,3vw,40px);color:var(--navy)}
+  .nit-results-head span{color:var(--blue)}
+  .nit-results-head p{color:var(--mute);margin-top:8px}
+  .nit-empty{display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center;padding:40px 0;color:var(--mute)}
+  .nit-empty h2{font-size:clamp(20px,2vw,26px);color:var(--navy);font-family:var(--body);font-weight:600;letter-spacing:0}
+  .k-row-h{font-size:clamp(28px,3vw,42px);color:var(--navy)}
+  .k-chk{display:inline-grid;place-items:center;width:20px;height:20px;flex:none;margin-top:2px;border-radius:50%;background:color-mix(in srgb,var(--c,var(--blue)) 35%,#fff)}
+  .k-chk :global(svg){width:12px;height:12px;fill:none;stroke:var(--navy);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+  .pdf-form{max-width:420px}
+  .pdf-form .btn{justify-content:center}
+  .k-input:focus-visible,.k-select:focus-visible,.btn:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+  /* tarjetas generadas por JS */
+  :global(.tax-card){gap:12px}
+  :global(.tax-card h3){margin-bottom:6px}
+  :global(.tax-date){display:flex;flex-direction:column;gap:4px;padding:14px 16px;border-radius:14px;background:color-mix(in srgb,var(--c) 22%,#fff)}
+  :global(.tax-date span){font-size:13px;font-weight:600;color:var(--navy);opacity:.75}
+  :global(.tax-date strong){font:600 22px/1.15 var(--head);letter-spacing:-.02em;color:var(--navy)}
+  :global(.tax-card p){font-size:14px}
+  @media(max-width:760px){
+    .nit-row{grid-template-columns:1fr}
+    .nit-row .btn{width:100%;justify-content:center}
+  }
+</style>
 
-  </div>
-
-    <script>
+<script>
     document.addEventListener('DOMContentLoaded', () => {
       const btn = document.getElementById('btnBuscar');
       const input = document.getElementById('nitInput');
@@ -225,19 +192,19 @@ const seo = {
 
       function crearTarjeta(color, titulo, fechas, descripcion) {
         let fechasHtml = fechas.map(f => `
-          <div style="background: ${color}15; padding: 15px; border-radius: 8px; margin-bottom: 10px;">
-            <div style="font-size: 13px; color: ${color}; font-weight: 600;">${f.label}</div>
-            <div style="font-size: 20px; font-weight: 800; color: var(--color-dark);">${f.val}</div>
+          <div class="tax-date">
+            <span>${f.label}</span>
+            <strong>${f.val}</strong>
           </div>
         `).join('');
 
         return `
-          <div class="tax-card" style="background: white; padding: 30px; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); border-top: 4px solid ${color};">
-            <div style="font-size: 14px; font-weight: 700; color: var(--color-gray-800); text-transform: uppercase; margin-bottom: 10px;">Impuesto</div>
-            <h4 style="font-size: 22px; color: var(--color-dark); margin-bottom: 20px;">${titulo}</h4>
+          <article class="k-card tax-card" style="--c: ${color};">
+            <span class="k-eyebrow"><i class="dot"></i>Impuesto</span>
+            <h3>${titulo}</h3>
             ${fechasHtml}
-            <p style="font-size: 14px; color: var(--color-gray-800);">${descripcion}</p>
-          </div>
+            <p>${descripcion}</p>
+          </article>
         `;
       }
 
@@ -252,24 +219,24 @@ const seo = {
               break;
             }
           }
-          html += crearTarjeta('var(--color-primary)', 'Declaración de Renta', [{label: 'Fecha Límite:', val: fechaRenta}], 'Personas Naturales. Corresponde al pago único y declaración.');
+          html += crearTarjeta('var(--blue)', 'Declaración de Renta', [{label: 'Fecha Límite:', val: fechaRenta}], 'Personas Naturales. Corresponde al pago único y declaración.');
           
         } else if (tipo === 'juridica') {
-          html += crearTarjeta('var(--color-primary)', 'Declaración de Renta', [
+          html += crearTarjeta('var(--blue)', 'Declaración de Renta', [
             {label: 'Declaración y Pago 1a Cuota:', val: jur1[lastDigit] + ' 2026'},
             {label: 'Pago 2a Cuota:', val: jur2[lastDigit] + ' 2026'}
           ], 'Personas Jurídicas. Corresponde a las 2 cuotas reglamentarias.');
-          html += crearTarjeta('#00c389', 'IVA (Bimestral)', [{label: 'Periodo Enero-Febrero:', val: ivaMap[lastDigit] + ' 2026'}], 'Aplica para empresas que superen los topes de ingresos.');
-          html += crearTarjeta('#ff5a5f', 'Retención en la Fuente', [{label: 'Periodo Enero:', val: reteMap[lastDigit] + ' 2026'}], 'Declaración mensual.');
+          html += crearTarjeta('var(--erp)', 'IVA (Bimestral)', [{label: 'Periodo Enero-Febrero:', val: ivaMap[lastDigit] + ' 2026'}], 'Aplica para empresas que superen los topes de ingresos.');
+          html += crearTarjeta('var(--pos)', 'Retención en la Fuente', [{label: 'Periodo Enero:', val: reteMap[lastDigit] + ' 2026'}], 'Declaración mensual.');
 
         } else if (tipo === 'grandes') {
-          html += crearTarjeta('var(--color-primary)', 'Declaración de Renta', [
+          html += crearTarjeta('var(--blue)', 'Declaración de Renta', [
             {label: 'Pago 1a Cuota:', val: grandes1[lastDigit] + ' 2026'},
             {label: 'Declaración y Pago 2a Cuota:', val: grandes2[lastDigit] + ' 2026'},
             {label: 'Pago 3a Cuota:', val: grandes3[lastDigit] + ' 2026'}
           ], 'Grandes Contribuyentes. Corresponde a las 3 cuotas reglamentarias.');
-          html += crearTarjeta('#00c389', 'IVA (Bimestral)', [{label: 'Periodo Enero-Febrero:', val: ivaMap[lastDigit] + ' 2026'}], 'Aplica de forma obligatoria.');
-          html += crearTarjeta('#ff5a5f', 'Retención en la Fuente', [{label: 'Periodo Enero:', val: reteMap[lastDigit] + ' 2026'}], 'Declaración mensual.');
+          html += crearTarjeta('var(--erp)', 'IVA (Bimestral)', [{label: 'Periodo Enero-Febrero:', val: ivaMap[lastDigit] + ' 2026'}], 'Aplica de forma obligatoria.');
+          html += crearTarjeta('var(--pos)', 'Retención en la Fuente', [{label: 'Periodo Enero:', val: reteMap[lastDigit] + ' 2026'}], 'Declaración mensual.');
         }
 
         tarjetasContainer.innerHTML = html;
@@ -321,6 +288,7 @@ const seo = {
         defaultMsg.style.display = 'none';
         resultadosHeader.style.display = 'block';
         tarjetasContainer.style.display = 'grid';
+        resultadosHeader.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
       });
 
       input.addEventListener('keypress', (e) => {
@@ -328,4 +296,3 @@ const seo = {
       });
     });
   </script>
-</MainLayout>

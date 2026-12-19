@@ -63,12 +63,12 @@ Nota Legal: Este modelo fue generado con la herramienta de Inteligencia Artifici
   return (
     <div style={{ width: '100%', maxWidth: '1000px', margin: '0 auto', fontFamily: '"General Sans", sans-serif' }}>
       
-      <div style={{ background: 'linear-gradient(135deg, #a21caf 0%, #d946ef 100%)', color: 'var(--color-white)', padding: '24px', borderRadius: '16px 16px 0 0', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+      <div style={{ background: 'var(--color-primary)', color: 'var(--color-white)', padding: '24px', borderRadius: '16px 16px 0 0', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <div>
           <h4 style={{ margin: 0, fontSize: '18px', fontWeight: 600, color: 'var(--color-white)' }}>Generador de Contratos Laborales (IA)</h4>
           <p style={{ margin: 0, opacity: 0.9, fontSize: '14px', color: 'var(--color-white)' }}>Crea un Contrato a Término Indefinido blindado legalmente en segundos.</p>
         </div>
-        <div style={{ background: 'rgba(255,255,255,0.2)', padding: '6px 12px', borderRadius: '100px', fontSize: '12px', fontWeight: 'bold', color: 'var(--color-white)' }}>✨ AI Powered</div>
+        <div style={{ background: 'rgba(255,255,255,0.2)', padding: '6px 12px', borderRadius: '100px', fontSize: '12px', fontWeight: 'bold', color: 'var(--color-white)' }}>Asistido por IA</div>
       </div>
 
       <div style={{ background: 'var(--color-white)', display: 'grid', gridTemplateColumns: '1fr 1fr', minHeight: '500px', borderRadius: '0 0 16px 16px', boxShadow: '0 10px 30px rgba(0,0,0,0.05)', overflow: 'hidden' }}>
@@ -96,7 +96,7 @@ Nota Legal: Este modelo fue generado con la herramienta de Inteligencia Artifici
             disabled={isGenerating}
             style={{ width: '100%', marginTop: '32px', padding: '16px', background: isGenerating ? 'var(--color-gray-200)' : 'var(--color-dark)', color: isGenerating ? 'var(--color-gray-500)' : 'var(--color-white)', border: 'none', borderRadius: '8px', fontSize: '15px', fontWeight: 600, cursor: isGenerating ? 'not-allowed' : 'pointer', transition: 'all 0.2s' }}
           >
-            {isGenerating ? 'Generando documento...' : 'Generar Contrato Legal ✨'}
+            {isGenerating ? 'Generando documento...' : 'Generar contrato legal'}
           </button>
         </div>
 
@@ -111,8 +111,7 @@ Nota Legal: Este modelo fue generado con la herramienta de Inteligencia Artifici
           
           <div style={{ flex: 1, background: 'var(--color-white)', border: '1px solid var(--color-gray-100)', borderRadius: '8px', padding: '24px', fontSize: '13px', lineHeight: '1.6', color: 'var(--color-gray-800)', overflowY: 'auto', maxHeight: '400px', whiteSpace: 'pre-wrap' }}>
             {isGenerating ? (
-              <div style={{ height: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', color: '#a21caf' }}>
-                <div style={{ fontSize: '24px', marginBottom: '16px' }}>⚙️</div>
+              <div style={{ height: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', color: 'var(--color-primary)' }}>
                 Estructurando marco legal colombiano...
               </div>
             ) : contractText ? (

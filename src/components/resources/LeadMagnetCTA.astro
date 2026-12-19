@@ -1,76 +1,30 @@
 ---
-import Badge from '../ui/Badge.astro';
-import Button from '../ui/Button.astro';
+const wa = 'https://api.whatsapp.com/send/?phone=573166973362&text=Hola,+me+gustaría+agendar+una+demo+de+Kontrolo';
+const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 ---
 
-<div class="lead-magnet-cta-box">
-  
-  <Badge variant="black">DEJA DE CALCULAR A MANO</Badge>
-  
-  <h2 class="lead-magnet-title">
-    ¿Cuánto tiempo pierdes en Excel cada mes?
-  </h2>
-  
-  <p class="lead-magnet-desc">
-    Automatiza tu nómina, liquidaciones, impuestos y contabilidad con Kontrolo. Un ecosistema completo conectado a la DIAN.
-  </p>
-  
-  <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
-    <Button href="/contacto" variant="primary">
-      Empezar 15 Días Gratis
-    </Button>
-    <Button href="/contacto" variant="white-outline">
-      Hablar con Asesor
-    </Button>
+<aside class="lm-box" aria-labelledby="lm-h">
+  <span class="lm-eyebrow">Deja de calcular a mano</span>
+  <h2 id="lm-h">¿Cuánto tiempo pierdes en Excel cada mes?</h2>
+  <p>Automatiza tu nómina, liquidaciones, impuestos y contabilidad con Kontrolo. Un ecosistema completo conectado a la DIAN.</p>
+  <div class="lm-btns">
+    <a class="btn btn-light" href="https://api.whatsapp.com/send/?phone=573166973362&text=Hola,+quiero+empezar+la+prueba+gratis+de+15+días+de+Kontrolo" target="_blank" rel="noopener">Empezar 15 días gratis <span class="arr" set:html={arrow} /></a>
+    <a class="btn btn-ghost" href={wa} target="_blank" rel="noopener">Hablar con un asesor</a>
   </div>
-  
-  <div style="margin-top: 32px; display: flex; gap: 24px; justify-content: center; opacity: 0.6; font-size: 13px; flex-wrap: wrap;">
-    <span style="display: flex; align-items: center; gap: 6px;">✓ Nómina Electrónica</span>
-    <span style="display: flex; align-items: center; gap: 6px;">✓ Facturación DIAN</span>
-    <span style="display: flex; align-items: center; gap: 6px;">✓ Contabilidad Automatizada</span>
-  </div>
-
-</div>
+  <ul class="lm-checks">
+    <li>Nómina electrónica</li>
+    <li>Facturación DIAN</li>
+    <li>Contabilidad automatizada</li>
+  </ul>
+</aside>
 
 <style>
-  .lead-magnet-cta-box {
-    background: linear-gradient(135deg, var(--color-dark) 0%, #1a1a2e 100%);
-    color: var(--color-white);
-    padding: 48px;
-    border-radius: 24px;
-    text-align: center;
-    max-width: 900px;
-    margin: 40px auto 0;
-    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
-  }
-  .lead-magnet-title {
-    font-size: 36px;
-    margin-bottom: 20px;
-    font-weight: 800;
-    line-height: 1.2;
-    color: var(--color-white);
-  }
-  .lead-magnet-desc {
-    font-size: 18px;
-    opacity: 0.9;
-    max-width: 600px;
-    margin: 0 auto 32px;
-    line-height: 1.5;
-    color: var(--color-white);
-  }
-
-  @media (max-width: 767px) {
-    .lead-magnet-cta-box {
-      padding: 32px 20px;
-      margin: 40px 16px 0;
-      border-radius: 16px;
-    }
-    .lead-magnet-title {
-      font-size: 28px;
-    }
-    .lead-magnet-desc {
-      font-size: 16px;
-      margin-bottom: 24px;
-    }
-  }
+  .lm-box{background:var(--blue);color:#fff;padding:clamp(32px,5vw,56px);border-radius:var(--r-lg);text-align:center;max-width:900px;margin:40px auto 0;display:flex;flex-direction:column;align-items:center;gap:18px}
+  .lm-eyebrow{font:600 13px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.75)}
+  .lm-box h2{font-size:clamp(28px,3.4vw,44px);color:#fff}
+  .lm-box p{color:rgba(255,255,255,.85);max-width:56ch;font-size:18px}
+  .lm-btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+  .lm-btns .arr{width:16px;height:16px;display:inline-block}
+  .lm-checks{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:center;font-size:14px;color:rgba(255,255,255,.8)}
+  .lm-checks li::before{content:"";display:inline-block;width:14px;height:14px;margin-right:8px;vertical-align:-2px;border-radius:50%;background:rgba(255,255,255,.25) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/9px no-repeat}
 </style>

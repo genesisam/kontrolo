@@ -80,7 +80,7 @@ export default function EmployeeCostCalculator() {
     <div style={{ width: '100%', maxWidth: '900px', margin: '0 auto', fontFamily: '"General Sans", sans-serif' }}>
       
       {/* HEADER */}
-      <div style={{ background: '#05192D', color: 'var(--color-white)', padding: '24px', borderRadius: '16px 16px 0 0', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '16px' }}>
+      <div style={{ background: 'var(--color-dark)', color: 'var(--color-white)', padding: '24px', borderRadius: '16px 16px 0 0', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '16px' }}>
         <div>
           <h4 style={{ margin: 0, fontSize: '18px', fontWeight: 600, color: 'var(--color-white)' }}>Calculadora de Costo Laboral</h4>
           <p style={{ margin: 0, opacity: 0.9, fontSize: '14px', color: '#a0aec0' }}>Descubre el costo real de un empleado para tu empresa en 2026.</p>
@@ -200,7 +200,7 @@ export default function EmployeeCostCalculator() {
                 </div>
 
                 {/* COSTO TOTAL ANUAL */}
-                <div style={{ background: '#05192D', padding: '20px', borderRadius: '12px', color: 'var(--color-white)' }}>
+                <div style={{ background: 'var(--color-dark)', padding: '20px', borderRadius: '12px', color: 'var(--color-white)' }}>
                   <div style={{ fontSize: '14px', color: '#a0aec0', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: '4px' }}>Costo Total Anualizado</div>
                   <div style={{ fontSize: '28px', fontWeight: 800, color: 'var(--color-white)', lineHeight: '1.2' }}>{formatCurrency(costoAnualTotal)}</div>
                   <div style={{ fontSize: '13px', color: '#a0aec0', marginTop: '8px', opacity: 0.8 }}>Proyección asumiendo 12 meses.</div>

@@ -1,0 +1,12 @@
+---
+// Sección de tarjetas apiladas (sticky) con titular centrado. Las tarjetas van en el slot (StackCard).
+export interface Props { title: string; lead?: string; id?: string }
+const { title, lead, id = 'stack-h' } = Astro.props;
+---
+<section class="suite" aria-labelledby={id}>
+  <div class="suite-head">
+    <h2 id={id} class="split" data-split>{title}</h2>
+    {lead && <p class="rv">{lead}</p>}
+  </div>
+  <div class="stack"><slot /></div>
+</section>

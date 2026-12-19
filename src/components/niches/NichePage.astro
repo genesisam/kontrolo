@@ -1,0 +1,209 @@
+---
+// Plantilla única de las páginas de industria (/pms/[nicho], /erp/[nicho], /pos/[nicho]).
+// Usa las mismas secciones de la home. Los datos vienen de Sanity (tipo "niche").
+import V2Layout from '../../layouts/V2Layout.astro';
+import Faq from '../v2/Faq.astro';
+import ProductHero from '../v2/sections/ProductHero.astro';
+import Mock from '../v2/sections/Mock.astro';
+import Stack from '../v2/sections/Stack.astro';
+import StackCard from '../v2/sections/StackCard.astro';
+import Orbit from '../v2/sections/Orbit.astro';
+import VsSection from '../v2/sections/VsSection.astro';
+import Voices from '../v2/sections/Voices.astro';
+import { I, quotes as siteQuotes } from '../v2/icons';
+import { nicheCopy, vsShort, type IndustryType } from './content';
+
+interface Pain { title?: string; point?: string; description?: string; icon?: string }
+interface Feature { title: string; description: string; isReversed?: boolean }
+interface Testimonial { authorName: string; authorRole?: string; companyName?: string; quote: string; rating?: number }
+interface Related { slug: string; industryName: string; industryType: string; heroImageUrl?: string }
+interface Niche {
+  industryName: string;
+  heroHeadline?: string;
+  heroSubheadline?: string;
+  heroImageUrl?: string;
+  clientCount?: string;
+  rating?: string;
+  painPoints?: (string | Pain | null)[];
+  features?: Feature[];
+  testimonials?: Testimonial[];
+  faqs?: { question: string; answer: unknown }[];
+}
+interface Props {
+  type: IndustryType;
+  niche: Niche;
+  seo: Record<string, unknown>;
+  related?: Related[];
+}
+
+const { type, niche, seo, related = [] } = Astro.props;
+const name = niche.industryName || 'tu negocio';
+const label = type.toUpperCase();
+const kind = { pms: 'Hoteles y alojamientos', erp: 'Gestión empresarial', pos: 'Punto de venta' }[type];
+const copy = nicheCopy(name)[type];
+const vs = vsShort[type];
+const img = (u: string | undefined, w: number) => (u ? `${u}?w=${w}&fm=webp&q=72` : undefined);
+const photo = img(niche.heroImageUrl, 1100) ?? `/images/v2/hero-${type}.webp`;
+
+// Colores de las tarjetas apiladas: empieza por el del software y rota.
+const palette = { pms: ['var(--pms)', 'var(--erp)', 'var(--pos)'], erp: ['var(--erp)', 'var(--pms)', 'var(--pos)'], pos: ['var(--pos)', 'var(--erp)', 'var(--pms)'] }[type];
+
+const cfg = {
+  pms: {
+    app: { title: 'Housekeeping', place: name },
+    hero: 'hk' as const,
+    toasts: [{ title: 'Nueva reserva · Booking.com', sub: 'Hab. 102 · 3 noches', icon: 'sync' }, { title: 'Factura FE-1042 aceptada', sub: 'Enviada a la DIAN y al huésped', icon: 'check' }],
+    cards: [{ m: 'channels' as const, t: 'Canales' }, { m: 'cal' as const, t: 'Disponibilidad' }, { m: 'docs' as const, t: 'Documentos' }],
+    nodes: [['Reservas', 'var(--pms)'], ['Channel manager', 'var(--pms)'], ['Check-in', 'var(--pms)'], ['Housekeeping', 'var(--erp)'], ['Restaurante', 'var(--pos)'], ['Inventario', 'var(--erp)'], ['Contabilidad', 'var(--erp)'], ['Facturación DIAN', 'var(--blue)']],
+  },
+  erp: {
+    app: { title: 'Inventario', place: name },
+    hero: 'inv' as const,
+    toasts: [{ title: 'Stock bajo · Pintura blanca', sub: 'Quedan 18 · orden sugerida', icon: 'box' }, { title: 'Factura FE-1043 aceptada', sub: 'Enviada a la DIAN', icon: 'check' }],
+    cards: [{ m: 'kpi' as const, t: 'Tablero' }, { m: 'docs' as const, t: 'Documentos' }, { m: 'cash' as const, t: 'Ventas' }],
+    nodes: [['Inventario', 'var(--erp)'], ['Compras', 'var(--erp)'], ['Ventas', 'var(--pos)'], ['Nómina', 'var(--erp)'], ['Contabilidad', 'var(--erp)'], ['Tesorería', 'var(--pms)'], ['Reportes', 'var(--pms)'], ['Facturación DIAN', 'var(--blue)']],
+  },
+  pos: {
+    app: { title: 'Salón', place: name },
+    hero: 'pos' as const,
+    toasts: [{ title: 'Comanda enviada a cocina', sub: 'Mesa 7 · 3 platos', icon: 'chef' }, { title: 'Documento POS enviado', sub: 'Aceptado por la DIAN', icon: 'check' }],
+    cards: [{ m: 'cash' as const, t: 'Caja 1' }, { m: 'kds' as const, t: 'Cocina' }, { m: 'inv' as const, t: 'Inventario' }],
+    nodes: [['Ventas', 'var(--pos)'], ['Caja y arqueo', 'var(--pos)'], ['Comandas', 'var(--pos)'], ['Domicilios', 'var(--pos)'], ['Inventario', 'var(--erp)'], ['Recetas', 'var(--erp)'], ['Clientes', 'var(--pms)'], ['Facturación DIAN', 'var(--blue)']],
+  },
+}[type];
+
+const first = (s = '') => { const m = s.match(/^.+?[.!?](\s|$)/); return (m ? m[0] : s).trim(); };
+const short = (s: string) => s.split(/,| — | – /)[0].trim();
+
+const pains = (niche.painPoints || []).filter(Boolean).map((p) => {
+  const o = typeof p === 'string' ? { title: p } : (p as Pain);
+  return { title: o.title || o.point || '', description: o.description };
+}).filter((p) => p.title).slice(0, 4);
+
+// Funcionalidades (Sanity) → tarjetas apiladas; dos beneficios por tarjeta como viñetas.
+const featIcons = { pms: ['calendar', 'broom', 'receipt'], erp: ['chart', 'receipt', 'box'], pos: ['cash', 'chef', 'box'] }[type];
+const features = (niche.features && niche.features.length ? niche.features : copy.benefits.slice(0, 3).map(b => ({ title: b, description: '' }))).slice(0, 3);
+const cards = features.map((f, i) => ({
+  title: f.title,
+  text: first(f.description),
+  feats: copy.benefits.slice(i * 2, i * 2 + 2).map((b, k) => ({ icon: k ? 'check' : featIcons[i], text: short(b) })),
+  color: palette[i % 3],
+  mock: cfg.cards[i % 3],
+}));
+
+const flatten = (a: unknown): string =>
+  typeof a === 'string' ? a
+    : Array.isArray(a) ? a.map((b: any) => (b?.children || []).map((c: any) => c.text).join('')).join(' ')
+    : '';
+// El texto largo de la página va a preguntas frecuentes.
+const faqItems = [
+  { q: `¿Qué es un software ${label} para ${name}?`, a: copy.whatIs },
+  { q: `¿Cómo funciona Kontrolo ${label}?`, a: copy.howItWorks },
+  { q: `¿Para quién es Kontrolo ${label}?`, a: copy.whoIsFor },
+  { q: `¿Qué incluye Kontrolo ${label} para ${name}?`, a: copy.intro },
+  ...(niche.faqs || []).map((f) => ({ q: f.question, a: flatten(f.answer) })),
+].filter((f) => f.q && f.a);
+
+const color = `var(--${type})`;
+const voices = (niche.testimonials || []).filter(t => t?.quote).map((t) => ({ c: color, t: t.companyName || t.authorRole || name, q: t.quote, n: t.authorName }));
+const voiceList = voices.length ? voices : siteQuotes.filter(q => q.sw === type);
+---
+<V2Layout seo={seo as any}>
+  <ProductHero
+    sw={type}
+    pill={`${label} · ${kind}`}
+    title={niche.heroHeadline || `Kontrolo ${label} para ${name}`}
+    sub={niche.heroSubheadline || first(copy.intro)}
+    photo={photo}
+    checks={['Facturación DIAN incluida', 'Sin permanencia', 'Prueba sin tarjeta']}
+    app={{ ...cfg.app, tag: label }}
+    toasts={cfg.toasts}
+  >
+    <Mock kind={cfg.hero} />
+  </ProductHero>
+
+  {pains.length > 0 && (
+    <section class="nx" aria-labelledby="nx-pain" style={`--c:${color}`}>
+      <div class="wrap nx-grid">
+        <div class="nx-head">
+          <p class="nx-note"><span class="dot"></span>Tus retos</p>
+          <h2 id="nx-pain" class="split" data-split>Lo que hoy te frena.</h2>
+        </div>
+        <ol class="nx-list">
+          {pains.map((p, i) => (
+            <li class="rv">
+              <span class="nx-n">{String(i + 1).padStart(2, '0')}</span>
+              <div><h3>{p.title}</h3>{p.description && <p>{first(p.description)}</p>}</div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  )}
+
+  <Stack title={`Kontrolo ${label} para ${name}.`} lead="Todo tu negocio en un solo sistema, con la facturación DIAN incluida." id="nx-stack">
+    {cards.map((c, i) => (
+      <StackCard i={i} color={c.color} who={c.mock.t} title={c.title} text={c.text} feats={c.feats} app={{ title: c.mock.t, place: name }}>
+        <Mock kind={c.mock.m} place={name} />
+      </StackCard>
+    ))}
+  </Stack>
+
+  <Orbit left="Todo tu negocio," right="conectado." nodes={cfg.nodes as [string, string][]} />
+
+  <VsSection
+    title={`${name}: con y sin Kontrolo.`}
+    bad={{ label: 'Sin Kontrolo', title: 'Herramientas sueltas', items: vs.bad }}
+    good={{ title: 'Un solo sistema', items: vs.good }}
+  />
+
+  <Voices title="Lo que dicen nuestros clientes" quotes={voiceList} />
+
+  {faqItems.length > 0 && (
+    <Faq items={faqItems} id="faq-nicho" title={`Preguntas sobre Kontrolo para ${name}`} />
+  )}
+
+  {related.length > 0 && (
+    <section class="nx nx-rel" aria-labelledby="nx-rel">
+      <div class="wrap">
+        <h2 id="nx-rel" class="split" data-split>Más industrias con Kontrolo.</h2>
+        <div class="nx-rel-grid">
+          {related.map((r) => (
+            <a class="nx-rel-card rv" style={`--c:var(--${r.industryType})`} href={`/${r.industryType}/${r.slug}`}>
+              <img src={img(r.heroImageUrl, 700) ?? `/images/v2/hero-${r.industryType}.webp`} alt="" loading="lazy" decoding="async" />
+              <span class="nx-rel-tag"><span class="dot"></span>{r.industryType.toUpperCase()}</span>
+              <span class="nx-rel-name">{r.industryName}<span class="arr" set:html={I('arrow')} /></span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+</V2Layout>
+
+<style>
+  .nx{padding:120px 0}
+  .nx-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,5vw,80px);align-items:start}
+  .nx-head{position:sticky;top:120px}
+  .nx-note{display:flex;align-items:center;gap:8px;font:600 14px/1 var(--body);color:var(--mute);margin-bottom:16px}
+  .nx-note .dot{width:10px;height:10px}
+  .nx-head h2{font-size:clamp(36px,4.6vw,64px)}
+  .nx-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+  .nx-list li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;padding:26px 0;border-bottom:1px solid var(--line)}
+  .nx-n{font:600 40px/1 var(--head);color:transparent;-webkit-text-stroke:1.5px var(--c);letter-spacing:-.03em}
+  .nx-list h3{font-size:clamp(20px,1.9vw,26px)}
+  .nx-list p{margin-top:8px;color:var(--mute);max-width:52ch}
+  .nx-rel h2{font-size:clamp(34px,4.4vw,60px);margin-bottom:40px}
+  .nx-rel-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .nx-rel-card{position:relative;display:flex;flex-direction:column;justify-content:space-between;aspect-ratio:4/5;border-radius:var(--r-lg);overflow:hidden;padding:22px;color:#fff;text-decoration:none;isolation:isolate}
+  .nx-rel-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .8s var(--ease)}
+  .nx-rel-card::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(11,13,16,.15) 30%,rgba(11,13,16,.75))}
+  .nx-rel-card:hover img{transform:scale(1.05)}
+  .nx-rel-tag{align-self:flex-start;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.92);color:var(--navy);border-radius:999px;padding:7px 12px;font:600 13px/1 var(--body)}
+  .nx-rel-tag .dot{width:9px;height:9px}
+  .nx-rel-name{display:flex;align-items:center;justify-content:space-between;gap:12px;font:600 clamp(24px,2.4vw,32px)/1.1 var(--head)}
+  .nx-rel-name .arr{width:22px;flex:none}
+  .nx-rel-card:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+  @media(max-width:1020px){.nx-grid{grid-template-columns:minmax(0,1fr)}.nx-head{position:static}.nx-rel-grid{grid-template-columns:minmax(0,1fr)}.nx-rel-card{aspect-ratio:16/10}}
+  @media(max-width:640px){.nx{padding:80px 0}.nx-list li{grid-template-columns:52px minmax(0,1fr)}.nx-n{font-size:30px}}
+</style>

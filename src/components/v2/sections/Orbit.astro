@@ -1,0 +1,24 @@
+---
+// "Todo tu negocio, conectado": órbita de módulos alrededor del logo.
+import KMark from '../KMark.astro';
+export interface Props { left: string; right: string; nodes: [string, string][]; note?: string }
+const { left, right, nodes, note } = Astro.props;
+const hid = 'orbit-' + Math.random().toString(36).slice(2, 7);
+---
+<section class="link" aria-labelledby={hid}>
+  <div class="wrap">
+    <div class="link-grid">
+      <h2 class="l split" data-split id={hid}>{left}</h2>
+      <div class="orbit" aria-hidden="true">
+        <div class="ring">
+          {nodes.map(([t, c], i) => (
+            <div class="node" style={`--a:${(360 / nodes.length) * i}deg`}><span><em><span class="dot" style={`--c:${c}`}></span>{t}</em></span></div>
+          ))}
+        </div>
+        <div class="core"><KMark /></div>
+      </div>
+      <h2 class="r split" data-split>{right}</h2>
+    </div>
+    {note && <p class="link-note rv" set:html={note} />}
+  </div>
+</section>

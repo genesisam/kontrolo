@@ -44,7 +44,7 @@ export default function DianInterestCalculator() {
 
   return (
     <div style={{ width: '100%', maxWidth: '900px', margin: '0 auto', fontFamily: '"General Sans", sans-serif' }}>
-      <div style={{ background: '#0056ff', color: 'var(--color-white)', padding: '24px', borderRadius: '16px 16px 0 0', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '16px' }}>
+      <div style={{ background: 'var(--color-primary)', color: 'var(--color-white)', padding: '24px', borderRadius: '16px 16px 0 0', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '16px' }}>
         <div>
           <h4 style={{ margin: 0, fontSize: '18px', fontWeight: 600, color: 'var(--color-white)' }}>Calculadora de Intereses Moratorios DIAN</h4>
           <p style={{ margin: 0, opacity: 0.9, fontSize: '14px', color: '#eef2ff' }}>Calcula la deuda real con actualización diaria (Tasa Ref: {(TASA_DIAN_EA * 100).toFixed(1)}% E.A.)</p>
@@ -75,7 +75,7 @@ export default function DianInterestCalculator() {
           
           {daysOfDelay > 0 && (
             <div style={{ fontSize: '13px', color: 'var(--color-danger)', background: '#fff5f5', padding: '12px', borderRadius: '8px', border: '1px solid #fed7d7' }}>
-              ⚠ Tienes un retraso de <strong>{daysOfDelay} días calendario</strong> frente a la DIAN. El interés compuesto cuenta fines de semana y festivos.
+              Atención: tienes un retraso de <strong>{daysOfDelay} días calendario</strong> frente a la DIAN. El interés compuesto cuenta fines de semana y festivos.
             </div>
           )}
         </div>

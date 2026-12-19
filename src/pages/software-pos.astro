@@ -1,181 +1,117 @@
 ---
-import { sanityClient } from "sanity:client";
-import OptimizedImage from '../components/OptimizedImage.astro';
-import MainLayout from '../layouts/MainLayout.astro';
-import Testimonial from '../components/Testimonial.astro';
-import Hero from '../components/Hero.astro';
-import Footer from '../components/Footer.astro';
+import { sanityClient } from 'sanity:client';
+import V2Layout from '../layouts/V2Layout.astro';
+import ProductHero from '../components/v2/sections/ProductHero.astro';
+import Mock from '../components/v2/sections/Mock.astro';
+import Verbs from '../components/v2/sections/Verbs.astro';
+import Stack from '../components/v2/sections/Stack.astro';
+import StackCard from '../components/v2/sections/StackCard.astro';
+import Orbit from '../components/v2/sections/Orbit.astro';
+import VsSection from '../components/v2/sections/VsSection.astro';
+import Integrations from '../components/v2/sections/Integrations.astro';
+import DianDocs from '../components/v2/sections/DianDocs.astro';
+import Steps from '../components/v2/sections/Steps.astro';
+import Faq from '../components/v2/Faq.astro';
 
-const pageData = await sanityClient.fetch('*[_type == "solutionPage" && slug.current == "software-pos"][0]');
+const pageData = await sanityClient.fetch('*[_type == "solutionPage" && slug.current == "software-pos"][0]').catch(() => null);
 
 const seo = {
-  title: pageData?.seo?.metaTitle || "Sistema POS con facturación electrónica DIAN | Kontrolo",
-  description: pageData?.seo?.metaDescription || "Software de punto de venta (POS) en la nube para Colombia. Kontrolo es fácil, rápido y cumple con la facturación electrónica de la DIAN sin complicaciones.",
+  title: pageData?.seo?.metaTitle || 'Sistema POS con facturación electrónica DIAN | Kontrolo',
+  description: pageData?.seo?.metaDescription || 'Software de punto de venta (POS) en la nube para Colombia. Kontrolo es fácil, rápido y cumple con la facturación electrónica de la DIAN sin complicaciones.',
   structuredData: {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    "name": "Kontrolo Software POS",
-    "description": "Software de Punto de Venta (POS) en la nube con facturación electrónica DIAN integrada.",
-    "brand": {
-      "@type": "Brand",
-      "name": "Kontrolo"
-    }
-  }
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: 'Kontrolo Software POS',
+    description: 'Software de Punto de Venta (POS) en la nube con facturación electrónica DIAN integrada.',
+    brand: { '@type': 'Brand', name: 'Kontrolo' },
+  },
 };
+
+const integrations = [
+  { logo: '/images/WOMPI.svg', n: 'Wompi', k: 'Pagos en línea y conciliación', d: 'Cobra con PSE, tarjetas y Nequi. Cada pago queda registrado y conciliado en tu sistema contable.', c: 'var(--pos)' },
+  { logo: '/images/rinde-gastos.svg', n: 'Rindegastos', k: 'Gastos y reembolsos conectados', d: 'Comprobantes y reembolsos del equipo conectados a tu contabilidad, por centro de costo.', c: 'var(--erp)' },
+  { logo: '/images/DIAN.svg', n: 'DIAN', k: 'Facturación electrónica integrada', d: 'Facturas, notas crédito y documento equivalente POS validados por la DIAN desde la caja.', c: 'var(--blue)' },
+];
+
+const faqs = [
+  { q: '¿Qué incluye el POS de Kontrolo?', a: 'Ventas rápidas, mapa de mesas y comandas, cocina (KDS), cierres de caja, inventario por sucursal, clientes con puntos, pagos integrados y facturación electrónica DIAN, todo en la nube.' },
+  { q: '¿Emite el documento equivalente POS electrónico?', a: 'Sí. Cada venta genera su documento equivalente POS o su factura electrónica, validado por la DIAN y enviado al cliente.' },
+  { q: '¿Cómo se maneja el inventario con cada venta?', a: 'Cada venta descuenta existencias automáticamente. Consultas el stock de todas tus sedes y recibes alertas cuando un producto baja del mínimo.' },
+  { q: '¿Qué medios de pago acepta?', a: 'Efectivo, tarjeta, PSE, Nequi y pagos mixtos. Con Wompi, PayU o Bancolombia las transacciones se registran y concilian automáticamente.' },
+  { q: '¿Puedo fidelizar clientes y controlar a mi equipo?', a: 'Sí. Registras clientes frecuentes con programas de puntos, y administras turnos, propinas y comisiones desde el mismo panel.' },
+  { q: '¿Puedo probarlo antes de contratar?', a: 'Sí, 15 días gratis, sin tarjeta y sin permanencia. Te ayudamos a configurar tu carta y tu caja.' },
+];
 ---
-<MainLayout seo={seo}>
-<div class="page-wrap">
-<Hero 
-  label={pageData?.hero?.label || "SISTEMA POS"}
-  titleHtml={pageData?.hero?.headline || "Vende más rápido y cumple <span class='kontrolo-primary-text'>con la DIAN al instante</span>"}
-  subtitleHtml={pageData?.hero?.subheadline || "Sistema de Punto de Venta (POS) rápido, intuitivo y con facturación electrónica integrada. Perfecto para restaurantes, tiendas y puntos físicos."}
-  primaryButtonText={pageData?.hero?.primaryButtonText || "Ver Sistema POS"}
-  primaryButtonLink={pageData?.hero?.primaryButtonLink || "/contacto"}
-  imageDesktop="/images/software-pos-desktop.jpg"
-  imageMobile="/images/software-pos-movil.jpg"
-  bgColor="var(--color-gray-100)"
-/>
+<V2Layout seo={seo}>
+  <ProductHero
+    sw="pos"
+    pill="POS · Restaurantes y comercio"
+    title="Vende más rápido y cumple con la DIAN."
+    sub="Mesas, comandas, caja e inventario con facturación electrónica integrada, para restaurantes, tiendas y puntos físicos."
+    photo="/images/v2/hero-pos.webp"
+    app={{ title: 'Salón', place: 'Restaurante La Plaza', tag: 'POS' }}
+    toasts={[
+      { title: 'Mesa 7 pidió la cuenta', sub: 'Total $173.800', icon: 'receipt' },
+      { title: 'Documento POS aceptado', sub: 'Enviado a la DIAN y al cliente', icon: 'check' },
+    ]}
+  >
+    <Mock kind="pos" />
+  </ProductHero>
 
-<section class="section to-top">
-<div class="w-layout-blockcontainer container w-container">
-<div class="title-wrap" style="text-align: center; max-width: 800px; margin: 0 auto 50px;">
-  <div class="subtitle"><div class="caption">{pageData?.overview?.caption || "AGILIDAD EN EL MOSTRADOR"}</div></div>
-  <h2 class="title-heading animate-on-scroll animate-fade-up">{pageData?.overview?.title || "Vende más, espera menos"}</h2>
-  <p class="title-paragraph black" style="margin: 0 auto;">{pageData?.overview?.description || "Transforma la experiencia en tu punto de venta. Agiliza cobros, controla inventarios al instante y mantén a tus clientes felices con un servicio rápido y sin errores."}</p>
-</div>
-<div class="feature-outer feature-software-pms">
-  <div class="feature-card animate-on-scroll animate-fade-up">
-    <div class="feature-img"><OptimizedImage alt="Ventas y facturación instantánea" src="/images/kontrol-card-pos-1.jpg" class="cover-image"/></div>
-    <div class="data-inner animate-on-scroll animate-fade-up">
-      <h4 class="heading-6">Ventas y facturación instantánea</h4>
-      <p>Registra ventas con rapidez, aplica descuentos automáticos y genera facturación electrónica DIAN al instante. Controla métodos de pago mixtos (efectivo, tarjeta, transferencias) y evita errores con cierres automáticos de caja.</p>
-    </div>
-  </div>
-  <div id="w-node-_2fc916ed-0867-2277-56c6-83d7afeab241-66b9b636" class="feature-card animate-on-scroll animate-fade-up">
-    <div class="feature-img"><OptimizedImage alt="Inventario sincronizado en tiempo real" src="/images/kontrol-card-pos-2.jpg" class="cover-image"/></div>
-    <div class="data-inner animate-on-scroll animate-fade-up">
-      <h4 class="heading-7">Inventario sincronizado en tiempo real</h4>
-      <p>Supervisa entradas, salidas y existencias desde cualquier tienda o sucursal. Recibe alertas por niveles bajos de stock y actualiza precios o productos automáticamente en todos los puntos de venta.</p>
-    </div>
-  </div>
-  <div id="w-node-_2fc916ed-0867-2277-56c6-83d7afeab24c-66b9b636" class="feature-card flex animate-on-scroll animate-fade-up">
-    <div class="feature-img"><OptimizedImage alt="Clientes y fidelización" src="/images/kontrol-card-pos-3.jpg" class="cover-image"/></div>
-    <div class="data-inner small animate-on-scroll animate-fade-up">
-      <h4 class="heading-8">Clientes y fidelización</h4>
-      <p>Crea perfiles de clientes, registra compras recurrentes y gestiona programas de puntos o descuentos personalizados. Incrementa la recompra y mide el comportamiento de tus mejores clientes desde tu CRM integrado al POS.</p>
-    </div>
-  </div>
-  <div id="w-node-_2fc916ed-0867-2277-56c6-83d7afeab25a-66b9b636" class="feature-flex">
-    <div class="fill-block">
-      <div class="feature-card animate-on-scroll animate-fade-up">
-        <div class="feature-img large"><OptimizedImage alt="Tesorería y conciliación automática" src="/images/kontrol-card-pos-4.jpg" class="cover-image"/></div>
-        <div class="data-inner animate-on-scroll animate-fade-up">
-          <h4 class="heading-4">Tesorería y conciliación automática</h4>
-          <p>Conecta tu POS con pasarelas de pago y bancos para conciliar ingresos automáticamente. Monitorea tu flujo de caja diario y proyecta ventas con reportes actualizados en tiempo real.</p>
-        </div>
-      </div>
-    </div>
-    <div class="fill-block">
-      <div class="feature-card animate-on-scroll animate-fade-up">
-        <div class="feature-img large"><OptimizedImage alt="Nómina y rendimiento del personal" src="/images/kontrol-card-pos-5-1.jpg" class="cover-image"/></div>
-        <div class="data-inner animate-on-scroll animate-fade-up">
-          <h4 class="heading-5">Nómina y rendimiento del personal</h4>
-          <p>Administra turnos, propinas y comisiones desde el mismo panel. <br>Evalúa el rendimiento de tu equipo por ventas, horarios y productividad.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-</div>
-</section>
+  <Verbs
+    srTitle="Qué haces con el POS"
+    items={[
+      { word: 'Atiende', color: 'var(--pos)', glyph: '<path d="M7 14v6h10v-6M7 14a4 4 0 1 1 1.5-7.7A4 4 0 0 1 16 6.3 4 4 0 1 1 17 14z"/>' },
+      { word: 'Cobra', color: 'var(--erp)', ink: 'var(--navy)', glyph: '<path d="M3 6h18v12H3zM3 10h18M7 15h4"/>' },
+      { word: 'Factura', color: 'var(--pms)', glyph: '<path d="M6.5 2.5h8l4 4v15h-12z"/><path d="M14.5 2.5v4h4M9.5 14l2 2 3.5-4"/>' },
+    ]}
+    sub="Del pedido a la factura, sin salir de la caja."
+  />
 
-<section class="section black-section">
-<div class="w-layout-blockcontainer container w-container">
-<div class="section-inner">
-<div class="title-wrap" style="text-align: center; max-width: 800px; margin: 0 auto 50px;">
-<div class="subtitle-black" style="justify-content: center;">
-<div class="caption">{pageData?.features?.caption || "FUNCIONALIDADES DESTACADAS"}</div>
-</div>
-<h2 class="title-heading animate-on-scroll animate-fade-up color-white">{pageData?.features?.title || "Descubre las potentes funciones del software POS en la nube Kontrolo"}</h2>
-<p class="title-paragraph" style="color: #a0aec0; margin-top: 15px;">{pageData?.features?.description || "Kontrolo POS conecta ventas, inventarios, clientes y métodos de pago en una sola plataforma. Optimiza la operación de tu negocio, controla tus puntos de venta en tiempo real y mejora la experiencia de tus clientes con un sistema rápido, seguro y totalmente en la nube."}</p>
-</div>
-<div class="choose-wrap">
-  {(pageData?.features?.cards || [
-    { icon: '🛒', title: 'Ventas rápidas y sin errores', description: 'Registra ventas en segundos con interfaz intuitiva y tickets automáticos. Aplica descuentos, combos o precios especiales sin depender del área administrativa.' },
-    { icon: '📄', title: 'Facturación electrónica DIAN integrada', description: 'Cumple con la normativa vigente sin salir del POS. Genera facturas electrónicas y notas crédito en segundos, conectadas directamente con la DIAN.' },
-    { icon: '📦', title: 'Gestión de inventario por sucursal', description: 'Actualiza existencias automáticamente cada vez que realizas una venta. Consulta el stock en todas tus sedes y recibe alertas de productos con bajo inventario.' },
-    { icon: '🤝', title: 'CRM y fidelización de clientes', description: 'Registra clientes frecuentes, aplica programas de puntos y consulta historial de compras. Aumenta la recompra y crea promociones personalizadas.' },
-    { icon: '💳', title: 'Pagos integrados y conciliación automática', description: 'Integra Wompi, PayU o Bancolombia para recibir pagos por tarjeta, PSE o QR. Las transacciones se registran automáticamente en tu sistema contable.' },
-    { icon: '📊', title: 'Reportes inteligentes y control en tiempo real', description: 'Accede a paneles con métricas de ventas, márgenes, turnos y rentabilidad por producto o empleado.' }
-  ]).map((card: any) => (
-    <div class="choose-card" >
-      <div class="emoji-icon" style="font-size: 24px; background: rgba(255,255,255,0.05); width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; border-radius: 12px; margin-bottom: 20px;">{card.icon}</div>
-      <div class="data-inner animate-on-scroll animate-fade-up">
-        <h4 class="color-white" style="margin-bottom: 15px;">{card.title}</h4>
-        <p>{card.description}</p>
-      </div>
-    </div>
-  ))}
-</div>
-</div>
-</div>
-</section>
-<section class="section">
-<div class="w-layout-blockcontainer container w-container">
-<div class="section-inner">
-<div class="title-wrap">
-<div class="title-inner">
-<div class="subtitle">
-<div class="caption">{pageData?.integrations?.caption || "INTEGRACIONES PMS"}</div>
-</div>
-<h2 class="title-heading animate-on-scroll animate-fade-up integration-width">{pageData?.integrations?.title || "Integraciones contables sin fricción con tu software POS"}</h2>
-</div>
-<p class="title-paragraph black">{pageData?.integrations?.description || "Las integraciones de Kontrolo POS enlazan tu caja con contabilidad, bancos, DIAN, pasarelas de pago, e-commerce y nómina, para que cada venta actualice automáticamente facturas, cierres de caja e inventarios."}</p>
-</div>
-<div class="choose-wrap" >
-<div class="choose-card white-background"><OptimizedImage alt="Característica de software Kontrolo" loading="lazy" src="/images/WOMPI.svg" width="130"/>
-<div class="data-inner animate-on-scroll animate-fade-up">
-<h4 class="ubuntu-black">Wompi</h4>
-<p>Pagos en línea y conciliación Cobra con PSE, tarjetas y Nequi desde Kontrolo. Sincroniza cada transacción con el módulo contable y actualiza saldos al instante. Reduce errores y mejora la experiencia con cobros seguros y confirmación inmediata.</p>
-</div>
-</div>
-<div class="choose-card white-background"><OptimizedImage alt="Característica de software Kontrolo" loading="lazy" src="/images/rinde-gastos.svg" width="130"/>
-<div class="data-inner animate-on-scroll animate-fade-up">
-<h4 class="ubuntu-black">Rindegastos</h4>
-<p>Gastos y reembolsos conectados Centraliza comprobantes y categorías, aplica flujos de aprobación y envía reembolsos al ERP. Obtén trazabilidad por centro de costo y acelera la rendición de viáticos con control y cumplimiento.</p>
-</div>
-</div>
-<div class="choose-card white-background"><OptimizedImage alt="Característica de software Kontrolo" loading="lazy" src="/images/DIAN.svg" width="130"/>
-<div class="data-inner animate-on-scroll animate-fade-up">
-<h4 class="ubuntu-black">DIAN</h4>
-<p>Facturación electrónica integrada Emite facturas y notas crédito validadas por la DIAN desde Kontrolo. Sincroniza CUFE y estados en tiempo real, automatiza el envío al cliente y asegura cumplimiento tributario sin procesos manuales.</p>
-</div>
-</div>
-</div>
-<div class="button-wrap" >
-<a class="primary-button w-button" href="/integraciones">Ver integraciones</a>
-</div>
-</div>
-</div>
-</section>
+  <Stack title="Todo el servicio, en una sola caja." lead="Salón, cocina y caja trabajan sobre la misma comanda.">
+    <StackCard i={0} sw="pos" who="Salón y cocina" title="Del pedido al plato, sin papelitos."
+      text="El mesero toma la comanda y la cocina la ve al instante en pantalla."
+      feats={[{ icon: 'table', text: 'Mapa de mesas en vivo' }, { icon: 'chef', text: 'Pantalla de cocina (KDS)' }, { icon: 'bike', text: 'Domicilios y para llevar' }]}
+      app={{ title: 'Cocina', place: 'ahora' }}>
+      <Mock kind="kds" />
+    </StackCard>
+    <StackCard i={1} sw="erp" who="Caja y pagos" title="Cobra al instante y cierra la caja sin errores."
+      text="Pagos mixtos, propinas y cierres de caja automáticos por turno."
+      feats={[{ icon: 'cash', text: 'Efectivo, tarjeta y Nequi' }, { icon: 'card', text: 'Pagos con Wompi' }, { icon: 'clock', text: 'Cierre de caja por turno' }]}
+      app={{ title: 'Caja 1', place: 'Turno de la mañana' }}>
+      <Mock kind="cash" />
+    </StackCard>
+    <StackCard i={2} sw="pms" who="Inventario" title="Cada venta descuenta su insumo."
+      text="Existencias al día en todas tus sedes, con alertas antes de quedarte sin producto."
+      feats={[{ icon: 'box', text: 'Stock por sucursal' }, { icon: 'bolt', text: 'Alertas de bajo mínimo' }, { icon: 'heart', text: 'Clientes con puntos' }]}
+      app={{ title: 'Inventario', place: 'Restaurante La Plaza' }}>
+      <Mock kind="inv" />
+    </StackCard>
+  </Stack>
 
-<Testimonial />
-<section class="section cta">
-<div class="w-layout-blockcontainer container w-container">
-<div class="cta-wrap">
-<div class="title-wrap">
-<div class="title-inner">
-<div class="subtitle bg-white">
-<div class="caption">{pageData?.cta?.caption || "COMIENZA HOY"}</div>
-</div>
-<h2 class="title-heading animate-on-scroll animate-fade-up">{pageData?.cta?.title || "Activa Kontrolo y centraliza<br>tu operación en la nube"}</h2>
-</div>
-<p class="cta-paragraph">{pageData?.cta?.description || "Transforma tu negocio con Kontrolo, la suite de gestión empresarial que integra PMS, ERP y POS con facturación electrónica DIAN, pagos y CRM. Automatiza procesos, reduce errores y toma decisiones con datos en tiempo real."}</p>
-</div>
-<a class="primary-button w-button" href={pageData?.cta?.buttonLink || "/contacto"}>{pageData?.cta?.buttonText || "Solicitar demo gratuita"}</a>
-</div>
-</div>
-</section>
-</div>
-</MainLayout>
+  <Orbit left="Tu restaurante," right="conectado."
+    nodes={[['Mesas', 'var(--pos)'], ['Comandas', 'var(--pos)'], ['Cocina KDS', 'var(--pos)'], ['Caja', 'var(--erp)'], ['Inventario', 'var(--erp)'], ['Clientes', 'var(--pms)'], ['Pagos', 'var(--pms)'], ['Facturación DIAN', 'var(--blue)']]}
+    note="La comanda llega a cocina, <b>la venta descuenta el inventario</b> y el cobro genera <b>el documento POS para la DIAN</b>." />
 
+  <VsSection
+    title="Menos desorden, más mesas atendidas."
+    bad={{ title: 'Restaurante a mano', items: ['Comandas en papel', 'Cuentas hechas con calculadora', 'Inventario que no cuadra', 'Cierre de caja que tarda horas', 'Facturas en otro sistema'] }}
+    good={{ title: 'Restaurante con Kontrolo', items: ['Comanda directo a cocina', 'Cuenta exacta por mesa', 'Stock al día con cada venta', 'Cierre de caja automático', 'Documento POS al cobrar'] }}
+  />
+
+  <Integrations title="Se conecta con lo que ya usas." lead="Pagos, gastos y facturación electrónica conectados a tu caja." items={integrations} />
+
+  <DianDocs
+    title="Documento equivalente POS, al cobrar."
+    lead="Cada venta de mostrador genera su documento electrónico validado por la DIAN y lo envía al cliente."
+    docs={[{ name: 'Documento POS', amount: '$173.800' }, { name: 'Factura FE-1042', amount: '$1.260.000' }, { name: 'Nota crédito NC-0007', amount: '$54.000' }]}
+  />
+
+  <Steps title="Empieza a vender en tres pasos." steps={[
+    { t: 'Escríbenos', d: 'Cuéntanos por WhatsApp qué vendes y cuántas cajas tienes.', c: 'var(--pos)' },
+    { t: 'Configuramos tu caja', d: 'Cargamos tu carta, mesas y productos contigo.', c: 'var(--erp)' },
+    { t: 'Empieza a cobrar', d: 'Durante 15 días usas Kontrolo gratis, sin tarjeta ni permanencia.', c: 'var(--pms)' },
+  ]} />
+
+  <Faq items={faqs} id="faq-pos" />
+</V2Layout>

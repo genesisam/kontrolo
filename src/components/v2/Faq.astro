@@ -1,0 +1,40 @@
+---
+// Preguntas frecuentes (ref. Loopsii): título fijo a la izquierda, acordeón + / × a la derecha. Incluye FAQPage JSON-LD.
+interface Item { q: string; a: string }
+interface Props { items: Item[]; title?: string; note?: string; id?: string; glow?: boolean }
+const { items, title = 'Preguntas claras, respuestas directas.', note = 'Preguntas frecuentes', id = 'faq', glow = true } = Astro.props;
+const wa = 'https://api.whatsapp.com/send/?phone=573166973362&text=Hola,+me+gustaría+agendar+una+demo+de+Kontrolo';
+const ld = JSON.stringify({
+  '@context': 'https://schema.org', '@type': 'FAQPage',
+  mainEntity: items.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+});
+---
+<section class="faq" aria-labelledby={`${id}-h`}>
+  {glow && <div class="voices-glow" aria-hidden="true"></div>}
+  <div class="faq-grid">
+    <div class="faq-intro">
+      <p class="faq-note">{note}</p>
+      <h2 id={`${id}-h`} class="faq-h">{title}</h2>
+      <p class="faq-more">¿No encuentras tu respuesta? <a href={wa} target="_blank" rel="noopener">Escríbenos por WhatsApp</a></p>
+    </div>
+    <div class="faq-list">
+      {items.map((f, i) => (
+        <div class={`fq${i === 0 ? ' open' : ''}`}>
+          <h3 class="fq-q"><button type="button" id={`${id}-b${i}`} aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`${id}-a${i}`}>{f.q}<span class="fq-ic" aria-hidden="true"></span></button></h3>
+          <div class="fq-a" id={`${id}-a${i}`} role="region" aria-labelledby={`${id}-b${i}`}><div><p>{f.a}</p></div></div>
+        </div>
+      ))}
+    </div>
+  </div>
+  <script type="application/ld+json" set:html={ld} />
+</section>
+
+<script>
+  // FAQ: acordeón, una abierta a la vez
+  document.querySelectorAll('.fq-q button').forEach(btn => btn.addEventListener('click', () => {
+    const item = btn.closest('.fq') as HTMLElement;
+    const open = !item.classList.contains('open');
+    (btn.closest('.faq-list') as HTMLElement).querySelectorAll('.fq.open').forEach(o => { o.classList.remove('open'); (o.querySelector('button') as HTMLElement).setAttribute('aria-expanded', 'false'); });
+    if (open) { item.classList.add('open'); btn.setAttribute('aria-expanded', 'true'); }
+  }));
+</script>

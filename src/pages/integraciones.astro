@@ -1,201 +1,56 @@
-﻿---
-import OptimizedImage from '../components/OptimizedImage.astro';
-import MainLayout from '../layouts/MainLayout.astro';
-import Footer from '../components/Footer.astro';
+---
+import V2Layout from '../layouts/V2Layout.astro';
+import ProductHero from '../components/v2/sections/ProductHero.astro';
+import Mock from '../components/v2/sections/Mock.astro';
+import Orbit from '../components/v2/sections/Orbit.astro';
+import Integrations from '../components/v2/sections/Integrations.astro';
+import Faq from '../components/v2/Faq.astro';
 
 const seo = {
-  title: "Integraciones de Kontrolo | Conecta PMS, ERP y POS",
-  description: "Integra Kontrolo con bancos, DIAN, Wompi, PayU, CRMs, e-commerce y channel manager. Sincroniza reservas, ventas, pagos e inventario en tiempo real."
+  title: 'Integraciones de Kontrolo | Conecta PMS, ERP y POS',
+  description: 'Integra Kontrolo con bancos, DIAN, Wompi, PayU, CRMs, e-commerce y channel manager. Sincroniza reservas, ventas, pagos e inventario en tiempo real.',
 };
+
+const integrations = [
+  { logo: '/images/room-cloud.svg', n: 'RoomCloud', k: 'Channel manager y motor de reservas', d: 'Inventario y precios sincronizados con Booking, Expedia y Airbnb, sin sobreventas.', c: 'var(--pms)' },
+  { logo: '/images/myhotel.svg', n: 'myHotel', k: 'Experiencia del huésped', d: 'Encuestas, reseñas y NPS conectados a tu PMS.', c: 'var(--pms)' },
+  { logo: '/images/omnibees.svg', n: 'Omnibees', k: 'Distribución hotelera', d: 'OTAs y reservas directas con tarifas en tiempo real.', c: 'var(--pms)' },
+  { logo: '/images/myallocator.svg', n: 'Myallocator', k: 'Channel manager', d: 'Cupos y tarifas en las OTAs, con reservas confirmadas en tu PMS.', c: 'var(--pms)' },
+  { logo: '/images/WOMPI.svg', n: 'Wompi', k: 'Pagos en línea y conciliación', d: 'Cobra con PSE, tarjetas y Nequi; cada pago llega conciliado a contabilidad.', c: 'var(--pos)' },
+  { logo: '/images/rinde-gastos.svg', n: 'Rindegastos', k: 'Gastos y reembolsos', d: 'Comprobantes y reembolsos con trazabilidad por centro de costo.', c: 'var(--erp)' },
+  { logo: '/images/DIAN.svg', n: 'DIAN', k: 'Facturación electrónica', d: 'Facturas y notas crédito validadas, con CUFE y estados en tiempo real.', c: 'var(--blue)' },
+];
+
+const faqs = [
+  { q: '¿Qué es Kontrolo?', a: 'Kontrolo es una suite de software en la nube que integra PMS, ERP, POS y Konta 360. Permite gestionar operaciones, finanzas y facturación electrónica con DIAN, conectando todas las áreas de tu negocio en una sola plataforma eficiente y segura.' },
+  { q: '¿Kontrolo incluye facturación electrónica DIAN?', a: 'Sí, Kontrolo cumple con los estándares de la DIAN y permite emitir facturas electrónicas automáticas y seguras. Incluye validación fiscal, firma digital y envío al cliente en segundos, asegurando cumplimiento normativo en Colombia sin procesos manuales.' },
+  { q: '¿Puedo probar Kontrolo antes de contratarlo?', a: 'Sí. Puedes usar Kontrolo gratis durante 15 días, sin tarjeta de crédito y sin permanencia. Nuestro equipo te acompaña a configurar tu negocio desde el primer día, y si lo prefieres, también puedes agendar una demo personalizada por WhatsApp.' },
+  { q: '¿Kontrolo se integra con otros sistemas?', a: 'Sí, Kontrolo se conecta fácilmente con herramientas externas como RoomCloud, myHotel, Omnibees, Power BI y WooCommerce. Además, cuenta con API abierta para integrar CRM, contabilidad o comercio electrónico, sin perder trazabilidad ni duplicar información operativa.' },
+  { q: '¿Cómo protege Kontrolo la información de mi empresa?', a: 'Toda la información se almacena en la nube con cifrado SSL y copias automáticas diarias. Realizamos auditorías de seguridad constantes y tratamos tus datos conforme a la Ley 1581 de 2012 de protección de datos personales en Colombia, asegurando que tus datos financieros, contables y de clientes estén siempre protegidos y disponibles.' },
+  { q: '¿Kontrolo sirve solo para hoteles y restaurantes?', a: 'No. Kontrolo está diseñado para adaptarse a diferentes industrias: hoteles, restaurantes, retail, contabilidad, coworkings y empresas de servicios. Su arquitectura modular permite personalizar cada solución según las necesidades operativas de tu negocio.' },
+];
 ---
-<MainLayout seo={seo}>
-<div class="page-wrap">
-<section class="title-section">
-<div class="w-layout-blockcontainer container w-container">
-<div class="title-wrap">
-<div class="title-inner">
-<div class="subtitle">
-<div class="caption">INTEGRACIONES KONTROLO</div>
-</div>
-<h2 class="title-heading animate-on-scroll animate-fade-up integration-width">Integración <span class="title-span">sin límites</span> con tu ecosistema empresarial</h2>
-</div>
-<p class="title-paragraph black">Kontrolo se conecta con bancos, pasarelas de pago, DIAN, sistemas contables, CRM, PMS y POS en la nube. Centraliza operaciones, sincroniza datos en tiempo real y automatiza procesos entre todas las áreas de tu negocio.</p>
-</div>
-</div>
-</section>
-<section>
-<div class="w-layout-blockcontainer container w-container">
-<div class="choose-wrap" >
-<div class="choose-card white-background"><OptimizedImage alt="Característica de software Kontrolo" loading="lazy" src="/images/room-cloud.svg" width="130"/>
-<div class="data-inner animate-on-scroll animate-fade-up">
-<h4 class="ubuntu-black">RoomCloud</h4>
-<p>Channel Manager + Booking Engine + GDS Sincroniza inventario y precios con OTAs (Booking, Expedia, Airbnb), evita sobreventas y potencia ventas directas con motor de reservas y conectividad GDS desde un solo panel.</p>
-</div>
-</div>
-<div class="choose-card white-background"><OptimizedImage alt="Característica de software Kontrolo" loading="lazy" src="/images/myhotel.svg" width="130"/>
-<div class="data-inner animate-on-scroll animate-fade-up">
-<h4 class="ubuntu-black">myHotel</h4>
-<p>Experiencia del huésped y reputación Automatiza encuestas, centraliza reseñas y mide NPS para mejorar la satisfacción. Integra recordatorios y mensajes posestancia conectados a tu PMS para fidelizar y vender más.</p>
-</div>
-</div>
-<div class="choose-card white-background"><OptimizedImage alt="Característica de software Kontrolo" loading="lazy" src="/images/omnibees.svg" width="130"/>
-<div class="data-inner animate-on-scroll animate-fade-up">
-<h4 class="ubuntu-black">Omnibees</h4>
-<p>Distribución hotelera y motor de reservas Amplía alcance con su marketplace, integra OTAs y habilita reservas directas. Mejora revenue management con actualizaciones en tiempo real y reportes para decisiones más rentables.</p>
-</div>
-</div>
-</div>
-<div class="choose-wrap" >
-<div class="choose-card white-background"><OptimizedImage alt="Característica de software Kontrolo" loading="lazy" src="/images/WOMPI.svg" width="130"/>
-<div class="data-inner animate-on-scroll animate-fade-up">
-<h4 class="ubuntu-black">Wompi</h4>
-<p>Pagos en línea y conciliación Cobra con PSE, tarjetas y Nequi desde Kontrolo. Sincroniza cada transacción con el módulo contable y actualiza saldos al instante. Reduce errores y mejora la experiencia con cobros seguros y confirmación inmediata.</p>
-</div>
-</div>
-<div class="choose-card white-background"><OptimizedImage alt="Característica de software Kontrolo" loading="lazy" src="/images/rinde-gastos.svg" width="130"/>
-<div class="data-inner animate-on-scroll animate-fade-up">
-<h4 class="ubuntu-black">Rindegastos</h4>
-<p>Gastos y reembolsos conectados Centraliza comprobantes y categorías, aplica flujos de aprobación y envía reembolsos al ERP. Obtén trazabilidad por centro de costo y acelera la rendición de viáticos con control y cumplimiento.</p>
-</div>
-</div>
-<div class="choose-card white-background"><OptimizedImage alt="Característica de software Kontrolo" loading="lazy" src="/images/DIAN.svg" width="130"/>
-<div class="data-inner animate-on-scroll animate-fade-up">
-<h4 class="ubuntu-black">DIAN</h4>
-<p>Facturación electrónica integrada Emite facturas y notas crédito validadas por la DIAN desde Kontrolo. Sincroniza CUFE y estados en tiempo real, automatiza el envío al cliente y asegura cumplimiento tributario sin procesos manuales.</p>
-</div>
-</div>
-</div>
-<div class="choose-wrap" >
-<div class="choose-card white-background"><OptimizedImage alt="Característica de software Kontrolo" loading="lazy" src="/images/myallocator.svg" width="130"/>
-<div class="data-inner animate-on-scroll animate-fade-up">
-<h4 class="ubuntu-black">Myallocator</h4>
-<p>Sincroniza inventario y tarifas con myallocator para distribuir en OTAs. Reduce errores, actualiza cupos automáticamente y recibe reservas confirmadas en PMS, manteniendo paridad y control desde un solo lugar centralizado.</p>
-</div>
-</div>
-</div>
-</div>
-</section>
-<section class="section">
-<div class="w-layout-blockcontainer container w-container">
-<div class="section-inner">
-<div class="title-wrap">
-<div class="title-inner">
-<div class="subtitle">
-<div class="caption">FAQ</div>
-</div>
-<h2 class="title-heading animate-on-scroll animate-fade-up integration-width">Preguntas Frecuentes</h2>
-</div>
-<p class="title-paragraph black">Resuelve tus dudas sobre Kontrolo, la suite de gestión empresarial que integra PMS, ERP, POS y Konta 360. Si necesitas más información, nuestro equipo de soporte está disponible para asesorarte en todo momento.</p>
-</div>
-<div class="faq-wrap">
-<div class="faq-content">
-<div class="faq w-dropdown" data-hover="false">
-<div class="question-block w-dropdown-toggle">
-<h6 class="heading-21">¿Qué es Kontrolo?</h6>
-<div class="faq-icon">
-<div class="vertical-line"></div>
-<div class="horizontal-line"></div>
-</div>
-</div>
-<nav class="answer-block w-dropdown-list">
-<div class="faq-answer">
-<p>Kontrolo es una suite de software en la nube que integra PMS, ERP, POS y Konta 360. Permite gestionar operaciones, finanzas y facturación electrónica con DIAN, conectando todas las áreas de tu negocio en una sola plataforma eficiente y segura.</p>
-</div>
-</nav>
-</div>
-<div class="faq w-dropdown" data-hover="false">
-<div class="question-block w-dropdown-toggle">
-<h6 class="heading-22">¿Kontrolo incluye facturación electrónica DIAN?</h6>
-<div class="faq-icon">
-<div class="vertical-line"></div>
-<div class="horizontal-line"></div>
-</div>
-</div>
-<nav class="answer-block w-dropdown-list">
-<div class="faq-answer">
-<p>Sí, Kontrolo cumple con los estándares de la DIAN y permite emitir facturas electrónicas automáticas y seguras. Incluye validación fiscal, firma digital y envío al cliente en segundos, asegurando cumplimiento normativo en Colombia sin procesos manuales.</p>
-</div>
-</nav>
-</div>
-<div class="faq w-dropdown" data-hover="false">
-<div class="question-block w-dropdown-toggle">
-<h6 class="heading-23">¿Puedo probar Kontrolo antes de contratarlo?</h6>
-<div class="faq-icon">
-<div class="vertical-line"></div>
-<div class="horizontal-line"></div>
-</div>
-</div>
-<nav class="answer-block w-dropdown-list">
-<div class="faq-answer">
-<p>Ofrecemos una versión demo personalizada donde puedes explorar todos los módulos: PMS, ERP, POS y Konta 360. No se requiere tarjeta de crédito. Nuestro equipo te guía para configurar tu entorno y conocer el potencial completo del sistema.</p>
-</div>
-</nav>
-</div>
-<div class="faq w-dropdown" data-hover="false">
-<div class="question-block w-dropdown-toggle">
-<h6 class="heading-24">¿Kontrolo se integra con otros sistemas?</h6>
-<div class="faq-icon">
-<div class="vertical-line"></div>
-<div class="horizontal-line"></div>
-</div>
-</div>
-<nav class="answer-block w-dropdown-list">
-<div class="faq-answer">
-<p>Sí, Kontrolo se conecta fácilmente con herramientas externas como RoomCloud, myHotel, Omnibees, Power BI y WooCommerce. Además, cuenta con API abierta para integrar CRM, contabilidad o comercio electrónico, sin perder trazabilidad ni duplicar información operativa.</p>
-</div>
-</nav>
-</div>
-<div class="faq w-dropdown" data-hover="false">
-<div class="question-block w-dropdown-toggle">
-<h6 class="heading-25">¿Cómo protege Kontrolo la información de mi empresa?</h6>
-<div class="faq-icon">
-<div class="vertical-line"></div>
-<div class="horizontal-line"></div>
-</div>
-</div>
-<nav class="answer-block w-dropdown-list">
-<div class="faq-answer">
-<p>Toda la información se almacena en la nube con cifrado SSL y copias automáticas diarias. Realizamos auditorías de seguridad constantes y cumplimos con RGPD, asegurando que tus datos financieros, contables y de clientes estén siempre protegidos y disponibles.</p>
-</div>
-</nav>
-</div>
-<div class="faq w-dropdown" data-hover="false">
-<div class="question-block w-dropdown-toggle">
-<h6 class="heading-26">¿Kontrolo sirve solo para hoteles y restaurantes?</h6>
-<div class="faq-icon">
-<div class="vertical-line"></div>
-<div class="horizontal-line"></div>
-</div>
-</div>
-<nav class="answer-block w-dropdown-list">
-<div class="faq-answer">
-<p>No. Kontrolo está diseñado para adaptarse a diferentes industrias: hoteles, restaurantes, retail, contabilidad, coworkings y empresas de servicios. Su arquitectura modular permite personalizar cada solución según las necesidades operativas de tu negocio.</p>
-</div>
-</nav>
-</div>
-</div>
-<div class="faq-img"><OptimizedImage alt="Preguntas Frecuentes" class="cover-image" loading="lazy" src="/images/faq-cover.jpg" style="border-radius: 20px;" /></div>
-</div>
+<V2Layout seo={seo}>
+  <ProductHero
+    sw="blue"
+    pill="Integraciones Kontrolo"
+    title="Conectado con todo tu ecosistema."
+    sub="Canales de venta, pagos, DIAN y contabilidad sincronizados en tiempo real, sin digitar dos veces."
+    photo="/images/v2/voices.webp"
+    app={{ title: 'Canales', place: 'hoy', tag: 'Kontrolo' }}
+    toasts={[
+      { title: 'Nueva reserva · Booking.com', sub: 'Sincronizada con el PMS', icon: 'sync' },
+      { title: 'Pago Wompi conciliado', sub: 'Registrado en contabilidad', icon: 'check' },
+    ]}
+  >
+    <Mock kind="channels" />
+  </ProductHero>
 
-</div>
-</div>
-</section>
-<section class="section cta">
-<div class="w-layout-blockcontainer container w-container">
-<div class="cta-wrap">
-<div class="title-wrap">
-<div class="title-inner">
-<div class="subtitle bg-white">
-<div class="caption">COMIENZA HOY</div>
-</div>
-<h2 class="title-heading animate-on-scroll animate-fade-up"><span class="title-span">Activa Kontrolo </span>y centraliza tu operación en la nube</h2>
-</div>
-<p class="cta-paragraph">Transforma tu negocio con Kontrolo, la suite de gestión empresarial que integra PMS, ERP y POS con facturación electrónica DIAN, pagos y CRM. Automatiza procesos, reduce errores y toma decisiones con datos en tiempo real.</p>
-</div>
-<a class="primary-button w-button" href="#">Solicitar demo gratuita</a>
-</div>
-</div>
-</section>
-</div>
-</MainLayout>
+  <Orbit left="Todo se conecta" right="con Kontrolo."
+    nodes={[['RoomCloud', 'var(--pms)'], ['myHotel', 'var(--pms)'], ['Omnibees', 'var(--pms)'], ['Myallocator', 'var(--pms)'], ['Wompi', 'var(--pos)'], ['Rindegastos', 'var(--erp)'], ['DIAN', 'var(--blue)'], ['API abierta', 'var(--blue)']]}
+    note="Cada integración envía los datos al lugar correcto: <b>la reserva al PMS</b>, <b>el pago a contabilidad</b> y <b>la factura a la DIAN</b>." />
 
+  <Integrations title="Se conecta con lo que ya usas." lead="Hoteles, pagos, gastos y facturación electrónica." items={integrations} />
+
+  <Faq items={faqs} id="faq-integraciones" />
+</V2Layout>

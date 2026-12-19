@@ -1,634 +1,740 @@
 ---
-import { sanityClient } from "sanity:client";
-import OptimizedImage from '../components/OptimizedImage.astro';
-import MainLayout from '../layouts/MainLayout.astro';
-import Testimonial from '../components/Testimonial.astro';
-import Hero from '../components/Hero.astro';
-import ProblemSection from '../components/home/ProblemSection.astro';
-import SuiteSection from '../components/home/SuiteSection.astro';
-import DianSection from '../components/home/DianSection.astro';
-import Automations from '../components/home/Automations.astro';
-import RoiCalculator from '../components/home/RoiCalculator.astro';
-import SecuritySection from '../components/home/SecuritySection.astro';
-
-import BlogSection from '../components/home/BlogSection.astro';
-import Badge from '../components/ui/Badge.astro';
-
-const pageData = await sanityClient.fetch('*[_type == "homePage"][0]');
+// Home de Kontrolo (rediseño v2).
+import SEO from '../components/SEO.astro';
+import KMark from '../components/v2/KMark.astro';
+import MegaNav from '../components/v2/MegaNav.astro';
+import GlassIcon from '../components/v2/GlassIcon.astro';
+import SiteFooter from '../components/v2/SiteFooter.astro';
+import Faq from '../components/v2/Faq.astro';
+import '../styles/v2.css';
 
 const seo = {
-  title: pageData?.seo?.metaTitle || "Kontrolo | PMS, ERP y POS en la nube para Colombia",
-  description: pageData?.seo?.metaDescription || "Centraliza tu negocio con Kontrolo: suite en la nube de PMS, ERP y POS. Gestiona reservas, ventas, inventarios y contabilidad con DIAN, pagos e informes en tiempo real.",
+  title: 'Kontrolo | PMS, ERP y POS en la nube para Colombia',
+  description: 'Reserva, vende y factura desde un solo sistema: PMS para hoteles, ERP para empresas y POS para restaurantes, con facturación electrónica DIAN incluida.',
   structuredData: {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "Kontrolo",
-    "operatingSystem": "Cloud-based",
-    "applicationCategory": "BusinessApplication",
-    "description": "Suite en la nube de PMS, ERP y POS para hoteles y restaurantes en Colombia.",
-    "offers": {
-      "@type": "Offer",
-      "priceCurrency": "COP"
-    }
-  }
-};
----
-<MainLayout seo={seo}>
-<Hero 
-  label=""
-  titleHtml={pageData?.hero?.headline || "Unifica todo tu hotel o restaurante. El único software en Colombia que integra PMS, ERP, POS y Facturación Electrónica DIAN automáticamente."}
-  subtitleHtml={pageData?.hero?.subheadline || "Gestiona reservas, ventas, inventarios y facturación electrónica DIAN en una única plataforma, sin complicaciones."}
-  primaryButtonText={pageData?.hero?.primaryButtonText || "Prueba gratis 15 días"}
-  primaryButtonLink="/registro"
-  secondaryButtonText={pageData?.hero?.secondaryButtonText || "Agendar una demo"}
-  secondaryButtonLink="/contacto"
-/>
-<div class="page-wrap">
-<section class="section brand" style="padding-bottom: 30px;">
-<div class="w-layout-blockcontainer container w-container">
-<style is:global>
-  .brand-slider {
-    overflow: hidden;
-    padding: 30px 0;
-    width: 100%;
-    position: relative;
-    /* Efecto de desvanecimiento elegante en los bordes */
-    -webkit-mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
-    mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
-  }
-  .brand-track {
-    display: inline-flex;
-    width: max-content;
-    animation: scrollLogos 30s linear infinite;
-  }
-  .brand-track:hover {
-    animation-play-state: paused;
-  }
-  .brand-set {
-    display: flex;
-    align-items: center;
-    gap: 120px;
-    padding-right: 120px; /* Mismo espacio del gap para mantener el ritmo */
-  }
-  .brand-set img {
-    height: 85px; /* Tamaño mucho más grande para logos alargados */
-    width: auto;
-    object-fit: contain;
-    filter: grayscale(100%) opacity(0.5); /* Sutil y elegante */
-    transition: filter 0.4s ease;
-    cursor: pointer;
-  }
-  .brand-set img:hover {
-    filter: grayscale(0%) opacity(1);
-  }
-  @keyframes scrollLogos {
-    0% { transform: translateX(0); }
-    100% { transform: translateX(-50%); }
-  }
-  @media (max-width: 768px) {
-    .brand-set { gap: 80px; padding-right: 80px; }
-    .brand-set img { height: 50px; }
-    .brand-slider {
-      -webkit-mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
-      mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
-    }
-  }
-</style>
-
-<div class="brand-wrap" style="width: 100%; text-align: center; overflow: hidden;">
-<p style="opacity:1; margin-bottom: 10px; font-size: 13px; color: #64748b;">{pageData?.trustedBy || "Más de 1 000 negocios en Colombia usan Kontrolo"}</p>
-
-<div class="brand-slider">
-  <div class="brand-track">
-    <!-- Grupo Original -->
-    <div class="brand-set">
-      <OptimizedImage alt="La Gran Via" loading="lazy" src="/images/la-gran-via.png" />
-      <OptimizedImage alt="Hotel Anapoima" loading="lazy" src="/images/hotel-anapoima.png" />
-      <OptimizedImage alt="Hotel Dubai" loading="lazy" src="/images/hotel-dubai.png" />
-      <OptimizedImage alt="La Gran Via" loading="lazy" src="/images/la-gran-via.png" />
-      <OptimizedImage alt="Hotel Anapoima" loading="lazy" src="/images/hotel-anapoima.png" />
-      <OptimizedImage alt="Hotel Dubai" loading="lazy" src="/images/hotel-dubai.png" />
-    </div>
-    <!-- Grupo Duplicado (Para el loop perfecto) -->
-    <div class="brand-set">
-      <OptimizedImage alt="La Gran Via" loading="lazy" src="/images/la-gran-via.png" />
-      <OptimizedImage alt="Hotel Anapoima" loading="lazy" src="/images/hotel-anapoima.png" />
-      <OptimizedImage alt="Hotel Dubai" loading="lazy" src="/images/hotel-dubai.png" />
-      <OptimizedImage alt="La Gran Via" loading="lazy" src="/images/la-gran-via.png" />
-      <OptimizedImage alt="Hotel Anapoima" loading="lazy" src="/images/hotel-anapoima.png" />
-      <OptimizedImage alt="Hotel Dubai" loading="lazy" src="/images/hotel-dubai.png" />
-    </div>
-  </div>
-</div>
-
-</div>
-</div>
-</section>
-
-<!-- S4: Problema -->
-<ProblemSection problems={pageData?.problems} />
-
-<!-- S5: Suite -->
-<SuiteSection />
-<section class="section">
-<div class="w-layout-blockcontainer container w-container">
-<div class="section-inner">
-<div class="title-wrap">
-<div class="title-inner">
-<div class="subtitle">
-<div class="caption">{pageData?.benefits?.caption || "Resultados reales: automatización, control y crecimiento"}</div>
-</div>
-<h2 class="title-heading animate-on-scroll animate-fade-up">{pageData?.benefits?.title || "Beneficios que transforman la gestión de tu negocio"}</h2>
-</div>
-<p class="title-paragraph black">{pageData?.benefits?.description || "Kontrolo es la suite de software en la nube para hoteles, restaurantes y empresas en Colombia que centraliza tus operaciones, automatiza procesos y potencia la rentabilidad."}</p>
-</div>
-<div class="feature-outer">
-<div class="feature-card animate-on-scroll animate-fade-up">
-<div class="feature-img">          <OptimizedImage alt="Automatización de operaciones con software ERP y PMS Kontrolo" class="cover-image" loading="lazy" src="/images/kontrol-card-1.jpg"/></div>
-<div class="data-inner animate-on-scroll animate-fade-up">
-<h4>Automatización total de tu operación</h4>
-<p>Reduce tareas manuales y elimina errores con un software ERP y PMS en la nube que integra contabilidad, inventarios, ventas y reservas. Ahorra hasta un 30 % del tiempo administrativo y mejora la productividad del equipo.</p>
-</div>
-</div>
-<div class="feature-card animate-on-scroll animate-fade-up" id="w-node-_6e320c0a-4a24-79f3-ac6a-7d92730ffa63-730ffa5a">
-<div class="feature-img">          <OptimizedImage alt="Control centralizado en tiempo real con plataforma Kontrolo" class="cover-image" loading="lazy" src="/images/kontrol-card-2.jpg"/></div>
-<div class="data-inner animate-on-scroll animate-fade-up">
-<h4>Control centralizado desde cualquier lugar</h4>
-<p>Gestiona tu negocio en tiempo real con una plataforma de gestión empresarial todo en uno. Supervisa ventas, gastos, reservas y stock desde cualquier dispositivo con conexión a internet.</p>
-</div>
-</div>
-<div class="feature-card animate-on-scroll animate-fade-up flex" id="w-node-_6e320c0a-4a24-79f3-ac6a-7d92730ffa6b-730ffa5a">
-<div class="feature-img">          <OptimizedImage alt="Dashboard con reportes y métricas de negocio en Kontrolo" class="cover-image" loading="lazy" src="/images/kontrol-card-3.jpg"/></div>
-<div class="data-inner animate-on-scroll animate-fade-up small">
-<h4>Decisiones basadas en datos reales</h4>
-<p>Obtén reportes automáticos y dashboards intuitivos con métricas de ventas, rentabilidad y desempeño. El software Kontrolo convierte tus datos en información estratégica para tomar mejores decisiones empresariales.</p>
-</div>
-</div>
-<div class="feature-flex" id="w-node-_6e320c0a-4a24-79f3-ac6a-7d92730ffa73-730ffa5a">
-<div class="fill-block">
-<div class="feature-card animate-on-scroll animate-fade-up">
-<div class="feature-img large"><OptimizedImage alt="Ahorro de tiempo con facturación electrónica y automatización Kontrolo" class="cover-image" loading="lazy" src="/images/kontrol-card-4-1.jpg"/></div>
-<div class="data-inner animate-on-scroll animate-fade-up">
-<h4>Ahorro de tiempo y recursos operativos</h4>
-<p>Optimiza procesos y reduce costos con herramientas inteligentes de facturación electrónica, inventarios y nómina.Tu empresa gana eficiencia sin aumentar la carga operativa.</p>
-</div>
-</div>
-</div>
-<div class="fill-block">
-<div class="feature-card animate-on-scroll animate-fade-up">
-<div class="feature-img large"><OptimizedImage alt="Seguridad y cumplimiento DIAN con cifrado en la nube Kontrolo" class="cover-image" loading="lazy" src="/images/kontrol-card-5-1-1.jpg"/></div>
-<div class="data-inner animate-on-scroll animate-fade-up">
-<h4>Seguridad y cumplimiento garantizado</h4>
-<p>Cumple con la DIAN y las normativas locales con un sistema respaldado por encriptación avanzada y copias automáticas en la nube.Tus datos están seguros las 24 horas del día.</p>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</section>
-
-<!-- S14: Alternativas -->
-<section class="section" style="background-color: #f8fafc; padding: 100px 0; text-align: center;">
-  <div class="container w-container">
-    <div style="max-width: 800px; margin: 0 auto;">
-      <h2 class="title-heading animate-on-scroll animate-fade-up">¿Dudas entre Kontrolo y otras opciones?</h2>
-      <p style="font-size: 18px; color: #475569; margin-bottom: 40px;" class="animate-on-scroll animate-fade-up">Hemos preparado una comparativa honesta para que tomes la mejor decisión para tu negocio.</p>
-      <a href="/alternativas" class="kontrolo-btn kontrolo-btn-outline animate-on-scroll animate-fade-up" style="display: inline-block; padding: 16px 32px; font-weight: 600;">Ver comparativa Kontrolo vs El Resto</a>
-    </div>
-  </div>
-</section>
-
-<!-- S7: DIAN -->
-<DianSection />
-
-<!-- S8: Automatizaciones -->
-<Automations />
-
-<!-- S11: Calculadora ROI -->
-<RoiCalculator />
-
-<!-- S16: Seguridad -->
-<SecuritySection />
-
-<section class="section black-section">
-<div class="w-layout-blockcontainer container w-container">
-<div class="section-inner">
-<div class="title-wrap">
-<div class="title-inner">
-<Badge variant="black">INTEGRACIONES Y ALIANZAS</Badge>
-<h2 class="title-heading animate-on-scroll animate-fade-up integration">Integraciones <span class="title-span">sin fricción</span> con tus sistemas actuales<br/></h2>
-</div>
-<p class="title-paragraph">Kontrolo se integra de forma nativa con facturación DIAN, CRM, pasarelas de pago y sistemas bancarios. Además, ofrece conectividad con las principales OTAs, canales de venta y herramientas de análisis, convirtiéndose en una suite integral para hoteles, restaurantes y empresas que buscan crecer sin fricciones.</p>
-</div>
-<div class="integration-outer" >
-<div class="auto-scroll">
-<div class="auto-scroller">
-<div class="icon-wrap"><OptimizedImage alt="Integration Icon" class="integration-icon" loading="lazy" src="/images/integration-icon-01.svg"/></div>
-<div class="icon-wrap"><OptimizedImage alt="Integration Icon" class="integration-icon" loading="lazy" src="/images/integration-icon-02.svg"/></div>
-<div class="icon-wrap"><OptimizedImage alt="Integration Icon" class="integration-icon" loading="lazy" src="/images/integration-icon-03.svg"/></div>
-<div class="icon-wrap"><OptimizedImage alt="Integration Icon" class="integration-icon" loading="lazy" src="/images/integration-icon-04.svg"/></div>
-<div class="icon-wrap"><OptimizedImage alt="Integration Icon" class="integration-icon" loading="lazy" src="/images/integration-icon-05.svg"/></div>
-<div class="icon-wrap"><OptimizedImage alt="Integration Icon" class="integration-icon" loading="lazy" src="/images/integration-icon-06.svg"/></div>
-<div class="icon-wrap"><OptimizedImage alt="Integration Icon" class="integration-icon" loading="lazy" src="/images/integration-icon-07.svg"/></div>
-<div class="icon-wrap"><OptimizedImage alt="Integration Icon" class="integration-icon" loading="lazy" src="/images/integration-icon-08.svg"/></div>
-</div>
-<div class="auto-scroller">
-<div class="icon-wrap"><OptimizedImage alt="Integration Icon" class="integration-icon" loading="lazy" src="/images/integration-icon-01.svg"/></div>
-<div class="icon-wrap"><OptimizedImage alt="Integration Icon" class="integration-icon" loading="lazy" src="/images/integration-icon-02.svg"/></div>
-<div class="icon-wrap"><OptimizedImage alt="Integration Icon" class="integration-icon" loading="lazy" src="/images/integration-icon-03.svg"/></div>
-<div class="icon-wrap"><OptimizedImage alt="Integration Icon" class="integration-icon" loading="lazy" src="/images/integration-icon-04.svg"/></div>
-<div class="icon-wrap"><OptimizedImage alt="Integration Icon" class="integration-icon" loading="lazy" src="/images/integration-icon-05.svg"/></div>
-<div class="icon-wrap"><OptimizedImage alt="Integration Icon" class="integration-icon" loading="lazy" src="/images/integration-icon-06.svg"/></div>
-<div class="icon-wrap"><OptimizedImage alt="Integration Icon" class="integration-icon" loading="lazy" src="/images/integration-icon-07.svg"/></div>
-<div class="icon-wrap"><OptimizedImage alt="Integration Icon" class="integration-icon" loading="lazy" src="/images/integration-icon-08.svg"/></div>
-</div>
-<div class="auto-scroller">
-<div class="icon-wrap"><OptimizedImage alt="Integration Icon" class="integration-icon" loading="lazy" src="/images/integration-icon-01.svg"/></div>
-<div class="icon-wrap"><OptimizedImage alt="Integration Icon" class="integration-icon" loading="lazy" src="/images/integration-icon-02.svg"/></div>
-<div class="icon-wrap"><OptimizedImage alt="Integration Icon" class="integration-icon" loading="lazy" src="/images/integration-icon-03.svg"/></div>
-<div class="icon-wrap"><OptimizedImage alt="Integration Icon" class="integration-icon" loading="lazy" src="/images/integration-icon-04.svg"/></div>
-<div class="icon-wrap"><OptimizedImage alt="Integration Icon" class="integration-icon" loading="lazy" src="/images/integration-icon-05.svg"/></div>
-<div class="icon-wrap"><OptimizedImage alt="Integration Icon" class="integration-icon" loading="lazy" src="/images/integration-icon-06.svg"/></div>
-<div class="icon-wrap"><OptimizedImage alt="Integration Icon" class="integration-icon" loading="lazy" src="/images/integration-icon-07.svg"/></div>
-<div class="icon-wrap"><OptimizedImage alt="Integration Icon" class="integration-icon" loading="lazy" src="/images/integration-icon-08.svg"/></div>
-</div>
-<div class="auto-scroller">
-<div class="icon-wrap"><OptimizedImage alt="Integration Icon" class="integration-icon" loading="lazy" src="/images/integration-icon-01.svg"/></div>
-<div class="icon-wrap"><OptimizedImage alt="Integration Icon" class="integration-icon" loading="lazy" src="/images/integration-icon-02.svg"/></div>
-<div class="icon-wrap"><OptimizedImage alt="Integration Icon" class="integration-icon" loading="lazy" src="/images/integration-icon-03.svg"/></div>
-<div class="icon-wrap"><OptimizedImage alt="Integration Icon" class="integration-icon" loading="lazy" src="/images/integration-icon-04.svg"/></div>
-<div class="icon-wrap"><OptimizedImage alt="Integration Icon" class="integration-icon" loading="lazy" src="/images/integration-icon-05.svg"/></div>
-<div class="icon-wrap"><OptimizedImage alt="Integration Icon" class="integration-icon" loading="lazy" src="/images/integration-icon-06.svg"/></div>
-<div class="icon-wrap"><OptimizedImage alt="Integration Icon" class="integration-icon" loading="lazy" src="/images/integration-icon-07.svg"/></div>
-<div class="icon-wrap"><OptimizedImage alt="Integration Icon" class="integration-icon" loading="lazy" src="/images/integration-icon-08.svg"/></div>
-</div>
-</div>
-<div class="auto-scroll">
-<div class="auto-scroller">
-<div class="icon-wrap"><OptimizedImage alt="Integration Icon" class="integration-icon" loading="lazy" src="/images/integration-icon-09.svg"/></div>
-<div class="icon-wrap"><OptimizedImage alt="Integration Icon" class="integration-icon" loading="lazy" src="/images/integration-icon-10.svg"/></div>
-<div class="icon-wrap"><OptimizedImage alt="Integration Icon" class="integration-icon" loading="lazy" src="/images/integration-icon-11.svg"/></div>
-<div class="icon-wrap"><OptimizedImage alt="Integration Icon" class="integration-icon" loading="lazy" src="/images/integration-icon-12.svg"/></div>
-<div class="icon-wrap"><OptimizedImage alt="Integration Icon" class="integration-icon" loading="lazy" src="/images/integration-icon-13.svg"/></div>
-<div class="icon-wrap"><OptimizedImage alt="Integration Icon" class="integration-icon" loading="lazy" src="/images/integration-icon-14.svg"/></div>
-<div class="icon-wrap"><OptimizedImage alt="Integration Icon" class="integration-icon" loading="lazy" src="/images/integration-icon-15.svg"/></div>
-</div>
-<div class="auto-scroller">
-<div class="icon-wrap"><OptimizedImage alt="Integration Icon" class="integration-icon" loading="lazy" src="/images/integration-icon-09.svg"/></div>
-<div class="icon-wrap"><OptimizedImage alt="Integration Icon" class="integration-icon" loading="lazy" src="/images/integration-icon-10.svg"/></div>
-<div class="icon-wrap"><OptimizedImage alt="Integration Icon" class="integration-icon" loading="lazy" src="/images/integration-icon-11.svg"/></div>
-<div class="icon-wrap"><OptimizedImage alt="Integration Icon" class="integration-icon" loading="lazy" src="/images/integration-icon-12.svg"/></div>
-<div class="icon-wrap"><OptimizedImage alt="Integration Icon" class="integration-icon" loading="lazy" src="/images/integration-icon-13.svg"/></div>
-<div class="icon-wrap"><OptimizedImage alt="Integration Icon" class="integration-icon" loading="lazy" src="/images/integration-icon-14.svg"/></div>
-<div class="icon-wrap"><OptimizedImage alt="Integration Icon" class="integration-icon" loading="lazy" src="/images/integration-icon-15.svg"/></div>
-</div>
-<div class="auto-scroller">
-<div class="icon-wrap"><OptimizedImage alt="Integration Icon" class="integration-icon" loading="lazy" src="/images/integration-icon-09.svg"/></div>
-<div class="icon-wrap"><OptimizedImage alt="Integration Icon" class="integration-icon" loading="lazy" src="/images/integration-icon-10.svg"/></div>
-<div class="icon-wrap"><OptimizedImage alt="Integration Icon" class="integration-icon" loading="lazy" src="/images/integration-icon-11.svg"/></div>
-<div class="icon-wrap"><OptimizedImage alt="Integration Icon" class="integration-icon" loading="lazy" src="/images/integration-icon-12.svg"/></div>
-<div class="icon-wrap"><OptimizedImage alt="Integration Icon" class="integration-icon" loading="lazy" src="/images/integration-icon-13.svg"/></div>
-<div class="icon-wrap"><OptimizedImage alt="Integration Icon" class="integration-icon" loading="lazy" src="/images/integration-icon-14.svg"/></div>
-<div class="icon-wrap"><OptimizedImage alt="Integration Icon" class="integration-icon" loading="lazy" src="/images/integration-icon-15.svg"/></div>
-</div>
-<div class="auto-scroller">
-<div class="icon-wrap"><OptimizedImage alt="Integration Icon" class="integration-icon" loading="lazy" src="/images/integration-icon-09.svg"/></div>
-<div class="icon-wrap"><OptimizedImage alt="Integration Icon" class="integration-icon" loading="lazy" src="/images/integration-icon-10.svg"/></div>
-<div class="icon-wrap"><OptimizedImage alt="Integration Icon" class="integration-icon" loading="lazy" src="/images/integration-icon-11.svg"/></div>
-<div class="icon-wrap"><OptimizedImage alt="Integration Icon" class="integration-icon" loading="lazy" src="/images/integration-icon-12.svg"/></div>
-<div class="icon-wrap"><OptimizedImage alt="Integration Icon" class="integration-icon" loading="lazy" src="/images/integration-icon-13.svg"/></div>
-<div class="icon-wrap"><OptimizedImage alt="Integration Icon" class="integration-icon" loading="lazy" src="/images/integration-icon-14.svg"/></div>
-<div class="icon-wrap"><OptimizedImage alt="Integration Icon" class="integration-icon" loading="lazy" src="/images/integration-icon-15.svg"/></div>
-</div>
-<div class="auto-scroller">
-<div class="icon-wrap"><OptimizedImage alt="Integration Icon" class="integration-icon" loading="lazy" src="/images/integration-icon-09.svg"/></div>
-<div class="icon-wrap"><OptimizedImage alt="Integration Icon" class="integration-icon" loading="lazy" src="/images/integration-icon-10.svg"/></div>
-<div class="icon-wrap"><OptimizedImage alt="Integration Icon" class="integration-icon" loading="lazy" src="/images/integration-icon-11.svg"/></div>
-<div class="icon-wrap"><OptimizedImage alt="Integration Icon" class="integration-icon" loading="lazy" src="/images/integration-icon-12.svg"/></div>
-<div class="icon-wrap"><OptimizedImage alt="Integration Icon" class="integration-icon" loading="lazy" src="/images/integration-icon-13.svg"/></div>
-<div class="icon-wrap"><OptimizedImage alt="Integration Icon" class="integration-icon" loading="lazy" src="/images/integration-icon-14.svg"/></div>
-<div class="icon-wrap"><OptimizedImage alt="Integration Icon" class="integration-icon" loading="lazy" src="/images/integration-icon-15.svg"/></div>
-</div>
-</div>
-<div class="button-wrap" >
-<a class="default-button w-button" href="/integraciones">Explorar integraciones</a>
-</div>
-</div>
-</div>
-</section>
-<section class="section white-bg none">
-<div class="w-layout-blockcontainer container w-container">
-<div class="section-inner">
-<div class="title-wrap">
-<div class="title-inner">
-<div class="subtitle">
-<div class="caption">pricing</div>
-</div>
-<h2 class="title-heading animate-on-scroll animate-fade-up pricing-width">Flexible <span class="title-span">Plans</span> to Meet Your Needs</h2>
-</div>
-<p class="title-paragraph">Each plan is designed to offer the features and support you need to maximize your financial analytics and reporting.</p>
-</div>
-<div class="w-dyn-list">
-<div class="pricing-wrap w-dyn-items" role="list">
-<div class="w-dyn-item" role="listitem">
-<div class="procing-card">
-<div class="pricing-data">
-<div class="price-subtitle bg-white">
-<div class="caption"></div>
-</div>
-<div class="pricing-inner">
-<div class="price-inner">
-<h3 class="price"></h3>
-<h3 class="price-slash">/</h3>
-<p class="price-month">Month</p>
-</div>
-<p class="body-small"></p>
-</div>
-</div>
-<div class="pricing-detail w-richtext"></div>
-<a class="secondary-button w-button" href="#">Get Started</a>
-</div>
-<div class="procing-card bg-secondary">
-<div class="pricing-data">
-<div class="price-subtitle dark">
-<div class="caption color-white"></div>
-</div>
-<div class="pricing-inner">
-<div class="price-inner">
-<h3 class="price color-white"></h3>
-<h3 class="price-slash color-white">/</h3>
-<p class="price-month color-white">Month</p>
-</div>
-<p class="body-small"></p>
-</div>
-</div>
-<div class="pricing-detail-dark w-richtext"></div>
-<a class="default-button w-button" href="#">Get Started</a>
-</div>
-</div>
-</div>
-<div class="empty-state w-dyn-empty">
-<div>No pricing plans found.</div>
-</div>
-</div>
-</div>
-</section>
-<Testimonial /></div>
-
-<section class="section white-bg">
-<div class="w-layout-blockcontainer container w-container">
-<div class="section-inner">
-<div class="title-wrap">
-<div class="title-inner">
-<div class="subtitle bg-white">
-<div class="caption">Blog</div>
-</div>
-<h2 class="title-heading animate-on-scroll animate-fade-up integration-width">Mantente informado sobre las <span class="title-span">últimas tendencias</span></h2>
-</div>
-<p class="title-paragraph">Our blog offers valuable information on financial management, industry trends, and how to make the most of our platform.</p>
-</div>
-<div class="w-dyn-list" >
-<div class="blog-wrap w-dyn-items" role="list">
-<div class="w-dyn-item" role="listitem">
-<a class="blog-card w-inline-block" href="#">
-<div class="blog-thumb"><OptimizedImage alt="Característica de software Kontrolo" class="cover-image w-dyn-bind-empty" loading="lazy" src="https://d3e54v103j8qbb.cloudfront.net/plugins/Basic/assets/placeholder.60f9b1840c.svg" style="-webkit-transform:translate3d(0, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)"/></div>
-<div class="blog-content">
-<div class="blog-outer">
-<div class="blog-inner">
-<div class="body-small w-dyn-bind-empty"></div>
-<div class="body-small">-</div>
-<div class="body-small w-dyn-bind-empty"></div>
-</div>
-<h5 class="w-dyn-bind-empty"></h5>
-</div>
-<div class="learn-more">Leer más</div>
-</div>
-</a>
-</div>
-</div>
-<div class="empty-state w-dyn-empty">
-<div>No blogs found.</div>
-</div>
-</div>
-<div class="button-wrap" >
-<a class="primary-button w-button" href="/blog">Ver todos</a>
-</div>
-</div>
-</div>
-</section>
-<section class="section">
-<div class="w-layout-blockcontainer container w-container">
-<div class="section-inner">
-<div class="title-wrap">
-<div class="title-inner">
-<div class="subtitle">
-<div class="caption">FAQ</div>
-</div>
-<h2 class="title-heading animate-on-scroll animate-fade-up integration-width">Preguntas Frecuentes</h2>
-</div>
-<p class="title-paragraph black">Resuelve tus dudas sobre Kontrolo, la suite de gestión empresarial que integra PMS, ERP, POS y Konta 360. Si necesitas más información, nuestro equipo de soporte está disponible para asesorarte en todo momento.</p>
-</div>
-<div class="faq-wrap">
-<div class="faq-content">
-<div class="faq w-dropdown" data-hover="false">
-<div class="question-block w-dropdown-toggle" aria-expanded="false" aria-controls="faq-answer-0">
-          <h3 style="margin: 0; font-size: 16px; font-weight: 600; text-transform: none; letter-spacing: 0;">¿Qué es Kontrolo?</h3>
-<div class="faq-icon">
-<div class="vertical-line"></div>
-<div class="horizontal-line"></div>
-</div>
-</div>
-<nav class="answer-block w-dropdown-list">
-<div class="faq-answer">
-<p>Kontrolo es una suite de software en la nube que integra PMS, ERP, POS y Konta 360. Permite gestionar operaciones, finanzas y facturación electrónica con DIAN, conectando todas las áreas de tu negocio en una sola plataforma eficiente y segura.</p>
-</div>
-</nav>
-</div>
-<div class="faq w-dropdown" data-hover="false">
-<div class="question-block w-dropdown-toggle" aria-expanded="false" aria-controls="faq-answer-1">
-          <h3 style="margin: 0; font-size: 16px; font-weight: 600; text-transform: none; letter-spacing: 0;">¿Kontrolo incluye facturación electrónica DIAN?</h3>
-<div class="faq-icon">
-<div class="vertical-line"></div>
-<div class="horizontal-line"></div>
-</div>
-</div>
-<nav class="answer-block w-dropdown-list">
-<div class="faq-answer">
-<p>Sí, Kontrolo cumple con los estándares de la DIAN y permite emitir facturas electrónicas automáticas y seguras. Incluye validación fiscal, firma digital y envío al cliente en segundos, asegurando cumplimiento normativo en Colombia sin procesos manuales.</p>
-</div>
-</nav>
-</div>
-<div class="faq w-dropdown" data-hover="false">
-<div class="question-block w-dropdown-toggle" aria-expanded="false" aria-controls="faq-answer-1">
-          <h3 style="margin: 0; font-size: 16px; font-weight: 600; text-transform: none; letter-spacing: 0;">¿Puedo probar Kontrolo antes de contratarlo?</h3>
-<div class="faq-icon">
-<div class="vertical-line"></div>
-<div class="horizontal-line"></div>
-</div>
-</div>
-<nav class="answer-block w-dropdown-list">
-<div class="faq-answer">
-<p>Ofrecemos una versión demo personalizada donde puedes explorar todos los módulos: PMS, ERP, POS y Konta 360. No se requiere tarjeta de crédito. Nuestro equipo te guía para configurar tu entorno y conocer el potencial completo del sistema.</p>
-</div>
-</nav>
-</div>
-<div class="faq w-dropdown" data-hover="false">
-<div class="question-block w-dropdown-toggle" aria-expanded="false" aria-controls="faq-answer-1">
-          <h3 style="margin: 0; font-size: 16px; font-weight: 600; text-transform: none; letter-spacing: 0;">¿Kontrolo se integra con otros sistemas?</h3>
-<div class="faq-icon">
-<div class="vertical-line"></div>
-<div class="horizontal-line"></div>
-</div>
-</div>
-<nav class="answer-block w-dropdown-list">
-<div class="faq-answer">
-<p>Sí, Kontrolo se conecta fácilmente con herramientas externas como RoomCloud, myHotel, Omnibees, Power BI y WooCommerce. Además, cuenta con API abierta para integrar CRM, contabilidad o comercio electrónico, sin perder trazabilidad ni duplicar información operativa.</p>
-</div>
-</nav>
-</div>
-<div class="faq w-dropdown" data-hover="false">
-<div class="question-block w-dropdown-toggle" aria-expanded="false" aria-controls="faq-answer-1">
-          <h3 style="margin: 0; font-size: 16px; font-weight: 600; text-transform: none; letter-spacing: 0;">¿Cómo protege Kontrolo la información de mi empresa?</h3>
-<div class="faq-icon">
-<div class="vertical-line"></div>
-<div class="horizontal-line"></div>
-</div>
-</div>
-<nav class="answer-block w-dropdown-list">
-<div class="faq-answer">
-<p>Toda la información se almacena en la nube con cifrado SSL y copias automáticas diarias. Realizamos auditorías de seguridad constantes y cumplimos con RGPD, asegurando que tus datos financieros, contables y de clientes estén siempre protegidos y disponibles.</p>
-</div>
-</nav>
-</div>
-<div class="faq w-dropdown" data-hover="false">
-<div class="question-block w-dropdown-toggle" aria-expanded="false" aria-controls="faq-answer-1">
-          <h3 style="margin: 0; font-size: 16px; font-weight: 600; text-transform: none; letter-spacing: 0;">¿Kontrolo sirve solo para hoteles y restaurantes?</h3>
-<div class="faq-icon">
-<div class="vertical-line"></div>
-<div class="horizontal-line"></div>
-</div>
-</div>
-<nav class="answer-block w-dropdown-list">
-<div class="faq-answer">
-<p>No. Kontrolo está diseñado para adaptarse a diferentes industrias: hoteles, restaurantes, retail, contabilidad, coworkings y empresas de servicios. Su arquitectura modular permite personalizar cada solución según las necesidades operativas de tu negocio.</p>
-</div>
-</nav>
-</div>
-</div>
-<div class="faq-img"><OptimizedImage alt="Preguntas Frecuentes" class="cover-image" loading="lazy" src="/images/faq-cover.jpg" style="border-radius: 20px;" /></div>
-</div>
-
-</div>
-</div>
-</section>
-
-<!-- S12: Precios -->
-
-
-<!-- S15: Blog -->
-<BlogSection />
-
-<section class="section cta">
-<div class="w-layout-blockcontainer container w-container">
-<div class="cta-wrap" style="text-align: center; max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; align-items: center;">
-<div class="title-wrap" style="align-items: center;">
-<div class="title-inner" style="justify-content: center;">
-<div class="subtitle bg-white">
-<div class="caption">{pageData?.cta?.caption || "COMIENZA HOY"}</div>
-</div>
-<h2 class="title-heading animate-on-scroll animate-fade-up">{pageData?.cta?.title || "Deja de perder dinero y tiempo con sistemas que no se hablan"}</h2>
-</div>
-<p class="cta-paragraph" style="text-align: center;">{pageData?.cta?.description || "Únete a más de 500 empresas en Colombia que ya facturan, controlan y crecen con Kontrolo."}</p>
-</div>
-<div style="display: flex; gap: 16px; justify-content: center; margin-top: 30px; flex-wrap: wrap;">
-  <a class="kontrolo-btn kontrolo-btn-primary" href="/registro" style="background-color: var(--color-primary); color: white; padding: 16px 32px; border-radius: 40px; font-weight: 600; text-decoration: none;">Prueba gratis 15 días</a>
-  <a class="kontrolo-btn kontrolo-btn-outline" href="/contacto" style="background-color: white; border: 1px solid var(--color-primary); color: var(--color-primary); padding: 16px 32px; border-radius: 40px; font-weight: 600; text-decoration: none;">Agendar demo (15 min)</a>
-</div>
-<div style="margin-top: 24px; color: #64748b; font-size: 14px; font-weight: 600;">
-  {pageData?.cta?.socialProof || "★★★★★ 4.9/5 en Capterra y G2"}
-</div>
-</div>
-</div>
-</section>
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "Kontrolo",
-  "applicationCategory": "BusinessApplication",
-  "operatingSystem": "Web browser",
-  "offers": {
-    "@type": "Offer",
-    "price": "89000",
-    "priceCurrency": "COP"
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'Kontrolo',
+    operatingSystem: 'Cloud-based',
+    applicationCategory: 'BusinessApplication',
+    description: 'Suite en la nube de PMS, ERP y POS para hoteles, restaurantes y empresas en Colombia, con facturación electrónica DIAN.',
+    offers: { '@type': 'Offer', priceCurrency: 'COP' },
   },
-  "aggregateRating": {
-    "@type": "AggregateRating",
-    "ratingValue": "4.9",
-    "ratingCount": "120"
+};
+
+// Íconos de línea propios (24x24, trazo 1.75)
+const ic = {
+  arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+  check: '<path d="M5 12.5l4.2 4.2L19 7"/>',
+  x: '<path d="M7 7l10 10M17 7L7 17"/>',
+  bed: '<path d="M3 18V7M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5M7 11.5a1.5 1.5 0 1 0 0-.01"/>',
+  receipt: '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6M9 16h3"/>',
+  cash: '<path d="M3 7h18v10H3zM12 14.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM6 10v4M18 10v4"/>',
+  chart: '<path d="M4 20V4M4 20h16M8 16v-4M12 16V8M16 16v-6"/>',
+  box: '<path d="M3.5 7.5L12 3l8.5 4.5v9L12 21l-8.5-4.5zM3.5 7.5L12 12l8.5-4.5M12 12v9"/>',
+  sync: '<path d="M20 11a8 8 0 0 0-14.6-4.5L4 8M4 4v4h4M4 13a8 8 0 0 0 14.6 4.5L20 16M20 20v-4h-4"/>',
+  id: '<path d="M3 5h18v14H3zM8.5 12a2 2 0 1 0 0-.01M5.5 16c.6-1.6 1.7-2.4 3-2.4s2.4.8 3 2.4M14 10h4M14 14h4"/>',
+  table: '<path d="M4 9h16M6 9v10M18 9v10M8 9V6h8v3"/>',
+  chef: '<path d="M7 14v6h10v-6M7 14a4 4 0 1 1 1.5-7.7A4 4 0 0 1 16 6.3 4 4 0 1 1 17 14z"/>',
+  bike: '<path d="M5.5 17.5a3 3 0 1 0 0-.01M18.5 17.5a3 3 0 1 0 0-.01M5.5 17.5L9 10h6l3.5 7.5M12 10l-2-4H7M15 10l1.5-3H19"/>',
+  people: '<path d="M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20c.8-3.2 3.1-5 6-5s5.2 1.8 6 5M16 5.5a3 3 0 0 1 0 5.5M18 15c1.6.6 2.6 2.2 3 5"/>',
+  layers: '<path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/>',
+  shield: '<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
+};
+const I = (name: keyof typeof ic) =>
+  `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic[name]}</svg>`;
+
+
+// Calendario PMS (datos de ejemplo)
+const days = ['Lu 12', 'Ma 13', 'Mi 14', 'Ju 15', 'Vi 16', 'Sá 17', 'Do 18'];
+const rooms = [
+  { r: 'Hab. 101', b: [{ s: 0, n: 2, t: 'in', l: 'Huésped · L. Gómez' }, { s: 3, n: 3, t: 'direct', l: 'Directa' }] },
+  { r: 'Hab. 102', b: [{ s: 1, n: 3, t: 'ota', l: 'Booking.com' }, { s: 5, n: 2, t: 'direct', l: 'Directa' }] },
+  { r: 'Hab. 201', b: [{ s: 0, n: 1, t: 'block', l: 'Mant.' }, { s: 2, n: 4, t: 'ota', l: 'Airbnb' }] },
+  { r: 'Hab. 202', b: [{ s: 0, n: 4, t: 'in', l: 'Huésped · Familia Ruiz' }, { s: 4, n: 3, t: 'ota', l: 'Expedia' }] },
+  { r: 'Suite 301', b: [{ s: 2, n: 2, t: 'direct', l: 'Directa' }, { s: 5, n: 2, t: 'ota', l: 'Booking.com' }] },
+];
+
+// ERP: ventas por mes (datos de ejemplo)
+const months = [['Jul', 46], ['Ago', 58], ['Sep', 52], ['Oct', 67], ['Nov', 74], ['Dic', 92]];
+
+// POS: mesas
+const tables = [
+  ['1', ''], ['2', 'busy'], ['3', 'busy'], ['4', ''],
+  ['5', 'bill'], ['6', ''], ['7', 'busy sel'], ['8', 'busy'],
+  ['9', ''], ['10', 'bill'], ['11', ''], ['12', 'busy'],
+];
+
+
+const nodes = [
+  ['Reservas', 'var(--pms)'], ['Channel manager', 'var(--pms)'], ['Caja y arqueo', 'var(--pos)'],
+  ['Comandas', 'var(--pos)'], ['Inventario', 'var(--erp)'], ['Nómina', 'var(--erp)'],
+  ['Contabilidad', 'var(--erp)'], ['Facturación DIAN', 'var(--blue)'],
+];
+
+// Testimonios publicados hoy en kontrolo.vercel.app
+// (texto literal de src/components/Testimonial.astro; el color del avatar solo es decorativo)
+const quotes = [
+  { c: 'var(--pms)', t: 'Hotel Toledo', q: 'Kontrolo se implementó desde cero hasta cubrir todas las áreas del hotel. Como gerente hotelero, he encontrado en este software procesos ágiles, soporte técnico confiable y una herramienta que optimiza la gestión en cada operación.', n: 'Fabio López' },
+  { c: 'var(--erp)', t: 'Ferretería Constructor y Fruvers AA', q: 'Kontrolo facilita el control y seguimiento de nuestras sedes de ferretería y Fruver de forma sencilla. Es un software intuitivo que permite tomar decisiones rápidas sobre el inventario sin necesidad de capacitación avanzada.', n: 'Victoria Agresoft' },
+  { c: 'var(--pos)', t: 'Hotel Dubai', q: 'El software PMS transformó la gestión de mi hotel, permitiéndonos manejar reservas y facturación con mayor eficiencia. Ha sido una inversión valiosa que optimizó nuestras operaciones y mejoró notablemente la productividad del equipo.', n: 'Juan Pérez' },
+  { c: 'var(--pms)', t: 'Escuela de contaduría', q: 'La aplicación es estable y robusta. Me gusta que al asignar permisos, los menús innecesarios desaparecen, ofreciendo un uso más simple y organizado. Además, cada proceso incluye su manual en línea, lo que facilita el aprendizaje.', n: 'Iván Jiménez' },
+  { c: 'var(--erp)', t: 'Turbomachinery', q: 'El software Kontrolo en la nube es práctico y fácil de usar, con ventajas para presentar información ante entes de control. Permite acceder desde cualquier lugar y cuenta con soporte técnico excelente y reportes útiles para auditoría.', n: 'Sandra Patricia' },
+  { c: 'var(--pos)', t: 'Gerente', q: 'Desde 2010 usamos el PMS Kontrolo en nuestros hoteles. Ha sido clave para integrar procesos, cumplir normativas y reportar a entidades como DIAN y Migración Colombia. Su módulo contable es confiable y el soporte técnico excelente.', n: 'Efraín Echavarría S.' },
+];
+const initials = (n: string) => n.split(' ').filter(Boolean).map(s => s[0]).join('').slice(0, 2).toUpperCase();
+
+
+import { sanityClient } from 'sanity:client';
+const blog = await sanityClient.fetch(`{
+  "total": count(*[_type == "post" && defined(slug.current)]),
+  "posts": *[_type == "post" && defined(slug.current)] | order(publishedAt desc)[0...6] {
+    title, "slug": slug.current, publishedAt,
+    "cat": categories[0]->title,
+    "img": mainImage.asset->url,
+    "text": pt::text(body)
   }
-}
-</script>
+}`).catch(() => ({ total: 0, posts: [] }));
+const posts = (blog?.posts ?? []).map((p: any) => {
+  const t = (p.text ?? '').replace(/\s+/g, ' ').trim();
+  const body = p.title && t.startsWith(p.title) ? t.slice(p.title.length).trim() : t;
+  const cut = body.length > 170 ? body.slice(0, 170).replace(/\s+\S*$/, '') + '…' : body;
+  return { ...p, excerpt: cut, date: p.publishedAt ? new Date(p.publishedAt).toLocaleDateString('es-CO', { day: 'numeric', month: 'long', year: 'numeric' }) : '' };
+});
+// Imágenes propias (limpias) para los artículos destacados; si un artículo no tiene, usa la de Sanity
+const blogImgs = new Set(['errores-migrar-contabilidad-nube', 'channel-manager-vs-pms', 'mejor-sistema-pos-restaurantes', 'aumentar-reservas-directas-hotel', 'automatizar-checkin-checkout-hotel', 'que-es-software-erp-nube']);
+const postImg = (p: any) => blogImgs.has(p.slug) ? `/images/v2/blog-${p.slug}.webp` : (p.img || '/images/v2/hero-pms.webp');
+const postColors = ['var(--pms)', 'var(--erp)', 'var(--pos)'];
+const pad = (n: number) => String(n).padStart(2, '0');
 
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "¿Qué es Kontrolo?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Kontrolo es una suite de software en la nube que integra PMS, ERP, POS y Konta 360. Permite gestionar operaciones, finanzas y facturación electrónica con DIAN, conectando todas las áreas de tu negocio en una sola plataforma eficiente y segura."
+const faqs = [
+  { q: '¿Qué es Kontrolo?', a: 'Kontrolo es una suite de software en la nube que integra PMS, ERP, POS y Konta 360. Permite gestionar operaciones, finanzas y facturación electrónica con DIAN, conectando todas las áreas de tu negocio en una sola plataforma eficiente y segura.' },
+  { q: '¿Kontrolo incluye facturación electrónica DIAN?', a: 'Sí, Kontrolo cumple con los estándares de la DIAN y permite emitir facturas electrónicas automáticas y seguras. Incluye validación fiscal, firma digital y envío al cliente en segundos, asegurando cumplimiento normativo en Colombia sin procesos manuales.' },
+  { q: '¿Puedo probar Kontrolo antes de contratarlo?', a: 'Sí. Puedes usar Kontrolo gratis durante 15 días, sin tarjeta de crédito y sin permanencia. Nuestro equipo te acompaña a configurar tu negocio desde el primer día, y si lo prefieres, también puedes agendar una demo personalizada por WhatsApp.' },
+  { q: '¿Kontrolo se integra con otros sistemas?', a: 'Sí, Kontrolo se conecta fácilmente con herramientas externas como RoomCloud, myHotel, Omnibees, Power BI y WooCommerce. Además, cuenta con API abierta para integrar CRM, contabilidad o comercio electrónico, sin perder trazabilidad ni duplicar información operativa.' },
+  { q: '¿Cómo protege Kontrolo la información de mi empresa?', a: 'Toda la información se almacena en la nube con cifrado SSL y copias automáticas diarias. Realizamos auditorías de seguridad constantes y tratamos tus datos conforme a la Ley 1581 de 2012 de protección de datos personales en Colombia, asegurando que tus datos financieros, contables y de clientes estén siempre protegidos y disponibles.' },
+  { q: '¿Kontrolo sirve solo para hoteles y restaurantes?', a: 'No. Kontrolo está diseñado para adaptarse a diferentes industrias: hoteles, restaurantes, retail, contabilidad, coworkings y empresas de servicios. Su arquitectura modular permite personalizar cada solución según las necesidades operativas de tu negocio.' },
+];
+const wa = 'https://api.whatsapp.com/send/?phone=573166973362&text=Hola,+me+gustaría+agendar+una+demo+de+Kontrolo';
+---
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <SEO {...seo} />
+  <link rel="preload" href="/fonts/Ninetea-SemiBold.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="/images/favicon.png" rel="shortcut icon" type="image/x-icon" />
+  <script is:inline>
+    try { if (sessionStorage.getItem('k-pre')) document.documentElement.classList.add('seen'); } catch (e) {}
+  </script>
+</head>
+<body>
+
+<!-- ============ PRELOADER ============ -->
+<div class="pre" id="pre" aria-hidden="true">
+  <KMark class="pre-mark" />
+  <div class="pre-count"><span id="pre-n">0</span>%</div>
+  <div class="pre-task" id="pre-task">Sincronizando reservas…</div>
+  <div class="pre-bar" id="pre-bar"></div>
+</div>
+<div class="pre-panels" id="pre-panels" aria-hidden="true">
+  <i style="--c:var(--pms);--i:0"></i><i style="--c:var(--erp);--i:1"></i><i style="--c:var(--pos);--i:2"></i><i style="--c:var(--blue);--i:3"></i>
+</div>
+
+<!-- ============ HEADER ============ -->
+<MegaNav />
+
+<main>
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="hero-copy">
+    <span class="pill">Software en la nube · Hecho en Colombia</span>
+    <h1 class="split" data-split>Reserva, vende y factura desde un solo sistema.</h1>
+    <p class="hero-sub rv">PMS para hoteles, ERP para empresas y POS para restaurantes, con facturación electrónica DIAN incluida. Empieza por el que necesitas y suma los demás cuando crezcas.</p>
+    <div class="hero-btns rv">
+      <a class="btn btn-light" href="https://api.whatsapp.com/send/?phone=573166973362&text=Hola,+quiero+empezar+la+prueba+gratis+de+15+días+de+Kontrolo" target="_blank" rel="noopener">Prueba gratis 15 días <span class="arr" set:html={I('arrow')} /></a>
+      <a class="btn btn-ghost" href={wa}>Agendar una demo</a>
+    </div>
+    <ul class="hero-checks rv">
+      <li><span set:html={I('check')} />Facturación DIAN incluida</li>
+      <li><span set:html={I('check')} />Sin permanencia</li>
+      <li><span set:html={I('check')} />Prueba sin tarjeta</li>
+    </ul>
+  </div>
+
+  <div class="stage" id="stage">
+    <div class="stage-photos" aria-hidden="true">
+      <img class="on" data-v="pms" src="/images/v2/hero-pms.webp" alt="" width="1100" height="1375" fetchpriority="high" />
+      <img data-v="erp" src="/images/v2/hero-erp.webp" alt="" width="1100" height="1375" decoding="async" />
+      <img data-v="pos" src="/images/v2/hero-pos.webp" alt="" width="1100" height="1375" decoding="async" />
+    </div>
+    <i class="corner"></i><i class="corner"></i><i class="corner"></i><i class="corner"></i>
+    <div class="app">
+      <div class="app-top">
+        <KMark class="k" />
+        <b id="app-title">Disponibilidad</b><span id="app-place">· Hotel Casa Ámbar</span>
+        <span class="tag" id="app-tag"><span class="dot" style="--c:var(--navy)"></span><span id="app-tag-t">PMS</span></span>
+      </div>
+      <div class="views" id="views" aria-live="polite">
+        <!-- PMS -->
+        <div class="view on" data-v="pms">
+          <div class="cal">
+            <span></span>
+            {days.map((d, i) => <span class={`d ${i === 2 ? 'today' : ''}`}>{d}</span>)}
+            {rooms.map((room, ri) => (
+              <>
+                <span class="r">{room.r}</span>
+                <div class="lane">
+                  {room.b.map((b, bi) => (
+                    <span class={`bk ${b.t}`} style={`--s:${b.s};--n:${b.n};--i:${ri * 2 + bi}`}>{b.l}</span>
+                  ))}
+                </div>
+              </>
+            ))}
+          </div>
+          <div class="legend">
+            <span><i style="background:var(--pms)"></i>Directa</span>
+            <span><i style="background:#d7f8ff;border:1px solid #9eeeff"></i>Booking, Airbnb, Expedia</span>
+            <span><i style="background:var(--navy)"></i>En casa</span>
+          </div>
+        </div>
+        <!-- ERP -->
+        <div class="view" data-v="erp">
+          <div class="kpis">
+            <div class="kpi"><small>Ventas de diciembre</small><strong>$428,6 M</strong><em>+24 % vs. nov.</em></div>
+            <div class="kpi"><small>Margen bruto</small><strong>31,4 %</strong><em>+2,1 pts</em></div>
+            <div class="kpi"><small>Ítems en 3 bodegas</small><strong>1.284</strong><em>12 por reponer</em></div>
+          </div>
+          <div class="chart">
+            {months.map(([, h], i) => <i class={i === months.length - 1 ? 'hi' : ''} style={`--h:${h}%;--i:${i}`}></i>)}
+          </div>
+          <div class="chart-x">{months.map(([m]) => <span>{m}</span>)}</div>
+          <div class="rows">
+            <div><span>Nómina electrónica · diciembre</span><b>Transmitida</b></div>
+            <div><span>Cuentas por pagar esta semana</span><b>$38,2 M</b></div>
+          </div>
+        </div>
+        <!-- POS -->
+        <div class="view" data-v="pos">
+          <div class="pos">
+            <div class="tables">
+              {tables.map(([n, s]) => <span class={`tb ${s}`}>{n}</span>)}
+            </div>
+            <div class="ticket">
+              <h4>Mesa 7 · 4 personas</h4>
+              <div class="it"><span>2 × Bandeja paisa</span><span>$76.000</span></div>
+              <div class="it"><span>1 × Ajiaco santafereño</span><span>$34.000</span></div>
+              <div class="it"><span>4 × Limonada de coco</span><span>$48.000</span></div>
+              <div class="it"><span>Propina sugerida 10 %</span><span>$15.800</span></div>
+              <hr />
+              <div class="tot"><span>Total</span><span>$173.800</span></div>
+              <div class="tk-dian"><span set:html={I('shield')} />Documento equivalente POS electrónico</div>
+            </div>
+            <div class="pos-legend">
+              <span><i style="background:var(--pos)"></i>Ocupada</span>
+              <span><i style="background:var(--navy)"></i>Pidió la cuenta</span>
+              <span><i style="border:1.5px solid var(--line)"></i>Libre</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <span class="sample">Datos de ejemplo</span>
+    </div>
+    <div class="toasts" aria-hidden="true">
+      <div class="toast t1" id="toast1"><span class="ic" set:html={I('sync')} /><span><b id="t1b">Nueva reserva · Booking.com</b><span id="t1s">Hab. 102 · 3 noches</span></span></div>
+      <div class="toast t2" id="toast2"><span class="ic" set:html={I('check')} /><span><b id="t2b">Factura FE-1042 aceptada</b><span id="t2s">Enviada a la DIAN y al huésped</span></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONFIANZA ============ -->
+<!-- ============ DOLORES ============ -->
+<section class="unify" id="unify" aria-labelledby="unify-h">
+  <div class="unify-pin">
+    <h2 class="unify-h" id="unify-h">Unifica tu negocio</h2>
+    <div class="collage" id="collage" aria-hidden="true">
+      <figure class="cl ph" style="--x:9%;--y:0%;--w:26%;--h:40%;--r:-10deg"><img src="/images/v2/hero-pms.webp" alt="" width="1100" height="1375" loading="lazy" decoding="async" /></figure>
+      <div class="cl uc uc-pms" style="--x:0%;--y:30%;--w:30%;--r:-14deg">
+        <p class="uc-k"><i></i>Nueva reserva</p>
+        <p class="uc-big">$840.000</p>
+        <p class="uc-s">Hab. 204 · 3 noches</p>
+        <span class="uc-btn">Confirmada · Booking.com</span>
+      </div>
+      <div class="cl uc uc-dian" style="--x:40%;--y:4%;--w:31%;--r:9deg">
+        <div class="uc-in">
+          <p class="uc-k">Factura FE-1043</p>
+          <p class="uc-big">$1.260.000</p>
+          <p class="uc-s">CUFE 8f3a91c0e7…d42b</p>
+        </div>
+        <span class="uc-btn"><svg viewBox="0 0 16 16"><path d="m3.5 8.5 3 3 6-7"/></svg>Aceptada por la DIAN</span>
+      </div>
+      <div class="cl uc uc-erp" style="--x:72%;--y:0%;--w:28%;--r:12deg">
+        <p class="uc-k">Inventario · Bodega 1</p>
+        <p class="uc-big">412 <small>und</small></p>
+        <p class="uc-s">Cemento gris 50 kg</p>
+        <span class="uc-bar"><b style="width:78%"></b></span>
+      </div>
+      <figure class="cl ph" style="--x:64%;--y:40%;--w:30%;--h:52%;--r:8deg"><img src="/images/v2/hero-pos.webp" alt="" width="1100" height="1375" loading="lazy" decoding="async" /></figure>
+      <div class="cl uc uc-pos" style="--x:28%;--y:44%;--w:31%;--r:-8deg">
+        <div class="uc-in">
+          <p class="uc-k">Mesa 7 · Salón</p>
+          <ul class="uc-list"><li><span>2 × Bandeja paisa</span><b>$64.000</b></li><li><span>3 × Limonada de coco</span><b>$27.000</b></li></ul>
+          <p class="uc-tot"><span>Total</span><b>$91.000</b></p>
+        </div>
+        <span class="uc-btn">Cobrar y facturar</span>
+      </div>
+      <figure class="cl ph ph-sm" style="--x:4%;--y:70%;--w:20%;--h:30%;--r:-6deg"><img src="/images/v2/hero-erp.webp" alt="" width="1100" height="1375" loading="lazy" decoding="async" /></figure>
+    </div>
+  </div>
+</section>
+
+<section class="verbs" aria-labelledby="verbs-h">
+  <h2 class="sr-only" id="verbs-h">Qué haces con Kontrolo</h2>
+  <ul class="verbs-list">
+    <li class="rv" style="--ink:var(--pms)">
+      <GlassIcon size=".82em" color="var(--pms)" glyph='<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4M8.8 15l2.2 2.2 4.2-4.6"/>' />Reserva
+    </li>
+    <li class="rv" style="--ink:var(--pos);transition-delay:.08s">
+      <GlassIcon size=".82em" color="var(--pos)" glyph='<rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M9 6.5h6M9 10.5h.01M12 10.5h.01M15 10.5h.01M9 14h.01M12 14h.01M15 14h.01M9 17.5h6"/>' />Vende
+    </li>
+    <li class="rv" style="--ink:var(--erp);transition-delay:.16s">
+      <GlassIcon size=".82em" color="var(--erp)" ink="var(--navy)" glyph='<path d="M6.5 2.5h8l4 4v15h-12z"/><path d="M14.5 2.5v4h4M9.5 14l2 2 3.5-4"/>' />Factura
+    </li>
+  </ul>
+  <p class="verbs-sub rv">Reservas del hotel, ventas del restaurante, inventario y facturación DIAN. Todo en un solo sistema.</p>
+</section>
+
+<!-- ============ SUITE ============ -->
+<section class="suite" aria-labelledby="suite-h">
+  <div class="suite-head">
+    <h2 id="suite-h" class="split" data-split>Tres softwares. Un mismo sistema.</h2>
+    <p class="rv">Cada uno resuelve un negocio distinto y todos comparten los mismos datos. Actívalos cuando los necesites, sin migraciones.</p>
+  </div>
+  <div class="stack">
+    <!-- PMS -->
+    <article class="card" style="--c:var(--pms);--i:0">
+      <div class="card-copy">
+        <span class="who"><span class="dot"></span>PMS · Hoteles y alojamientos</span>
+        <h3>Tu hotel lleno, sin sobreventas.</h3>
+        <p>Reservas, check-in, housekeeping, tarifas y facturación de huéspedes en un calendario que se sincroniza con Booking y Airbnb.</p>
+        <ul class="feats">
+          <li><span set:html={I('sync')} />Channel manager: Booking, Airbnb, Expedia</li>
+          <li><span set:html={I('bed')} />Motor de reservas directas con 0 % comisión</li>
+          <li><span set:html={I('id')} />Check-in digital y registro TRA/SIRE</li>
+          <li><span set:html={I('receipt')} />Factura DIAN al huésped en un clic</li>
+        </ul>
+        <p class="impact"><span><b>Impacto real:</b> los hoteles reducen las sobreventas a cero y aumentan sus reservas directas.</span></p>
+        <a class="go" href="/software-pms-para-hoteles">Conocer el PMS <span class="arr" style="width:16px" set:html={I('arrow')} /></a>
+      </div>
+      <div class="card-art">
+        <div class="app">
+          <div class="app-top"><KMark class="k" /><b>Housekeeping</b><span>· hoy</span></div>
+          <div class="view on" style="position:relative">
+            <div class="hk">
+              <div><b>101</b><span>Salida 11:00 · L. Gómez</span><span class="st out">Check-out</span></div>
+              <div><b>102</b><span>Llega 15:00 · Booking.com</span><span class="st dirty">Por limpiar</span></div>
+              <div><b>201</b><span>Asignada a Marta</span><span class="st wip">Limpiando</span></div>
+              <div><b>202</b><span>Familia Ruiz · 2 noches más</span><span class="st ok">Lista</span></div>
+              <div><b>301</b><span>Llega 18:30 · Directa</span><span class="st ok">Lista</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+    <!-- ERP -->
+    <article class="card" style="--c:var(--erp);--i:1">
+      <div class="card-copy">
+        <span class="who"><span class="dot"></span>ERP · Empresas y pymes</span>
+        <h3>Tus números al día, todos los días.</h3>
+        <p>Contabilidad, inventarios, compras, ventas, nómina electrónica y reportes en tiempo real. Deja de perseguir la información.</p>
+        <ul class="feats">
+          <li><span set:html={I('box')} />Inventarios multibodega en vivo</li>
+          <li><span set:html={I('cash')} />Compras y cuentas por pagar</li>
+          <li><span set:html={I('people')} />Nómina electrónica avalada por la DIAN</li>
+          <li><span set:html={I('chart')} />Contabilidad conectada a la operación</li>
+        </ul>
+        <p class="impact"><span><b>Impacto real:</b> las pymes que usan Kontrolo recuperan en promedio 12 horas administrativas a la semana.</span></p>
+        <a class="go" href="/software-erp">Conocer el ERP <span class="arr" style="width:16px" set:html={I('arrow')} /></a>
+      </div>
+      <div class="card-art">
+        <div class="app">
+          <div class="app-top"><KMark class="k" /><b>Inventario</b><span>· Bodega principal</span></div>
+          <div class="view on" style="position:relative">
+            <div class="inv">
+              <div><span>Cemento gris 50 kg</span><span class="bar"><i style="--w:82%"></i></span><span>412</span></div>
+              <div><span>Tubo PVC 1/2"</span><span class="bar"><i style="--w:64%"></i></span><span>230</span></div>
+              <div><span>Pintura blanca galón</span><span class="bar"><i class="low" style="--w:12%"></i></span><span>18</span></div>
+              <div><span>Varilla corrugada 3/8"</span><span class="bar"><i style="--w:48%"></i></span><span>156</span></div>
+              <div><span>Guantes de nitrilo</span><span class="bar"><i class="low" style="--w:9%"></i></span><span>11</span></div>
+            </div>
+            <div class="rows"><div><span>Orden de compra sugerida</span><b>2 ítems bajo mínimo</b></div></div>
+          </div>
+        </div>
+      </div>
+    </article>
+    <!-- POS -->
+    <article class="card" style="--c:var(--pos);--i:2">
+      <div class="card-copy">
+        <span class="who"><span class="dot"></span>POS · Restaurantes y comercios</span>
+        <h3>Cada mesa facturada en segundos.</h3>
+        <p>Vende rápido, factura electrónicamente y controla mesas, cocina e inventario en tiempo real. Cumple la Resolución 000165 sin pensarlo.</p>
+        <ul class="feats">
+          <li><span set:html={I('receipt')} />Documento equivalente POS electrónico</li>
+          <li><span set:html={I('table')} />Gestión de mesas y comandas</li>
+          <li><span set:html={I('chef')} />Control de recetas e insumos</li>
+          <li><span set:html={I('bike')} />Domicilios, turnos y arqueo</li>
+        </ul>
+        <p class="impact"><span><b>Impacto real:</b> los restaurantes facturan cada mesa en menos de 30 segundos y cuadran caja fácil.</span></p>
+        <a class="go" href="/software-pos">Conocer el POS <span class="arr" style="width:16px" set:html={I('arrow')} /></a>
+      </div>
+      <div class="card-art">
+        <div class="app">
+          <div class="app-top"><KMark class="k" /><b>Cocina</b><span>· comandas en curso</span></div>
+          <div class="view on" style="position:relative">
+            <div class="kds">
+              <div class="new"><b>Mesa 7 <span>2 min</span></b><span>2 × Bandeja paisa</span><span>1 × Ajiaco</span><em>Nueva</em></div>
+              <div class="cook"><b>Mesa 3 <span>9 min</span></b><span>1 × Trucha al ajillo</span><span>2 × Patacón</span><em>En preparación</em></div>
+              <div class="done"><b>Domicilio <span>14 min</span></b><span>3 × Empanadas</span><span>1 × Sancocho</span><em>Lista</em></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ============ CONECTADO ============ -->
+<section class="link" aria-labelledby="link-h">
+  <div class="wrap">
+    <div class="link-grid">
+      <h2 class="l split" data-split id="link-h">Todo tu negocio,</h2>
+      <div class="orbit" aria-hidden="true">
+        <div class="ring">
+          {nodes.map(([t, c], i) => (
+            <div class="node" style={`--a:${(360 / nodes.length) * i}deg`}><span><em><span class="dot" style={`--c:${c}`}></span>{t}</em></span></div>
+          ))}
+        </div>
+        <div class="core"><KMark /></div>
+      </div>
+      <h2 class="r split" data-split>conectado.</h2>
+    </div>
+    <p class="link-note rv">Cierras una mesa en el POS, <b>el inventario baja en el ERP</b> y <b>la factura llega a la DIAN</b>. Un huésped hace check-out y su consumo del restaurante ya está en la cuenta. Sin digitar dos veces.</p>
+  </div>
+</section>
+
+<!-- ============ ANTES / DESPUÉS ============ -->
+<section class="vs" aria-labelledby="vs-h">
+  <div class="wrap">
+    <h2 id="vs-h" class="split" data-split>El problema no es tu negocio. Son las herramientas sueltas.</h2>
+    <p class="lead rv">Excel para el inventario, un facturador aparte, las reservas en un cuaderno y la nómina donde el contador.</p>
+    <div class="vs-grid">
+      <div class="vs-card rv">
+        <small>Hoy</small>
+        <h3>Cinco sistemas que no se hablan</h3>
+        <ul>
+          <li><span set:html={I('x')} />Digitas lo mismo en sistemas distintos</li>
+          <li><span set:html={I('x')} />Vendes lo que ya no tienes en bodega</li>
+          <li><span set:html={I('x')} />Dos huéspedes en la misma habitación</li>
+          <li><span set:html={I('x')} />Sabes cuánto ganaste un mes después</li>
+          <li><span set:html={I('x')} />Otra licencia, otro soporte, otro error</li>
+        </ul>
+        <p class="res">Resultado: hasta 12 horas a la semana perdidas y miedo a las multas de la DIAN.</p>
+      </div>
+      <div class="vs-card good rv">
+        <small>Con Kontrolo</small>
+        <h3>Un sistema, una sola verdad</h3>
+        <ul>
+          <li><span set:html={I('check')} />Cada dato se registra una vez</li>
+          <li><span set:html={I('check')} />Inventario que baja con cada venta</li>
+          <li><span set:html={I('check')} />Calendario sincronizado con las OTA</li>
+          <li><span set:html={I('check')} />Reportes en tiempo real</li>
+          <li><span set:html={I('check')} />Una licencia y un equipo de soporte</li>
+        </ul>
+        <p class="res">Resultado: tu equipo deja de digitar y se dedica a vender y atender.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DIAN ============ -->
+<section class="dian" id="dian" aria-labelledby="dian-h">
+  <div class="wrap dian-grid">
+    <div>
+      <h2 id="dian-h" class="split" data-split>La facturación DIAN deja de ser un dolor de cabeza.</h2>
+      <p class="lead rv">Sin portales caídos ni procesos largos. Kontrolo emite y envía cada documento en segundo plano.</p>
+      <ul class="dian-list">
+        <li class="rv"><b>Un clic y listo</b><span>Se envía a la DIAN y al correo de tu cliente automáticamente.</span></li>
+        <li class="rv"><b>Resolución 000165 al día</b><span>Documento equivalente electrónico POS sin fricciones.</span></li>
+        <li class="rv"><b>Certificado digital incluido</b><span>Viene en tu plan, sin costos aparte.</span></li>
+        <li class="rv"><b>El sueño de tu contador</b><span>XML, PDF y reportes organizados para exportar.</span></li>
+      </ul>
+    </div>
+    <div class="docs" aria-hidden="true">
+      <div class="docs-in" id="docs">
+        <div class="doc"><div class="hd"><span>Nómina electrónica</span><KMark /></div><i class="ln"></i><i class="ln m"></i><i class="ln s"></i><span class="amt">$2.840.000</span></div>
+        <div class="doc"><div class="hd"><span>Documento POS</span><KMark /></div><i class="ln"></i><i class="ln s"></i><i class="ln m"></i><span class="amt">$173.800</span></div>
+        <div class="doc"><div class="hd"><span>Factura FE-1042</span><KMark /></div><i class="ln"></i><i class="ln m"></i><i class="ln"></i><i class="ln s"></i><span class="amt">$1.260.000</span><span class="ok"><span set:html={I('check')} />Aceptada por la DIAN</span><span class="cufe">CUFE 8f3a91c0e7…d42b</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIOS ============ -->
+<section class="voices" aria-labelledby="q-h">
+  <h2 id="q-h" class="voices-h split" data-split>Escucha a nuestros clientes</h2>
+  <div class="voices-col">
+    <div class="voices-track">
+      {[0, 1].map(copy => quotes.map(q => (
+        <figure class="v" style={`--c:${q.c}`} aria-hidden={copy === 1 ? 'true' : undefined}>
+          <span class="v-bar" aria-hidden="true"><i></i><i></i><i></i></span>
+          <figcaption class="v-t">{q.t}</figcaption>
+          <blockquote>{q.q}</blockquote>
+          <footer><span class="av" aria-hidden="true">{initials(q.n)}</span>{q.n}</footer>
+        </figure>
+      )))}
+    </div>
+  </div>
+</section>
+
+<!-- ============ BLOG (diagramación ref. Loopsii) ============ -->
+{posts.length > 0 && (
+<section class="blog" aria-labelledby="b-h" data-blog>
+  <div class="blog-grid">
+    <div class="blog-card">
+      <h2 id="b-h" class="blog-h">Aprende a escalar tu negocio.</h2>
+      <div class="blog-posts" aria-live="polite">
+        {posts.map((p: any, i: number) => (
+          <article class={`bp${i === 0 ? ' on' : ''}`} aria-hidden={i === 0 ? undefined : 'true'}>
+            <p class="bp-meta">{p.cat || 'Gestión empresarial'}{p.date && <span> · {p.date}</span>}</p>
+            <h3 class="bp-t"><a href={`/blog/${p.slug}`} tabindex={i === 0 ? undefined : -1}>{p.title}</a></h3>
+            {p.excerpt && <p class="bp-x">{p.excerpt}</p>}
+          </article>
+        ))}
+      </div>
+      <div class="blog-ctrl">
+        <div class="blog-arrows">
+          <button type="button" class="ba" data-dir="-1" aria-label="Artículo anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+          <button type="button" class="ba" data-dir="1" aria-label="Artículo siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          <span class="blog-count"><b data-blog-n>01</b> / {pad(posts.length)}</span>
+        </div>
+        <div class="blog-links">
+          <a class="btn btn-dark" data-blog-go href={`/blog/${posts[0].slug}`}>Leer artículo <span class="arr" set:html={I('arrow')} /></a>
+          <a class="blog-all" href="/blog">Ver todo el blog</a>
+        </div>
+      </div>
+    </div>
+    <div class="blog-art" data-blog-art style={`--c:${postColors[0]}`}>
+      <div class="blog-top">
+        <p class="blog-num">{blog.total || posts.length}</p>
+        <div><p class="blog-lbl">guías y artículos</p><p class="blog-note">para hacer crecer tu negocio</p></div>
+      </div>
+      <div class="blog-dial" aria-hidden="true">
+        {posts.map((p: any, i: number) => (
+          <img class={i === 0 ? 'on' : undefined} src={postImg(p)} alt="" loading="lazy" decoding="async" />
+        ))}
+        <svg class="blog-ticks" viewBox="0 0 100 100"><line x1="50" y1="2" x2="50" y2="7" stroke-width="0.7" transform="rotate(0 50 50)"/><line x1="50" y1="2" x2="50" y2="4.5" stroke-width="0.35" transform="rotate(6 50 50)"/><line x1="50" y1="2" x2="50" y2="4.5" stroke-width="0.35" transform="rotate(12 50 50)"/><line x1="50" y1="2" x2="50" y2="4.5" stroke-width="0.35" transform="rotate(18 50 50)"/><line x1="50" y1="2" x2="50" y2="4.5" stroke-width="0.35" transform="rotate(24 50 50)"/><line x1="50" y1="2" x2="50" y2="7" stroke-width="0.7" transform="rotate(30 50 50)"/><line x1="50" y1="2" x2="50" y2="4.5" stroke-width="0.35" transform="rotate(36 50 50)"/><line x1="50" y1="2" x2="50" y2="4.5" stroke-width="0.35" transform="rotate(42 50 50)"/><line x1="50" y1="2" x2="50" y2="4.5" stroke-width="0.35" transform="rotate(48 50 50)"/><line x1="50" y1="2" x2="50" y2="4.5" stroke-width="0.35" transform="rotate(54 50 50)"/><line x1="50" y1="2" x2="50" y2="7" stroke-width="0.7" transform="rotate(60 50 50)"/><line x1="50" y1="2" x2="50" y2="4.5" stroke-width="0.35" transform="rotate(66 50 50)"/><line x1="50" y1="2" x2="50" y2="4.5" stroke-width="0.35" transform="rotate(72 50 50)"/><line x1="50" y1="2" x2="50" y2="4.5" stroke-width="0.35" transform="rotate(78 50 50)"/><line x1="50" y1="2" x2="50" y2="4.5" stroke-width="0.35" transform="rotate(84 50 50)"/><line x1="50" y1="2" x2="50" y2="7" stroke-width="0.7" transform="rotate(90 50 50)"/><line x1="50" y1="2" x2="50" y2="4.5" stroke-width="0.35" transform="rotate(96 50 50)"/><line x1="50" y1="2" x2="50" y2="4.5" stroke-width="0.35" transform="rotate(102 50 50)"/><line x1="50" y1="2" x2="50" y2="4.5" stroke-width="0.35" transform="rotate(108 50 50)"/><line x1="50" y1="2" x2="50" y2="4.5" stroke-width="0.35" transform="rotate(114 50 50)"/><line x1="50" y1="2" x2="50" y2="7" stroke-width="0.7" transform="rotate(120 50 50)"/><line x1="50" y1="2" x2="50" y2="4.5" stroke-width="0.35" transform="rotate(126 50 50)"/><line x1="50" y1="2" x2="50" y2="4.5" stroke-width="0.35" transform="rotate(132 50 50)"/><line x1="50" y1="2" x2="50" y2="4.5" stroke-width="0.35" transform="rotate(138 50 50)"/><line x1="50" y1="2" x2="50" y2="4.5" stroke-width="0.35" transform="rotate(144 50 50)"/><line x1="50" y1="2" x2="50" y2="7" stroke-width="0.7" transform="rotate(150 50 50)"/><line x1="50" y1="2" x2="50" y2="4.5" stroke-width="0.35" transform="rotate(156 50 50)"/><line x1="50" y1="2" x2="50" y2="4.5" stroke-width="0.35" transform="rotate(162 50 50)"/><line x1="50" y1="2" x2="50" y2="4.5" stroke-width="0.35" transform="rotate(168 50 50)"/><line x1="50" y1="2" x2="50" y2="4.5" stroke-width="0.35" transform="rotate(174 50 50)"/><line x1="50" y1="2" x2="50" y2="7" stroke-width="0.7" transform="rotate(180 50 50)"/><line x1="50" y1="2" x2="50" y2="4.5" stroke-width="0.35" transform="rotate(186 50 50)"/><line x1="50" y1="2" x2="50" y2="4.5" stroke-width="0.35" transform="rotate(192 50 50)"/><line x1="50" y1="2" x2="50" y2="4.5" stroke-width="0.35" transform="rotate(198 50 50)"/><line x1="50" y1="2" x2="50" y2="4.5" stroke-width="0.35" transform="rotate(204 50 50)"/><line x1="50" y1="2" x2="50" y2="7" stroke-width="0.7" transform="rotate(210 50 50)"/><line x1="50" y1="2" x2="50" y2="4.5" stroke-width="0.35" transform="rotate(216 50 50)"/><line x1="50" y1="2" x2="50" y2="4.5" stroke-width="0.35" transform="rotate(222 50 50)"/><line x1="50" y1="2" x2="50" y2="4.5" stroke-width="0.35" transform="rotate(228 50 50)"/><line x1="50" y1="2" x2="50" y2="4.5" stroke-width="0.35" transform="rotate(234 50 50)"/><line x1="50" y1="2" x2="50" y2="7" stroke-width="0.7" transform="rotate(240 50 50)"/><line x1="50" y1="2" x2="50" y2="4.5" stroke-width="0.35" transform="rotate(246 50 50)"/><line x1="50" y1="2" x2="50" y2="4.5" stroke-width="0.35" transform="rotate(252 50 50)"/><line x1="50" y1="2" x2="50" y2="4.5" stroke-width="0.35" transform="rotate(258 50 50)"/><line x1="50" y1="2" x2="50" y2="4.5" stroke-width="0.35" transform="rotate(264 50 50)"/><line x1="50" y1="2" x2="50" y2="7" stroke-width="0.7" transform="rotate(270 50 50)"/><line x1="50" y1="2" x2="50" y2="4.5" stroke-width="0.35" transform="rotate(276 50 50)"/><line x1="50" y1="2" x2="50" y2="4.5" stroke-width="0.35" transform="rotate(282 50 50)"/><line x1="50" y1="2" x2="50" y2="4.5" stroke-width="0.35" transform="rotate(288 50 50)"/><line x1="50" y1="2" x2="50" y2="4.5" stroke-width="0.35" transform="rotate(294 50 50)"/><line x1="50" y1="2" x2="50" y2="7" stroke-width="0.7" transform="rotate(300 50 50)"/><line x1="50" y1="2" x2="50" y2="4.5" stroke-width="0.35" transform="rotate(306 50 50)"/><line x1="50" y1="2" x2="50" y2="4.5" stroke-width="0.35" transform="rotate(312 50 50)"/><line x1="50" y1="2" x2="50" y2="4.5" stroke-width="0.35" transform="rotate(318 50 50)"/><line x1="50" y1="2" x2="50" y2="4.5" stroke-width="0.35" transform="rotate(324 50 50)"/><line x1="50" y1="2" x2="50" y2="7" stroke-width="0.7" transform="rotate(330 50 50)"/><line x1="50" y1="2" x2="50" y2="4.5" stroke-width="0.35" transform="rotate(336 50 50)"/><line x1="50" y1="2" x2="50" y2="4.5" stroke-width="0.35" transform="rotate(342 50 50)"/><line x1="50" y1="2" x2="50" y2="4.5" stroke-width="0.35" transform="rotate(348 50 50)"/><line x1="50" y1="2" x2="50" y2="4.5" stroke-width="0.35" transform="rotate(354 50 50)"/></svg>
+      </div>
+    </div>
+  </div>
+</section>
+)}
+
+<!-- ============ PREGUNTAS FRECUENTES ============ -->
+<Faq items={faqs} />
+
+</main>
+
+<!-- ============ CIERRE: llamada final + footer en un solo bloque (ref. Attio) ============ -->
+<SiteFooter />
+
+<script>
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (s: string, r: ParentNode = document) => r.querySelector(s) as HTMLElement;
+  const $$ = (s: string, r: ParentNode = document) => Array.from(r.querySelectorAll(s)) as HTMLElement[];
+
+  /* ---------- texto palabra por palabra ---------- */
+  for (const el of $$('[data-split]')) {
+    const words = (el.textContent || '').trim().split(/\s+/);
+    el.setAttribute('aria-label', words.join(' '));
+    el.innerHTML = words.map((w, i) => `<span class="w" aria-hidden="true"><span style="--i:${i}">${w}</span></span>`).join(' ');
+  }
+  const io = new IntersectionObserver((es) => {
+    for (const e of es) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }, { threshold: 0.2, rootMargin: '0px 0px -8% 0px' });
+  const watchReveals = () => $$('.split, .rv').forEach(el => io.observe(el));
+
+  /* ---------- preloader ---------- */
+  const pre = $('#pre'), panels = $('#pre-panels');
+  const seen = document.documentElement.classList.contains('seen');
+  if (seen || reduce) {
+    pre?.remove(); panels?.remove(); watchReveals();
+  } else {
+    const n = $('#pre-n'), bar = $('#pre-bar'), task = $('#pre-task');
+    const tasks = ['Sincronizando reservas…', 'Cuadrando la caja…', 'Actualizando inventario…', 'Enviando facturas a la DIAN…'];
+    let loaded = false;
+    addEventListener('load', () => (loaded = true));
+    const t0 = performance.now(), MIN = 1900;
+    const tick = (t: number) => {
+      const el = t - t0;
+      let p = Math.min(el / MIN, loaded ? 1 : 0.92);
+      p = 1 - Math.pow(1 - p, 2.2);
+      const v = Math.round(p * 100);
+      n.textContent = String(v);
+      bar.style.width = v + '%';
+      task.textContent = tasks[Math.min(tasks.length - 1, Math.floor(p * tasks.length))];
+      if (v < 100) requestAnimationFrame(tick);
+      else {
+        pre.classList.add('out');
+        panels.classList.add('run');
+        setTimeout(() => { pre.remove(); watchReveals(); }, 520);
+        setTimeout(() => panels.remove(), 1400);
+        try { sessionStorage.setItem('k-pre', '1'); } catch (e) {}
       }
-    },
-    {
-      "@type": "Question",
-      "name": "¿Kontrolo incluye facturación electrónica DIAN?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Sí, Kontrolo cumple con los estándares de la DIAN y permite emitir facturas electrónicas automáticas y seguras. Incluye validación fiscal, firma digital y envío al cliente en segundos, asegurando cumplimiento normativo en Colombia sin procesos manuales."
+    };
+    requestAnimationFrame(tick);
+  }
+
+  /* ---------- hero: producto en vivo ---------- */
+  const stage = $('#stage');
+  const meta: Record<string, { c: string; title: string; place: string; t1: [string, string]; t2: [string, string] }> = {
+    pms: { c: 'var(--pms)', title: 'Disponibilidad', place: '· Hotel Casa Ámbar', t1: ['Nueva reserva · Booking.com', 'Hab. 102 · 3 noches'], t2: ['Factura FE-1042 aceptada', 'Enviada a la DIAN y al huésped'] },
+    erp: { c: 'var(--erp)', title: 'Tablero', place: '· Ferretería El Roble', t1: ['Stock bajo · Pintura blanca', 'Quedan 18 · orden sugerida'], t2: ['Nómina electrónica transmitida', '14 empleados · diciembre'] },
+    pos: { c: 'var(--pos)', title: 'Salón', place: '· Restaurante La Leña', t1: ['Comanda enviada a cocina', 'Mesa 7 · 3 platos'], t2: ['Mesa 5 cerrada · $186.400', 'Documento POS enviado a la DIAN'] },
+  };
+  const order = ['pms', 'erp', 'pos'];
+  let cur = 0, timer = 0;
+  const DUR = 6000;
+  const t1 = $('#toast1'), t2 = $('#toast2');
+  let hover = false;
+  const show = (i: number) => {
+    cur = i;
+    const id = order[i], m = meta[id];
+    $$('.view', $('#views')).forEach(v => v.classList.toggle('on', v.dataset.v === id));
+    $$('.stage-photos img').forEach(im => im.classList.toggle('on', im.dataset.v === id));
+    stage.style.setProperty('--c', m.c);
+    $('#app-title').textContent = m.title;
+    $('#app-place').textContent = m.place;
+    $('#app-tag-t').textContent = id.toUpperCase();
+    t1.classList.remove('on'); t2.classList.remove('on');
+    $('#t1b').textContent = m.t1[0]; $('#t1s').textContent = m.t1[1];
+    $('#t2b').textContent = m.t2[0]; $('#t2s').textContent = m.t2[1];
+    setTimeout(() => t1.classList.add('on'), 900);
+    setTimeout(() => t2.classList.add('on'), 2200);
+    schedule();
+  };
+  // Rotación automática; se detiene mientras el cursor está sobre la pantalla
+  // y no corre con "reducir movimiento".
+  const schedule = () => {
+    clearTimeout(timer);
+    if (reduce) return;
+    timer = window.setTimeout(() => (hover ? schedule() : show((cur + 1) % order.length)), DUR);
+  };
+  stage.addEventListener('mouseenter', () => (hover = true));
+  stage.addEventListener('mouseleave', () => (hover = false));
+  show(0);
+
+  /* ---------- scroll: collage "Unifica tu negocio" y facturas 3D ---------- */
+  const unify = $('#unify'), head = $('#unify-h'), cards = $$('#collage .cl');
+  /* Como en Jeton: las tarjetas entran desde fuera de la pantalla hasta un anillo alrededor
+     del titular (fase 1, sección fija) y luego se juntan en el centro tapando el texto (fase 2). */
+  const RING = [[-.36,-.34],[-.43,.04],[.3,-.37],[.44,-.03],[.38,.33],[-.13,.39],[.05,-.44]];
+  const DEPTH = [18, 30, 24, 14, 26, 34, 12];
+  let geo: { bx: number; by: number; rx: number; ry: number; fx: number; fy: number }[] = [];
+  const measure = () => {
+    const c = $('#collage'), cw = c.offsetWidth, ch = c.offsetHeight;
+    const narrow = innerWidth < 700;
+    const Rw = narrow ? innerWidth * .62 : Math.min(innerWidth * .86, 1180), Rh = Math.min(innerHeight * (narrow ? .72 : .78), 720);
+    const far = Math.max(innerWidth, innerHeight) * .32;
+    geo = cards.map((el, i) => {
+      const bx = el.offsetLeft + el.offsetWidth / 2 - cw / 2, by = el.offsetTop + el.offsetHeight / 2 - ch / 2;
+      const rx = RING[i][0] * Rw, ry = RING[i][1] * Rh, d = Math.hypot(rx, ry) || 1;
+      return { bx, by, rx, ry, fx: rx + rx / d * far, fy: ry + ry / d * far };
+    });
+  };
+  const place = (el: HTMLElement, x: number, y: number) => {
+    el.style.setProperty('--tx', x.toFixed(1) + 'px');
+    el.style.setProperty('--ty', y.toFixed(1) + 'px');
+  };
+  if (!reduce) measure();
+  addEventListener('resize', () => { if (!reduce) { measure(); onScroll(); } });
+
+  /* Paralaje con el cursor: cada tarjeta a una profundidad distinta */
+  if (!reduce && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    let mx = 0, my = 0, cx = 0, cy = 0, pr = 0;
+    const tick = () => {
+      pr = 0; cx += (mx - cx) * .08; cy += (my - cy) * .08;
+      cards.forEach((el, i) => {
+        el.style.setProperty('--mx', (cx * DEPTH[i] * 2).toFixed(1) + 'px');
+        el.style.setProperty('--my', (cy * DEPTH[i] * 2).toFixed(1) + 'px');
+      });
+      if (Math.abs(mx - cx) + Math.abs(my - cy) > .002) pr = requestAnimationFrame(tick);
+    };
+    unify.addEventListener('pointermove', (e) => {
+      mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5;
+      if (!pr) pr = requestAnimationFrame(tick);
+    });
+  }
+  const docs = $('#docs'), dian = $('#dian');
+  const progress = (el: HTMLElement) => {
+    const r = el.getBoundingClientRect();
+    return Math.min(1, Math.max(0, -r.top / (r.height - innerHeight)));
+  };
+  let raf = 0;
+  const onScroll = () => {
+    raf = 0;
+    if (!reduce) {
+      const p = progress(unify), A = .55, B = .88;
+      const hs0 = innerWidth < 700 ? 1.15 : 1.6;
+      let hs: number, ho = 1;
+      if (p < A) {
+        const k = p / A;
+        hs = hs0 + (.85 - hs0) * k;
+        cards.forEach((el, i) => { const g = geo[i]; if (g) place(el, g.fx + (g.rx - g.fx) * k - g.bx, g.fy + (g.ry - g.fy) * k - g.by); });
+      } else {
+        const k = Math.min(1, (p - A) / (B - A)), q = k * k * (3 - 2 * k);
+        hs = .85 - .45 * q; ho = 1 - Math.min(1, k * 1.6);
+        cards.forEach((el, i) => { const g = geo[i]; if (g) place(el, (g.rx - g.bx) * (1 - q), (g.ry - g.by) * (1 - q)); });
       }
-    },
-    {
-      "@type": "Question",
-      "name": "¿Puedo probar Kontrolo antes de contratarlo?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Ofrecemos una versión demo personalizada donde puedes explorar todos los módulos: PMS, ERP, POS y Konta 360. No se requiere tarjeta de crédito. Nuestro equipo te guía para configurar tu entorno y conocer el potencial completo del sistema."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "¿Kontrolo se integra con otros sistemas?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Sí, Kontrolo se conecta fácilmente con herramientas externas como RoomCloud, myHotel, Omnibees, Power BI y WooCommerce. Además, cuenta con API abierta para integrar CRM, contabilidad o comercio electrónico, sin perder trazabilidad ni duplicar información operativa."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "¿Cómo protege Kontrolo la información de mi empresa?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Toda la información se almacena en la nube con cifrado SSL y copias automáticas diarias. Realizamos auditorías de seguridad constantes y cumplimos con RGPD, asegurando que tus datos financieros, contables y de clientes estén siempre protegidos y disponibles."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "¿Kontrolo sirve solo para hoteles y restaurantes?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "No. Kontrolo está diseñado para adaptarse a diferentes industrias: hoteles, restaurantes, retail, contabilidad, coworkings y empresas de servicios. Su arquitectura modular permite personalizar cada solución según las necesidades operativas de tu negocio."
-      }
+      head.style.setProperty('--hs', hs.toFixed(3));
+      head.style.setProperty('--ho', ho.toFixed(3));
     }
-  ]
-}
+    const r = dian.getBoundingClientRect();
+    const d = Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight + r.height)));
+    docs.style.setProperty('--p', d.toFixed(3));
+  };
+  addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(onScroll); }, { passive: true });
+  onScroll();
+
+  // Blog: flechas para cambiar de artículo
+  const blogEl = document.querySelector('[data-blog]');
+  if (blogEl) {
+    const items = [...blogEl.querySelectorAll('.bp')];
+    const pics = [...blogEl.querySelectorAll('.blog-dial img')];
+    const art = blogEl.querySelector('[data-blog-art]');
+    const go = blogEl.querySelector('[data-blog-go]');
+    const nEl = blogEl.querySelector('[data-blog-n]');
+    const cols = ['var(--pms)', 'var(--erp)', 'var(--pos)'];
+    let bi = 0;
+    const setPost = (n) => {
+      bi = (n + items.length) % items.length;
+      items.forEach((el, k) => {
+        const on = k === bi;
+        el.classList.toggle('on', on);
+        el.toggleAttribute('aria-hidden', !on);
+        const l = el.querySelector('a'); if (on) l.removeAttribute('tabindex'); else l.setAttribute('tabindex', '-1');
+      });
+      pics.forEach((el, k) => el.classList.toggle('on', k === bi));
+      art.style.setProperty('--c', cols[bi % 3]);
+      go.href = items[bi].querySelector('a').getAttribute('href');
+      nEl.textContent = String(bi + 1).padStart(2, '0');
+    };
+    blogEl.querySelectorAll('.ba').forEach(b => b.addEventListener('click', () => setPost(bi + Number(b.dataset.dir))));
+  }
+
 </script>
-
-</MainLayout>
-
+</body>
+</html>

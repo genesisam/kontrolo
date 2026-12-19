@@ -1,0 +1,16 @@
+---
+// Ícono "glass" (vidrio esmerilado): una forma de color detrás y una lámina translúcida
+// delante con el glifo. Se usa solo en puntos concretos (menú, Reserva/Vende/Factura).
+interface Props {
+  glyph: string;        // contenido SVG en un viewBox 0 0 24 24, en trazo
+  color: string;        // color del software, p. ej. "var(--pms)"
+  ink?: string;         // color del glifo; blanco por defecto (azul marino en colores claros)
+  size?: string;        // tamaño CSS, p. ej. "48px" o ".8em"
+  class?: string;
+}
+const { glyph, color, ink = '#fff', size = '48px', class: cls = '' } = Astro.props;
+---
+<span class={`gi ${cls}`} style={`--c:${color};--gl:${ink};--s:${size}`} aria-hidden="true">
+  <i class="gi-back"></i>
+  <span class="gi-front"><svg viewBox="0 0 24 24" set:html={glyph} /></span>
+</span>

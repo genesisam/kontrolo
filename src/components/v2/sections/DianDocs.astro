@@ -1,0 +1,67 @@
+---
+// Bloque azul de facturación DIAN con documentos 3D que giran con el scroll.
+import KMark from '../KMark.astro';
+import { I } from '../icons';
+export interface Props {
+  title?: string;
+  lead?: string;
+  items?: { b: string; s: string }[];
+  docs?: { name: string; amount: string }[];
+}
+const {
+  title = 'La facturación DIAN deja de ser un dolor de cabeza.',
+  lead = 'Sin portales caídos ni procesos largos. Kontrolo emite y envía cada documento en segundo plano.',
+  items = [
+    { b: 'Un clic y listo', s: 'Se envía a la DIAN y al correo de tu cliente automáticamente.' },
+    { b: 'Resolución 000165 al día', s: 'Documento equivalente electrónico POS sin fricciones.' },
+    { b: 'Certificado digital incluido', s: 'Viene en tu plan, sin costos aparte.' },
+    { b: 'El sueño de tu contador', s: 'XML, PDF y reportes organizados para exportar.' },
+  ],
+  docs = [
+    { name: 'Nómina electrónica', amount: '$2.840.000' },
+    { name: 'Documento POS', amount: '$173.800' },
+    { name: 'Factura FE-1042', amount: '$1.260.000' },
+  ],
+} = Astro.props;
+const hid = 'dian-' + Math.random().toString(36).slice(2, 7);
+---
+<section class="dian" aria-labelledby={hid} data-dian>
+  <div class="wrap dian-grid">
+    <div>
+      <h2 id={hid} class="split" data-split>{title}</h2>
+      <p class="lead rv">{lead}</p>
+      <ul class="dian-list">
+        {items.map(it => <li class="rv"><b>{it.b}</b><span>{it.s}</span></li>)}
+      </ul>
+    </div>
+    <div class="docs" aria-hidden="true">
+      <div class="docs-in" data-docs>
+        {docs.map((d, i) => (
+          <div class="doc">
+            <div class="hd"><span>{d.name}</span><KMark /></div>
+            <i class="ln"></i><i class="ln m"></i>{i === docs.length - 1 && <i class="ln"></i>}<i class="ln s"></i>
+            <span class="amt">{d.amount}</span>
+            {i === docs.length - 1 && <><span class="ok"><span set:html={I('check')} />Aceptada por la DIAN</span><span class="cufe">CUFE 8f3a91c0e7…d42b</span></>}
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const blocks = Array.from(document.querySelectorAll<HTMLElement>('[data-dian]'));
+  let raf = 0;
+  const run = () => {
+    raf = 0;
+    for (const b of blocks) {
+      const r = b.getBoundingClientRect();
+      const d = Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight + r.height)));
+      b.querySelector<HTMLElement>('[data-docs]')?.style.setProperty('--p', d.toFixed(3));
+    }
+  };
+  if (blocks.length && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(run); }, { passive: true });
+    run();
+  }
+</script>

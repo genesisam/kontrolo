@@ -1,0 +1,198 @@
+---
+// Menú principal de la home v2. Misma estructura que src/components/Header.astro
+// (Soluciones / Aprende y Gana / Por qué Kontrolo), con íconos glass en el color de cada software.
+import { sanityClient } from 'sanity:client';
+import GlassIcon from './GlassIcon.astro';
+
+type Niche = { slug: string; industryName: string; industryType: string };
+let niches: Niche[] = [];
+try {
+  niches = await sanityClient.fetch(
+    `*[_type == "niche"]{ "slug": slug.current, industryName, industryType } | order(_createdAt asc)`
+  );
+} catch (error) {
+  console.error('Sanity fetch error in MegaNav:', (error as Error).message);
+}
+
+// Glifos 24x24. El menú usa solo el trazo (`line`) dentro de un ícono glass (GlassIcon).
+const duo = {
+  pms: { acc: '<path d="M5 16a7 7 0 0 1 14 0z"/>', line: '<path d="M5 16a7 7 0 0 1 14 0M3 16h18M12 9V6.5M10 6.5h4M5 19.5h14"/>' },
+  erp: { acc: '<rect x="3.5" y="12" width="5" height="8" rx="1"/>', line: '<rect x="3.5" y="12" width="5" height="8" rx="1"/><rect x="9.5" y="7.5" width="5" height="12.5" rx="1"/><rect x="15.5" y="3.5" width="5" height="16.5" rx="1"/>' },
+  pos: { acc: '<rect x="7.5" y="5" width="9" height="5.5" rx="1"/>', line: '<rect x="5" y="2.5" width="14" height="19" rx="3"/><rect x="7.5" y="5" width="9" height="5.5" rx="1"/><path d="M9 14.5h.01M12 14.5h.01M15 14.5h.01M9 18h.01M12 18h.01M15 18h.01"/>' },
+  cal: { acc: '<path d="M4 6.5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2V9.5H4z"/>', line: '<rect x="4" y="4.5" width="16" height="16" rx="2"/><path d="M4 9.5h16M8.5 2.5v4M15.5 2.5v4M8 13.5h2M14 13.5h2M8 17h2"/>' },
+  hub: { acc: '<path d="M3 8a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v1H3z"/>', line: '<path d="M3 8v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-8l-2-2H5a2 2 0 0 0-2 2zM9.5 15h5"/>' },
+  blog: { acc: '<path d="M14.5 3v4.5H19z"/>', line: '<path d="M6 3h8.5L19 7.5V21H6zM14.5 3v4.5H19M9 11.5h7M9 15h7M9 18.5h4"/>' },
+  vs: { acc: '<path d="M2.5 13a3 3 0 0 0 6 0zM15.5 13a3 3 0 0 0 6 0z"/>', line: '<path d="M12 4v16M8 20h8M5.5 7h13M5.5 7l-3 6h6zM18.5 7l-3 6h6zM12 4a1 1 0 1 0 0-.01"/>' },
+};
+
+// Íconos de línea para las industrias; se eligen por palabra clave del nombre.
+const ind: Array<[RegExp, string]> = [
+  [/hotel/, '<path d="M3 18.5V8M3 14.5h18v4M21 14.5v-1.5a3 3 0 0 0-3-3h-6.5v4.5M7.2 12.6a1.6 1.6 0 1 0 0-.01"/>'],
+  [/hostal|hostel/, '<path d="M7 9a5 5 0 0 1 10 0v10a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2zM10 5a2 2 0 0 1 4 0M9.5 14h5v3.5h-5z"/>'],
+  [/glamp|camp/, '<path d="M2.5 20h19M4.5 20L12 5.5 19.5 20M12 5.5 10.5 3M12 5.5 13.5 3M10 20l2-5 2 5"/>'],
+  [/restaur|cafe|bar/, '<path d="M7 3v18M5 3v5a2 2 0 0 0 4 0V3M16.5 21V3c-2.2 1.3-3 4.5-3 7.5 0 1.5 1.3 2.5 3 2.5"/>'],
+  [/ferret|constru/, '<path d="M13.5 4.5l6 6-2 2-6-6zM12.5 8.5 4.5 16.5a1.5 1.5 0 0 0 2.1 2.1l8-8M15 3l1.5-.5"/>'],
+  [/market|tienda|super|abarrot/, '<path d="M3 9.5h18l-1.8 9.2a2 2 0 0 1-2 1.6H6.8a2 2 0 0 1-2-1.6zM8 9.5 11 4M16 9.5 13 4M9 13.5v3.5M12 13.5v3.5M15 13.5v3.5"/>'],
+];
+const indIcon = (name: string) => {
+  const n = name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const d = ind.find(([re]) => re.test(n))?.[1] ?? '<path d="M4 9.5 5 4h14l1 5.5M4 9.5V20h16V9.5M4 9.5h16M10 20v-5h4v5"/>';
+  return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+};
+
+const chev = '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+
+const productos = [
+  { k: 'pms', c: 'var(--pms)', t: 'Software PMS', d: 'Gestión hotelera todo en uno', href: '/software-pms-para-hoteles' },
+  { k: 'erp', c: 'var(--erp)', t: 'Software ERP', d: 'Facturación, inventario y nómina', href: '/software-erp' },
+  { k: 'pos', c: 'var(--pos)', t: 'Software POS', d: 'Punto de venta súper rápido', href: '/software-pos' },
+] as const;
+const recursos = [
+  { k: 'cal', c: 'var(--erp)', t: 'Calendario Tributario', d: 'Vencimientos DIAN por NIT', href: '/calendario-tributario' },
+  { k: 'hub', c: 'var(--pms)', t: 'Hub de Herramientas', d: 'Plantillas y guías gratuitas', href: '/recursos' },
+  { k: 'blog', c: 'var(--pos)', t: 'Blog Kontrolo', d: 'Noticias DIAN y tips de negocio', href: '/blog' },
+] as const;
+const comparativa = [
+  { k: 'vs', c: 'var(--cyan)', t: 'Competidores', d: 'Kontrolo vs. otras opciones', href: '/alternativas' },
+] as const;
+---
+<header class="nav" id="nav">
+  <div class="nav-in">
+    <a class="nav-logo" href="/" aria-label="Kontrolo, inicio"><img src="/images/Logo-7.svg" alt="Kontrolo" width="127" height="30" /></a>
+
+    <nav class="nav-main" id="nav-main" aria-label="Principal">
+      <ul class="nav-links">
+        <li class="has-menu">
+          <button class="nav-trigger" type="button" aria-expanded="false" aria-controls="mm-sol">Soluciones <Fragment set:html={chev} /></button>
+          <div class="mega" id="mm-sol">
+            <div class="mega-col">
+              <p class="mega-label">Productos Kontrolo</p>
+              {productos.map(p => (
+                <a class="mega-item" href={p.href} style={`--c:${p.c}`}>
+                  <GlassIcon glyph={duo[p.k].line} color={p.c} ink={p.c === 'var(--erp)' ? 'var(--navy)' : '#fff'} size="46px" />
+                  <span class="mega-txt"><b>{p.t}</b><small>{p.d}</small></span>
+                </a>
+              ))}
+            </div>
+            <div class="mega-col mega-alt">
+              <p class="mega-label">Soluciones por industria</p>
+              {niches.length > 0 ? (
+                <ul class="ind">
+                  {niches.map(n => (
+                    <li><a href={`/${n.industryType}/${n.slug}`}><span set:html={indIcon(n.industryName)} />{n.industryName}</a></li>
+                  ))}
+                </ul>
+              ) : (
+                <p class="mega-empty">Pronto publicaremos soluciones por industria.</p>
+              )}
+            </div>
+          </div>
+        </li>
+
+        <li class="has-menu">
+          <button class="nav-trigger" type="button" aria-expanded="false" aria-controls="mm-learn">Aprende y Gana <Fragment set:html={chev} /></button>
+          <div class="mega mega-sm" id="mm-learn">
+            <div class="mega-col">
+              <p class="mega-label">Recursos</p>
+              {recursos.map(p => (
+                <a class="mega-item" href={p.href} style={`--c:${p.c}`}>
+                  <GlassIcon glyph={duo[p.k].line} color={p.c} ink={p.c === 'var(--erp)' ? 'var(--navy)' : '#fff'} size="46px" />
+                  <span class="mega-txt"><b>{p.t}</b><small>{p.d}</small></span>
+                </a>
+              ))}
+            </div>
+            <div class="mega-col mega-alt">
+              <p class="mega-label">Comparativa</p>
+              {comparativa.map(p => (
+                <a class="mega-item" href={p.href} style={`--c:${p.c}`}>
+                  <GlassIcon glyph={duo[p.k].line} color={p.c} ink={p.c === 'var(--erp)' ? 'var(--navy)' : '#fff'} size="46px" />
+                  <span class="mega-txt"><b>{p.t}</b><small>{p.d}</small></span>
+                </a>
+              ))}
+            </div>
+          </div>
+        </li>
+
+        <li><a class="nav-link" href="/por-que-kontrolo">Por qué Kontrolo</a></li>
+        <li class="nav-only-m"><a class="nav-link" href="/contacto">Contacto</a></li>
+        <li class="nav-only-m"><a class="nav-link" href="https://kontrololatam.com/my/LOGINEMPRESA/">Ingresar al sistema</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav-cta">
+      <a class="login" href="https://kontrololatam.com/my/LOGINEMPRESA/">Ingresa</a>
+      <a class="btn btn-blue" href="https://api.whatsapp.com/send/?phone=573166973362&text=Hola,+quiero+empezar+la+prueba+gratis+de+15+días+de+Kontrolo" target="_blank" rel="noopener">Prueba gratis 15 días</a>
+      <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="nav-main" aria-label="Abrir menú">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="b1" d="M4 8h16"/><path class="b2" d="M4 16h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<script>
+  const nav = document.getElementById('nav')!;
+  const burger = document.getElementById('burger')!;
+  const items = Array.from(nav.querySelectorAll<HTMLLIElement>('.has-menu'));
+  const desktop = matchMedia('(min-width: 1201px)');
+  const hoverable = matchMedia('(hover: hover)');
+
+  const setOpen = (li: HTMLLIElement, open: boolean) => {
+    li.classList.toggle('open', open);
+    li.querySelector('.nav-trigger')!.setAttribute('aria-expanded', String(open));
+  };
+  const closeAll = (except?: HTMLLIElement) => items.forEach(li => li !== except && setOpen(li, false));
+
+  items.forEach(li => {
+    const btn = li.querySelector<HTMLButtonElement>('.nav-trigger')!;
+    let t = 0, hoverAt = 0;
+    btn.addEventListener('click', () => {
+      // Si el cursor lo acaba de abrir, el clic no debe cerrarlo.
+      const justHovered = performance.now() - hoverAt < 600;
+      const open = justHovered ? true : !li.classList.contains('open');
+      if (desktop.matches) closeAll(li);
+      setOpen(li, open);
+    });
+    // En escritorio con ratón, el menú abre al pasar el cursor.
+    li.addEventListener('mouseenter', () => {
+      if (!desktop.matches || !hoverable.matches) return;
+      clearTimeout(t);
+      if (!li.classList.contains('open')) hoverAt = performance.now();
+      closeAll(li); setOpen(li, true);
+    });
+    li.addEventListener('mouseleave', () => {
+      if (!desktop.matches || !hoverable.matches) return;
+      t = window.setTimeout(() => setOpen(li, false), 160);
+    });
+  });
+
+  // Cerrar con Esc (devuelve el foco al botón) y al hacer clic fuera.
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    const open = items.find(li => li.classList.contains('open'));
+    if (open) { setOpen(open, false); open.querySelector<HTMLElement>('.nav-trigger')!.focus(); }
+    else if (nav.classList.contains('open')) { toggleMobile(false); burger.focus(); }
+  });
+  document.addEventListener('click', e => {
+    if (desktop.matches && !nav.contains(e.target as Node)) closeAll();
+  });
+
+  // Menú móvil
+  const toggleMobile = (open: boolean) => {
+    nav.classList.toggle('open', open);
+    burger.setAttribute('aria-expanded', String(open));
+    burger.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+    document.documentElement.classList.toggle('nav-lock', open);
+    if (!open) closeAll();
+  };
+  burger.addEventListener('click', () => toggleMobile(!nav.classList.contains('open')));
+  desktop.addEventListener('change', () => { toggleMobile(false); closeAll(); });
+
+  // Ocultar al bajar, mostrar al subir
+  let lastY = scrollY;
+  addEventListener('scroll', () => {
+    const y = scrollY;
+    const busy = nav.classList.contains('open') || items.some(li => li.classList.contains('open'));
+    nav.classList.toggle('hide', y > lastY && y > 400 && !busy);
+    lastY = y;
+  }, { passive: true });
+</script>

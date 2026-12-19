@@ -1,7 +1,7 @@
 ---
-import OptimizedImage from '../components/OptimizedImage.astro';
-import MainLayout from '../layouts/MainLayout.astro';
+import V2Layout from '../layouts/V2Layout.astro';
 import { sanityClient } from 'sanity:client';
+import { postImage, postColor } from '../components/resources/postImage';
 
 const posts = await sanityClient.fetch(`*[_type == "post" && defined(slug.current)] | order(publishedAt desc) {
   title,
@@ -12,146 +12,138 @@ const posts = await sanityClient.fetch(`*[_type == "post" && defined(slug.curren
   "imageUrl": mainImage.asset->url
 }`);
 
+const categories: string[] = [...new Set<string>(posts.map((p: any) => p.categoryName).filter(Boolean))];
+
 const seo = {
   title: "Blog - Kontrolo | Software ERP y Facturación DIAN",
   description: "Descubre Kontrolo, el software integral que centraliza PMS, ERP y POS con facturación electrónica DIAN. Agenda tu demo gratis."
 };
+
+const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+const featured = posts[0];
+const featuredImg = featured ? postImage(featured.slug, featured.imageUrl) : '';
+const ticks = Array.from({ length: 60 }, (_, i) => i * 6);
+const fmt = (d: string) => new Date(d).toLocaleDateString('es-CO', { year: 'numeric', month: 'long', day: 'numeric' });
 ---
-<MainLayout seo={seo}>
-<div class="page-wrap">
-<section class="title-section">
-<div class="w-layout-blockcontainer container w-container">
-<div class="title-wrap">
-<div class="title-inner">
-<div class="subtitle">
-<div class="caption">Blog</div>
-</div>
-<h2 class="title-heading animate-on-scroll animate-fade-up integration-width">Mantente informado sobre las <span class="title-span">últimas tendencias</span></h2>
-</div>
-<p class="title-paragraph black" style="margin-bottom: 40px;">Nuestro blog ofrece información valiosa sobre gestión financiera, tendencias del sector y cómo sacar el máximo partido a nuestra plataforma.</p>
+<V2Layout seo={seo}>
+  <section class="blog blog-feat" aria-labelledby="b-h">
+    <div class="blog-grid">
+      <div class="blog-card">
+        <div>
+          <p class="bf-eyebrow">Blog</p>
+          <h1 id="b-h" class="blog-h split" data-split>Aprende a escalar tu negocio.</h1>
+        </div>
+        {featured && (
+          <article class="bf-post">
+            <p class="bp-meta">{featured.categoryName ? `${featured.categoryName} · ` : ''}{featured.publishedAt ? fmt(featured.publishedAt) : ''}</p>
+            <h2 class="bp-t"><a href={`/blog/${featured.slug}`}>{featured.title}</a></h2>
+          </article>
+        )}
+        {featured && (
+          <div class="blog-links">
+            <a class="btn btn-dark" href={`/blog/${featured.slug}`}>Leer artículo <span class="arr" set:html={arrow} /></a>
+          </div>
+        )}
+      </div>
+      <div class="blog-art" style={`--c:${postColor(featured?.categoryName, 0)}`}>
+        <div class="blog-top">
+          <p class="blog-num">{posts.length}</p>
+          <div><p class="blog-lbl">guías y artículos</p><p class="blog-note">para hacer crecer tu negocio</p></div>
+        </div>
+        {featuredImg && (
+          <div class="blog-dial" aria-hidden="true">
+            <img class="on" src={featuredImg} alt="" loading="eager" decoding="async" />
+            <svg class="blog-ticks" viewBox="0 0 100 100">
+              {ticks.map((t) => <line x1="50" y1="2" x2="50" y2={t % 30 === 0 ? 7 : 4.5} stroke-width={t % 30 === 0 ? 0.7 : 0.35} transform={`rotate(${t} 50 50)`} />)}
+            </svg>
+          </div>
+        )}
+      </div>
+    </div>
+  </section>
 
-{/* SEARCH BAR (HOSTINGER STYLE) */}
-<div style="display: flex; width: 100%; max-width: 700px; margin: 0 auto; gap: 12px; flex-wrap: wrap; justify-content: center;">
-  <div style="flex-grow: 1; position: relative; min-width: 250px; width: 100%;">
-    <input type="text" id="blogSearchInput" placeholder="Buscar artículo, guía, tutorial..." style="width: 100%; padding: 18px 24px; border-radius: 50px; border: 1px solid var(--color-gray-200); font-size: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); outline: none; transition: all 0.2s;" class="resource-search-input" />
-  </div>
-  <button id="blogSearchBtn" class="kontrolo-btn-primary" style="padding: 16px 40px; border-radius: 50px; border: none; font-size: 16px; font-weight: 600; cursor: pointer;">Buscar</button>
-</div>
+  <section class="k-sec" style="padding-top:0">
+    <div class="k-in">
+      <div class="blog-tools rv">
+        <div class="k-chips" role="group" aria-label="Filtrar por categoría">
+          <button type="button" class="k-chip on" data-cat="" aria-pressed="true">Todos</button>
+          {categories.map((c) => <button type="button" class="k-chip" data-cat={c.toLowerCase()} aria-pressed="false">{c}</button>)}
+        </div>
+        <div class="k-field blog-search">
+          <label for="blogSearchInput" class="sr">Buscar artículo</label>
+          <input type="search" id="blogSearchInput" class="k-input" placeholder="Buscar artículo, guía, tutorial..." autocomplete="off" />
+        </div>
+      </div>
 
-</div>
-</div>
-</section>
-<section>
-<div class="w-layout-blockcontainer container w-container">
-<div class="div-block" id="blogGrid">
-{posts.map((post) => (
-<a class="blog-card w-inline-block blog-item" href={`/blog/${post.slug}`} data-title={post.title?.toLowerCase() || ''} data-author={post.authorName?.toLowerCase() || ''} data-cat={post.categoryName?.toLowerCase() || ''}>
-<div class="blog-thumb"><OptimizedImage alt={post.title} class="cover-image" loading="lazy" src={post.imageUrl || 'images/gallery-img-04.jpg'} /></div>
-<div class="blog-content">
-<div class="blog-outer">
-<div class="blog-inner">
-<div class="body-small">{post.authorName || 'Kontrolo'}</div>
-<div class="body-small">-</div>
-<div class="body-small">{new Date(post.publishedAt).toLocaleDateString('es-CO', { year: 'numeric', month: 'long', day: 'numeric' })}</div>
-</div>
-<h5>{post.title}</h5>
-</div>
-<div class="learn-more">Leer más</div>
-</div>
-</a>
-))}
-</div>
-<div id="emptyBlogState" style="display: none; text-align: center; padding: 60px 0; color: var(--color-gray-800); background: var(--color-gray-50); border-radius: 20px; border: 1px dashed var(--color-gray-300); margin-top: 20px;">
-  <h3 style="font-size: 24px; margin-bottom: 10px;">No encontramos artículos</h3>
-  <p>Intenta buscando con otras palabras clave.</p>
-</div>
-</div>
-</section>
+      <div class="k-posts" id="blogGrid">
+        {posts.map((post: any, i: number) => {
+          const img = postImage(post.slug, post.imageUrl);
+          return (
+            <a class="k-post blog-item" href={`/blog/${post.slug}`} style={`--c:${postColor(post.categoryName, i)}`}
+              data-title={post.title?.toLowerCase() || ''} data-author={post.authorName?.toLowerCase() || ''} data-cat={post.categoryName?.toLowerCase() || ''}>
+              <div class="k-post-img">{img && <img src={img} alt={post.title} loading={i < 3 ? 'eager' : 'lazy'} width="800" height="500" />}</div>
+              <div class="k-post-body">
+                <div class="k-meta">{post.categoryName ? `${post.categoryName} · ` : ''}{post.publishedAt ? fmt(post.publishedAt) : ''}</div>
+                <h3>{post.title}</h3>
+                <span class="k-more">Leer más <span class="arr" set:html={arrow} /></span>
+              </div>
+            </a>
+          );
+        })}
+      </div>
 
-<section class="section cta">
-<div class="w-layout-blockcontainer container w-container">
-<div class="cta-wrap">
-<div class="title-wrap">
-<div class="title-inner">
-<div class="subtitle bg-white">
-<div class="caption">COMIENZA HOY</div>
-</div>
-<h2 class="title-heading animate-on-scroll animate-fade-up"><span class="title-span">Activa Kontrolo </span>y centraliza tu operación en la nube</h2>
-</div>
-<p class="cta-paragraph">Transforma tu negocio con Kontrolo, la suite de gestión empresarial que integra PMS, ERP y POS con facturación electrónica DIAN, pagos y CRM. Automatiza procesos, reduce errores y toma decisiones con datos en tiempo real.</p>
-</div>
-<a class="primary-button w-button" href="#">Solicitar demo gratuita</a>
-</div>
-</div>
-</section>
-</div>
-<style is:global>
-  body, html {
-    overflow-x: hidden;
-  }
-  @media screen and (max-width: 991px) {
-    .div-block {
-      grid-template-columns: 1fr 1fr !important;
-    }
-  }
-  @media screen and (max-width: 767px) {
-    .div-block {
-      display: flex !important;
-      flex-direction: column !important;
-      gap: 20px;
-      width: 100% !important;
-      max-width: 100% !important;
-      box-sizing: border-box !important;
-    }
-    .blog-card {
-      width: 100% !important;
-      max-width: 100% !important;
-      box-sizing: border-box !important;
-    }
-    .title-heading, .title-paragraph {
-      word-break: break-word;
-    }
-  }
+      <div id="emptyBlogState" class="blog-empty" hidden>
+        <h2>No encontramos artículos</h2>
+        <p>Intenta buscando con otras palabras clave.</p>
+      </div>
+    </div>
+  </section>
+</V2Layout>
+
+<style>
+  .blog-tools{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;margin-bottom:32px}
+  .blog-search{width:min(100%,360px)}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .k-chip:focus-visible,.k-input:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+  .bf-eyebrow{margin:0 0 16px;font:600 13px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
+  .blog-feat{padding-top:120px;padding-bottom:0}
+  .bf-post .bp-t a{color:inherit;text-decoration:none}
+  .bf-post .bp-t a:hover{color:var(--blue)}
+  .blog-feat .blog-card{min-height:clamp(420px,40vw,560px);justify-content:space-between}
+  .k-more{margin-top:auto;display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;color:var(--navy)}
+  .k-more .arr{width:16px;height:16px;display:inline-block}
+  .blog-empty{text-align:center;padding:64px 24px;border:1px dashed var(--line);border-radius:22px;background:#fff;color:var(--mute)}
+  .blog-empty h2{font-size:26px;color:var(--navy);margin-bottom:8px}
+  .blog-item[hidden]{display:none}
 </style>
 
 <script is:inline>
   document.addEventListener('DOMContentLoaded', () => {
     const input = document.getElementById('blogSearchInput');
-    const btn = document.getElementById('blogSearchBtn');
+    const chips = document.querySelectorAll('.k-chip[data-cat]');
     const items = document.querySelectorAll('.blog-item');
-    const emptyState = document.getElementById('emptyBlogState');
+    const empty = document.getElementById('emptyBlogState');
+    let cat = '';
 
-    function performSearch() {
-      const term = input.value.toLowerCase().trim();
-      let visibleCount = 0;
-
-      items.forEach(item => {
+    function apply() {
+      const term = (input.value || '').toLowerCase().trim();
+      let visible = 0;
+      items.forEach((item) => {
         const title = item.getAttribute('data-title') || '';
         const author = item.getAttribute('data-author') || '';
-        const cat = item.getAttribute('data-cat') || '';
-
-        if (title.includes(term) || author.includes(term) || cat.includes(term)) {
-          item.style.display = 'flex'; // blog cards use flex in the template
-          visibleCount++;
-        } else {
-          item.style.display = 'none';
-        }
+        const c = item.getAttribute('data-cat') || '';
+        const ok = (!cat || c === cat) && (!term || title.includes(term) || author.includes(term) || c.includes(term));
+        item.hidden = !ok;
+        if (ok) visible++;
       });
-
-      if (emptyState) {
-        emptyState.style.display = visibleCount === 0 ? 'block' : 'none';
-      }
+      if (empty) empty.hidden = visible !== 0;
     }
 
-    if (input) {
-      input.addEventListener('input', performSearch);
-      input.addEventListener('keypress', (e) => {
-        if (e.key === 'Enter') performSearch();
-      });
-    }
-    if (btn) btn.addEventListener('click', performSearch);
+    chips.forEach((chip) => chip.addEventListener('click', () => {
+      cat = chip.getAttribute('data-cat') || '';
+      chips.forEach((c) => { const on = c === chip; c.classList.toggle('on', on); c.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+      apply();
+    }));
+    if (input) input.addEventListener('input', apply);
   });
 </script>
-
-</MainLayout>
-

@@ -1,5 +1,5 @@
 ---
-import MainLayout from '../../layouts/MainLayout.astro';
+import V2Layout from '../../layouts/V2Layout.astro';
 import { sanityClient } from "sanity:client";
 import ResourceCard from '../../components/resources/ResourceCard.astro';
 
@@ -71,150 +71,148 @@ mocks.forEach(mock => {
 
 const categories = await sanityClient.fetch(`*[_type == "resourceCategory"]{ title, "slug": slug.current }`);
 
+const cats: string[] = [...new Set<string>(allResources.map((r: any) => r.category).filter(Boolean))];
+const bandColors = ['var(--pms)', 'var(--erp)', 'var(--pos)'];
+const bands = cats.slice(0, 3).map((t, i) => ({ t, c: bandColors[i], n: allResources.filter((r: any) => r.category === t).length }));
+const wa = 'https://api.whatsapp.com/send/?phone=573166973362&text=Hola,+me+gustaría+agendar+una+demo+de+Kontrolo';
+const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+
 const seo = {
   title: 'Centro de Recursos y Herramientas Gratuitas | Kontrolo',
   description: 'Descubre calculadoras financieras, generadores de IA, plantillas Excel y guías para optimizar tu gestión contable y empresarial en Colombia.',
 };
 ---
 
-<MainLayout seo={seo}>
-  <div class="page-wrap">
-    
-    {/* HERO HUB */}
-    <section class="section recursos-hero-section">
-      <div class="container w-container">
-        <div style="max-width: 800px; margin: 0 auto; text-align: center;">
-          <div class="subtitle">Centro de Recursos</div>
-          <h1 class="title-heading recursos-hero-title">Herramientas para acelerar <br/><span style="color: #0056ff;">tu crecimiento empresarial</span></h1>
-          <p class="title-paragraph black recursos-hero-desc">Calculadoras interactivas, plantillas listas para usar y asistentes impulsados por IA diseñados para ahorrarte horas de trabajo operativo.</p>
-          
-          {/* SEARCH BAR (HOSTINGER STYLE) */}
-          <div style="display: flex; width: 100%; max-width: 700px; margin: 0 auto; gap: 12px; flex-wrap: wrap; justify-content: center;">
-            <div style="flex-grow: 1; position: relative; min-width: 250px; width: 100%;">
-              <input type="text" id="resourceSearchInput" placeholder="Buscar calculadora, plantilla, guía..." style="width: 100%; padding: 18px 24px; border-radius: 50px; border: 1px solid var(--color-gray-200); font-size: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); outline: none; transition: all 0.2s;" class="resource-search-input" />
-            </div>
-            <button id="resourceSearchBtn" class="kontrolo-btn-primary" style="padding: 16px 40px; border-radius: 50px; font-size: 16px; font-weight: 600; cursor: pointer;">Buscar</button>
+<V2Layout seo={seo} cta={false}>
+  <section class="k-sec rc-top" aria-labelledby="rc-h">
+    <div class="k-in">
+      <p class="rc-eyebrow">Centro de recursos</p>
+      <h1 id="rc-h" class="split rc-title" data-split>Herramientas gratis para tu negocio.</h1>
+      <p class="rc-lead rv">Calculadoras, plantillas y asistentes con IA para ahorrarte horas de trabajo.</p>
+      <ul class="rc-bands rv">
+        {bands.map((b, i) => (
+          <li style={`--c:${b.c}`}>
+            <a href="#cat-h"><small>{b.n} {b.n === 1 ? 'herramienta' : 'herramientas'}</small><b>{b.t}</b></a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="k-sec" aria-labelledby="cat-h">
+    <div class="k-in">
+      <div class="k-head rc-head">
+        <h2 id="cat-h">Catálogo de herramientas</h2>
+        <p><span id="resCount">{allResources.length}</span> disponibles</p>
+      </div>
+
+      <div class="rc-tools rv">
+        <div class="k-chips" role="group" aria-label="Filtrar por categoría">
+          <button type="button" class="k-chip on" data-cat="" aria-pressed="true">Todos</button>
+          {cats.map((c) => <button type="button" class="k-chip" data-cat={c.toLowerCase()} aria-pressed="false">{c}</button>)}
+        </div>
+        <div class="k-field rc-search">
+          <label for="resourceSearchInput" class="sr">Buscar recurso</label>
+          <input type="search" id="resourceSearchInput" class="k-input" placeholder="Buscar calculadora, plantilla, guía..." autocomplete="off" />
+        </div>
+      </div>
+
+      {allResources.length === 0 ? (
+        <div class="rc-empty">
+          <h3>Aún no hay recursos publicados.</h3>
+          <p>Vuelve pronto para descubrir nuevas herramientas.</p>
+        </div>
+      ) : (
+        <>
+          <div id="resourcesGrid" class="k-posts">
+            {allResources.map((resource: any) => (
+              <div class="resource-item" data-title={resource.title?.toLowerCase() || ''} data-desc={resource.description?.toLowerCase() || ''} data-cat={resource.category?.toLowerCase() || ''}>
+                <ResourceCard
+                  title={resource.title}
+                  slug={resource.slug}
+                  description={resource.description}
+                  category={resource.category}
+                  imageUrl={resource.imageUrl}
+                  type={resource.resourceType}
+                />
+              </div>
+            ))}
           </div>
-        </div>
-      </div>
-    </section>
-
-    {/* CATÁLOGO DE HERRAMIENTAS */}
-    <section class="section" style="padding: 80px 0; background: var(--color-white); min-height: 50vh;">
-      <div class="container w-container">
-        <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 40px;">
-          <h2 style="font-size: 32px; margin-bottom: 0;">Catálogo de Herramientas</h2>
-          <div style="font-size: 15px; color: var(--color-gray-800);">{allResources.length} disponibles</div>
-        </div>
-        
-        {allResources.length === 0 ? (
-          <div style="text-align: center; padding: 60px 0; color: var(--color-gray-800); background: var(--color-gray-50); border-radius: 20px; border: 1px dashed var(--color-gray-300);">
-            <h3 style="font-size: 24px; margin-bottom: 10px;">Aún no hay recursos publicados.</h3>
-            <p>Vuelve pronto para descubrir nuevas herramientas.</p>
+          <div id="emptySearchState" class="rc-empty" hidden>
+            <h3>No encontramos resultados</h3>
+            <p>Intenta buscando con otras palabras o navega por las categorías.</p>
           </div>
-        ) : (
-          <>
-            <div id="resourcesGrid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 30px;">
-              {allResources.map((resource: any) => (
-                <div class="resource-item" data-title={resource.title?.toLowerCase() || ''} data-desc={resource.description?.toLowerCase() || ''} data-cat={resource.category?.toLowerCase() || ''}>
-                  <ResourceCard 
-                    title={resource.title} 
-                    slug={resource.slug} 
-                    description={resource.description} 
-                    category={resource.category} 
-                    imageUrl={resource.imageUrl} 
-                    type={resource.resourceType}
-                  />
-                </div>
-              ))}
-            </div>
-            <div id="emptySearchState" style="display: none; text-align: center; padding: 60px 0; color: var(--color-gray-800); background: var(--color-gray-50); border-radius: 20px; border: 1px dashed var(--color-gray-300); margin-top: 20px;">
-              <h3 style="font-size: 24px; margin-bottom: 10px;">No encontramos resultados</h3>
-              <p>Intenta buscando con otras palabras o navega por las categorías.</p>
-            </div>
-          </>
-        )}
+        </>
+      )}
+    </div>
+  </section>
+
+  <section class="k-band" style="--c:var(--blue)" aria-labelledby="rc-cta-h">
+    <div class="k-in k-head--center rc-band">
+      <h2 id="rc-cta-h" class="split" data-split>¿Listo para ir más allá de las plantillas?</h2>
+      <p class="rv">Deja atrás el trabajo manual. Descubre cómo el ecosistema de Kontrolo automatiza tu facturación, nómina e inventario en un solo lugar.</p>
+      <div class="k-btns rv">
+        <a class="btn btn-light" href="/software-erp">Conocer el ERP <span class="arr" set:html={arrow} /></a>
+        <a class="btn btn-ghost" href={wa} target="_blank" rel="noopener">Agendar demo</a>
       </div>
-    </section>
+    </div>
+  </section>
+</V2Layout>
 
-    {/* GLOBAL CTA */}
-    <section class="section" style="background: var(--color-dark); color: var(--color-white); padding: 100px 20px;">
-      <div class="container w-container" style="text-align: center;">
-        <h2 style="font-size: 48px; margin-bottom: 24px; color: var(--color-white); letter-spacing: -0.02em;">¿Listo para ir más allá de las plantillas?</h2>
-        <p style="font-size: 20px; color: var(--color-gray-500); margin-bottom: 40px; max-width: 600px; margin-left: auto; margin-right: auto;">Deja atrás el trabajo manual. Descubre cómo el ecosistema de Kontrolo automatiza tu facturación, nómina e inventario en un solo lugar.</p>
-        <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
-          <a href="/software-erp" class="primary-button w-button" style="padding: 18px 40px; font-weight: 700; border-radius: 50px; font-size: 16px;">Conocer el ERP</a>
-          <a href="/contacto" class="secondary-button w-button" style="padding: 18px 40px; font-weight: 700; border-radius: 50px; font-size: 16px;">Agendar Demo</a>
-        </div>
-      </div>
-    </section>
+<style>
+  .rc-top{padding-top:clamp(130px,14vw,180px);padding-bottom:clamp(32px,4vw,56px)}
+  .rc-eyebrow{margin:0 0 16px;font:600 13px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
+  .rc-title{font-size:clamp(44px,7vw,104px);line-height:.98;color:var(--navy);max-width:14ch}
+  .rc-lead{margin:24px 0 0;font-size:19px;color:var(--mute);max-width:46ch}
+  .rc-bands{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  .rc-bands a{display:flex;flex-direction:column;gap:10px;min-height:150px;justify-content:flex-end;padding:22px 24px;border-radius:22px;background:var(--c);color:var(--navy);text-decoration:none;transition:transform .35s var(--ease)}
+  .rc-bands a:hover{transform:translateY(-4px)}
+  .rc-bands a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+  .rc-bands small{font:600 13px/1 var(--body)}
+  .rc-bands b{font:600 clamp(22px,2.2vw,30px)/1.1 var(--head);letter-spacing:-.02em}
+  @media(max-width:760px){.rc-bands{grid-template-columns:1fr}.rc-bands a{min-height:110px}}
+  .rc-head{margin-bottom:24px}
+  .rc-tools{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;margin-bottom:32px}
+  .rc-search{width:min(100%,360px)}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .k-chip:focus-visible,.k-input:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+  .resource-item[hidden]{display:none}
+  .rc-empty{text-align:center;padding:64px 24px;border:1px dashed var(--line);border-radius:22px;background:#fff;color:var(--mute)}
+  .rc-empty h3{font-size:24px;color:var(--navy);margin-bottom:8px}
+  .rc-band{display:flex;flex-direction:column;gap:20px;align-items:center;text-align:center;max-width:760px}
+  .rc-band .arr{width:16px;height:16px;display:inline-block}
+  .k-band .btn-ghost{color:#fff}
+</style>
 
-  </div>
+<script is:inline>
+  document.addEventListener('DOMContentLoaded', () => {
+    const input = document.getElementById('resourceSearchInput');
+    const chips = document.querySelectorAll('.k-chip[data-cat]');
+    const items = document.querySelectorAll('.resource-item');
+    const emptyState = document.getElementById('emptySearchState');
+    const count = document.getElementById('resCount');
+    let cat = '';
 
-  <style>
-    .recursos-hero-title { font-size: 56px; line-height: 1.1; margin-bottom: 24px; }
-    .recursos-hero-desc { font-size: 20px; margin-bottom: 40px; color: var(--color-gray-500); }
-
-    @media (max-width: 991px) {
-      .recursos-hero-title { font-size: 44px; }
+    function apply() {
+      const term = (input.value || '').toLowerCase().trim();
+      let visible = 0;
+      items.forEach((item) => {
+        const title = item.getAttribute('data-title') || '';
+        const desc = item.getAttribute('data-desc') || '';
+        const c = item.getAttribute('data-cat') || '';
+        const ok = (!cat || c === cat) && (!term || title.includes(term) || desc.includes(term) || c.includes(term));
+        item.hidden = !ok;
+        if (ok) visible++;
+      });
+      if (emptyState) emptyState.hidden = visible !== 0;
+      if (count) count.textContent = String(visible);
     }
-    @media (max-width: 767px) {
-      .recursos-hero-title { font-size: 34px; line-height: 1.2; margin-bottom: 16px; }
-      .recursos-hero-desc { font-size: 16px; margin-bottom: 24px; }
-    }
 
-    .resource-search-input:focus {
-      border-color: var(--color-primary) !important;
-      box-shadow: 0 0 0 4px rgba(19, 29, 223, 0.1);
-    }
-    
-    .recursos-hero-section {
-      padding-top: 160px;
-      padding-bottom: 80px;
-      background: linear-gradient(180deg, var(--color-gray-50) 0%, var(--color-white) 100%);
-    }
-
-    @media (max-width: 767px) {
-      .recursos-hero-section { padding-top: 100px; padding-bottom: 40px; }
-    }
-  </style>
-
-  <script is:inline>
-    document.addEventListener('DOMContentLoaded', () => {
-      const input = document.getElementById('resourceSearchInput');
-      const btn = document.getElementById('resourceSearchBtn');
-      const items = document.querySelectorAll('.resource-item');
-      const emptyState = document.getElementById('emptySearchState');
-
-      function performSearch() {
-        const term = input.value.toLowerCase().trim();
-        let visibleCount = 0;
-
-        items.forEach(item => {
-          const title = item.getAttribute('data-title') || '';
-          const desc = item.getAttribute('data-desc') || '';
-          const cat = item.getAttribute('data-cat') || '';
-
-          if (title.includes(term) || desc.includes(term) || cat.includes(term)) {
-            item.style.display = 'block';
-            visibleCount++;
-          } else {
-            item.style.display = 'none';
-          }
-        });
-
-        if (emptyState) {
-          emptyState.style.display = visibleCount === 0 ? 'block' : 'none';
-        }
-      }
-
-      if (input) {
-        input.addEventListener('input', performSearch);
-        input.addEventListener('keypress', (e) => {
-          if (e.key === 'Enter') performSearch();
-        });
-      }
-      if (btn) btn.addEventListener('click', performSearch);
-    });
-  </script>
-</MainLayout>
+    chips.forEach((chip) => chip.addEventListener('click', () => {
+      cat = chip.getAttribute('data-cat') || '';
+      chips.forEach((c) => { const on = c === chip; c.classList.toggle('on', on); c.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+      apply();
+    }));
+    if (input) input.addEventListener('input', apply);
+  });
+</script>
