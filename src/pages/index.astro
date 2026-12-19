@@ -136,13 +136,32 @@ const wa = 'https://api.whatsapp.com/send/?phone=573166973362&text=Hola,+me+gust
 
 <!-- ============ PRELOADER ============ -->
 <div class="pre" id="pre" aria-hidden="true">
-  <KMark class="pre-mark" />
-  <div class="pre-count"><span id="pre-n">0</span>%</div>
-  <div class="pre-task" id="pre-task">Sincronizando reservas…</div>
-  <div class="pre-bar" id="pre-bar"></div>
-</div>
-<div class="pre-panels" id="pre-panels" aria-hidden="true">
-  <i style="--c:var(--pms);--i:0"></i><i style="--c:var(--erp);--i:1"></i><i style="--c:var(--pos);--i:2"></i><i style="--c:var(--blue);--i:3"></i>
+  <div class="pre-top"><span>Kontrolo</span><span class="mono">PMS · ERP · POS</span></div>
+  <div class="pre-scan" id="pre-scan"><span id="pre-n">0%</span><span class="mono" id="pre-y">Y: 000 PX</span></div>
+  <div class="pre-stage">
+    <svg class="pre-logo" id="pre-logo" viewBox="0 0 63 45" overflow="visible" xmlns="http://www.w3.org/2000/svg">
+      <defs><linearGradient id="pg-top" x1="11.942" y1="22.148" x2="50.5178" y2="22.148" gradientUnits="userSpaceOnUse"><stop stop-color="#131DDF"/><stop offset="1" stop-color="#00B3EB"/></linearGradient><linearGradient id="pg-left" x1="0" y1="33.6791" x2="29.3081" y2="33.6791" gradientUnits="userSpaceOnUse"><stop stop-color="#131DDF"/><stop offset="1" stop-color="#00B3EB"/></linearGradient><linearGradient id="pg-right" x1="33.46" y1="33.6799" x2="62.7574" y2="33.6799" gradientUnits="userSpaceOnUse"><stop stop-color="#131DDF"/><stop offset="1" stop-color="#00B3EB"/></linearGradient><clipPath id="pre-clip"><rect id="pre-fill" x="-2" y="46" width="67" height="50"/></clipPath></defs>
+      <g class="pre-guides"><line x1="-1400" y1="0" x2="1400" y2="0" pathLength="1" style="--d:0.00s"/><line x1="-1400" y1="12" x2="1400" y2="12" pathLength="1" style="--d:0.08s"/><line x1="-1400" y1="22.3" x2="1400" y2="22.3" pathLength="1" style="--d:0.16s"/><line x1="-1400" y1="31.6" x2="1400" y2="31.6" pathLength="1" style="--d:0.24s"/><line x1="-1400" y1="44.2" x2="1400" y2="44.2" pathLength="1" style="--d:0.32s"/><line x1="0" y1="-1400" x2="0" y2="1400" pathLength="1" style="--d:0.20s"/><line x1="12.3" y1="-1400" x2="12.3" y2="1400" pathLength="1" style="--d:0.28s"/><line x1="31.4" y1="-1400" x2="31.4" y2="1400" pathLength="1" style="--d:0.36s"/><line x1="50.3" y1="-1400" x2="50.3" y2="1400" pathLength="1" style="--d:0.44s"/><line x1="62.8" y1="-1400" x2="62.8" y2="1400" pathLength="1" style="--d:0.52s"/></g>
+      <g class="pre-solid" clip-path="url(#pre-clip)"><path d="M31.7826 44.1059L47.5277 22.3146C47.5718 22.2524 47.6003 22.1806 47.6109 22.1051L50.5274 0.425637C50.5366 0.354933 50.5254 0.283081 50.4951 0.218562C50.4648 0.154044 50.4167 0.0995511 50.3564 0.0615172C50.2962 0.0234833 50.2264 0.00349489 50.1552 0.00391267C50.084 0.00433045 50.0144 0.0251397 49.9546 0.0638777L32.0298 11.7902C31.7904 11.9474 31.5103 12.0312 31.224 12.0312C30.9377 12.0312 30.6576 11.9474 30.4182 11.7902L12.5291 0.085297C12.4694 0.0446467 12.3992 0.0223164 12.327 0.0210393C12.2547 0.0235025 12.1842 0.0448272 12.1226 0.0829146C12.0609 0.12095 12.012 0.176696 11.9823 0.242909C11.9527 0.309121 11.9436 0.382738 11.9562 0.454195L15.1984 22.1123C15.2105 22.1859 15.2389 22.2558 15.2816 22.317L31.0315 44.1131C31.0765 44.17 31.1338 44.2159 31.1992 44.2472C31.2646 44.2785 31.3363 44.2944 31.4088 44.2937C31.4813 44.293 31.5526 44.2757 31.6174 44.2432C31.6822 44.2107 31.7387 44.1637 31.7826 44.1059Z" fill="url(#pg-top)"/><path d="M13.9457 23.4498L0.366059 30.9421C0.250988 31.0079 0.156506 31.1045 0.0932086 31.2211C0.0299112 31.3376 0.00030109 31.4695 0.00770624 31.602C0.0151114 31.7345 0.0592361 31.8623 0.135129 31.971C0.211022 32.0798 0.315688 32.1652 0.437373 32.2178L28.9611 43.9726C29.013 43.9938 29.0704 43.9975 29.1246 43.9833C29.1788 43.969 29.2269 43.9375 29.2618 43.8935C29.2966 43.8495 29.3162 43.7954 29.3177 43.7393C29.3192 43.6832 29.3025 43.6281 29.2701 43.5823L14.8609 23.6688C14.7609 23.5273 14.6129 23.427 14.4445 23.3867C14.2761 23.3465 14.0988 23.3689 13.9457 23.4498Z" fill="url(#pg-left)"/><path d="M48.8279 23.4498L62.4076 30.9421C62.5226 31.0079 62.6171 31.1045 62.6804 31.2211C62.7437 31.3376 62.7733 31.4695 62.7659 31.602C62.7585 31.7345 62.7144 31.8623 62.6385 31.971C62.5626 32.0798 62.4579 32.1652 62.3363 32.2178L33.8244 43.9726C33.7725 43.9949 33.7146 43.9994 33.6598 43.9855C33.6051 43.9715 33.5564 43.9398 33.5215 43.8953C33.4866 43.8508 33.4672 43.796 33.4666 43.7394C33.4659 43.6829 33.4839 43.6276 33.5178 43.5823L47.9128 23.6688C48.0128 23.5273 48.1608 23.427 48.3291 23.3867C48.4975 23.3465 48.6748 23.3689 48.8279 23.4498Z" fill="url(#pg-right)"/></g>
+      <g class="pre-line"><path d="M31.7826 44.1059L47.5277 22.3146C47.5718 22.2524 47.6003 22.1806 47.6109 22.1051L50.5274 0.425637C50.5366 0.354933 50.5254 0.283081 50.4951 0.218562C50.4648 0.154044 50.4167 0.0995511 50.3564 0.0615172C50.2962 0.0234833 50.2264 0.00349489 50.1552 0.00391267C50.084 0.00433045 50.0144 0.0251397 49.9546 0.0638777L32.0298 11.7902C31.7904 11.9474 31.5103 12.0312 31.224 12.0312C30.9377 12.0312 30.6576 11.9474 30.4182 11.7902L12.5291 0.085297C12.4694 0.0446467 12.3992 0.0223164 12.327 0.0210393C12.2547 0.0235025 12.1842 0.0448272 12.1226 0.0829146C12.0609 0.12095 12.012 0.176696 11.9823 0.242909C11.9527 0.309121 11.9436 0.382738 11.9562 0.454195L15.1984 22.1123C15.2105 22.1859 15.2389 22.2558 15.2816 22.317L31.0315 44.1131C31.0765 44.17 31.1338 44.2159 31.1992 44.2472C31.2646 44.2785 31.3363 44.2944 31.4088 44.2937C31.4813 44.293 31.5526 44.2757 31.6174 44.2432C31.6822 44.2107 31.7387 44.1637 31.7826 44.1059Z" pathLength="1" style="--d:0.15s"/><path d="M13.9457 23.4498L0.366059 30.9421C0.250988 31.0079 0.156506 31.1045 0.0932086 31.2211C0.0299112 31.3376 0.00030109 31.4695 0.00770624 31.602C0.0151114 31.7345 0.0592361 31.8623 0.135129 31.971C0.211022 32.0798 0.315688 32.1652 0.437373 32.2178L28.9611 43.9726C29.013 43.9938 29.0704 43.9975 29.1246 43.9833C29.1788 43.969 29.2269 43.9375 29.2618 43.8935C29.2966 43.8495 29.3162 43.7954 29.3177 43.7393C29.3192 43.6832 29.3025 43.6281 29.2701 43.5823L14.8609 23.6688C14.7609 23.5273 14.6129 23.427 14.4445 23.3867C14.2761 23.3465 14.0988 23.3689 13.9457 23.4498Z" pathLength="1" style="--d:0.27s"/><path d="M48.8279 23.4498L62.4076 30.9421C62.5226 31.0079 62.6171 31.1045 62.6804 31.2211C62.7437 31.3376 62.7733 31.4695 62.7659 31.602C62.7585 31.7345 62.7144 31.8623 62.6385 31.971C62.5626 32.0798 62.4579 32.1652 62.3363 32.2178L33.8244 43.9726C33.7725 43.9949 33.7146 43.9994 33.6598 43.9855C33.6051 43.9715 33.5564 43.9398 33.5215 43.8953C33.4866 43.8508 33.4672 43.796 33.4666 43.7394C33.4659 43.6829 33.4839 43.6276 33.5178 43.5823L47.9128 23.6688C48.0128 23.5273 48.1608 23.427 48.3291 23.3867C48.4975 23.3465 48.6748 23.3689 48.8279 23.4498Z" pathLength="1" style="--d:0.39s"/></g>
+      <g class="pre-pts"><rect x="30.6" y="43.4" width="1.6" height="1.6" style="--d:0.70s"/><rect x="11.5" y="-0.7" width="1.6" height="1.6" style="--d:0.77s"/><rect x="49.5" y="-0.7" width="1.6" height="1.6" style="--d:0.84s"/><rect x="-0.7" y="30.8" width="1.6" height="1.6" style="--d:0.91s"/><rect x="61.9" y="30.8" width="1.6" height="1.6" style="--d:0.98s"/><rect x="30.4" y="11.2" width="1.6" height="1.6" style="--d:1.05s"/><rect x="14.4" y="21.4" width="1.6" height="1.6" style="--d:1.12s"/><rect x="46.8" y="21.4" width="1.6" height="1.6" style="--d:1.19s"/></g>
+    </svg>
+  </div>
+  <p class="pre-tag">Reserva, vende y factura desde un solo sistema.</p>
+  <div class="pre-info mono">
+    <dl>
+      <dt>Tipo</dt><dd>Software en la nube</dd>
+      <dt>Módulos</dt><dd>PMS · ERP · POS</dd>
+      <dt>Hecho en</dt><dd>Colombia</dd>
+    </dl>
+    <ol>
+      <li style="--n:0">001 Sincronizando reservas</li>
+      <li style="--n:1">002 Cuadrando la caja</li>
+      <li style="--n:2">003 Actualizando inventario</li>
+      <li style="--n:3">004 Conectando con la DIAN</li>
+      <li style="--n:4">005 Listo</li>
+    </ol>
+  </div>
 </div>
 
 <!-- ============ HEADER ============ -->
@@ -568,34 +587,50 @@ const wa = 'https://api.whatsapp.com/send/?phone=573166973362&text=Hola,+me+gust
   const watchReveals = () => $$('.split, .rv').forEach(el => io.observe(el));
 
   /* ---------- preloader ---------- */
-  const pre = $('#pre'), panels = $('#pre-panels');
+  const pre = $('#pre');
   const seen = document.documentElement.classList.contains('seen');
   if (seen || reduce) {
-    pre?.remove(); panels?.remove(); watchReveals();
+    pre?.remove(); watchReveals();
   } else {
-    const n = $('#pre-n'), bar = $('#pre-bar'), task = $('#pre-task');
-    const tasks = ['Sincronizando reservas…', 'Cuadrando la caja…', 'Actualizando inventario…', 'Enviando facturas a la DIAN…'];
-    let loaded = false;
+    // El logo se traza con líneas guía, una línea de progreso sube y lo va rellenando; al terminar vuela al logo del menú.
+    const logo = $('#pre-logo') as unknown as SVGSVGElement, fill = $('#pre-fill'), scan = $('#pre-scan'), n = $('#pre-n'), ry = $('#pre-y');
+    let loaded = document.readyState === 'complete';
     addEventListener('load', () => (loaded = true));
-    const t0 = performance.now(), MIN = 1900;
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    scrollTo(0, 0);
+    const t0 = performance.now(), WAIT = 1050, MIN = 1400, MAX = 4000;
     const tick = (t: number) => {
-      const el = t - t0;
-      let p = Math.min(el / MIN, loaded ? 1 : 0.92);
-      p = 1 - Math.pow(1 - p, 2.2);
-      const v = Math.round(p * 100);
-      n.textContent = String(v);
-      bar.style.width = v + '%';
-      task.textContent = tasks[Math.min(tasks.length - 1, Math.floor(p * tasks.length))];
-      if (v < 100) requestAnimationFrame(tick);
-      else {
+      const el = t - t0 - WAIT;
+      if (el < 0) { requestAnimationFrame(tick); return; }
+      scan.classList.add('on');
+      let p = Math.min(el / MIN, loaded || el > MAX ? 1 : 0.92);
+      p = 1 - Math.pow(1 - p, 2);
+      const y = 45 - p * 46;
+      fill.setAttribute('y', String(y));
+      const r = logo.getBoundingClientRect();
+      const sy = r.top + (y / 45) * r.height;
+      scan.style.transform = `translateY(${sy}px)`;
+      n.textContent = Math.round(p * 100) + '%';
+      ry.textContent = 'Y: ' + String(Math.max(0, Math.round(sy))).padStart(3, '0') + ' PX';
+      if (p < 1) { requestAnimationFrame(tick); return; }
+      pre.classList.add('done');
+      setTimeout(() => {
+        const img = document.querySelector('.nav-logo img');
+        const b = logo.getBoundingClientRect();
+        if (img) {
+          const i = img.getBoundingClientRect();
+          const s = (i.height * 63 / 45) / b.width;
+          logo.style.transform = `translate(${i.left - b.left}px, ${i.top - b.top}px) scale(${s})`;
+        }
         pre.classList.add('out');
-        panels.classList.add('run');
-        setTimeout(() => { pre.remove(); watchReveals(); }, 520);
-        setTimeout(() => panels.remove(), 1400);
-        try { sessionStorage.setItem('k-pre', '1'); } catch (e) {}
-      }
+        watchReveals();
+      }, 450);
+      setTimeout(() => pre.remove(), 1500);
+      try { sessionStorage.setItem('k-pre', '1'); } catch (e) {}
     };
     requestAnimationFrame(tick);
+    // Seguro: si el navegador pausa las animaciones, la página no se queda tapada.
+    setTimeout(() => { if (pre.isConnected && !pre.classList.contains('done')) { pre.remove(); watchReveals(); } }, 7000);
   }
 
   /* ---------- hero: producto en vivo ---------- */
