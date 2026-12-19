@@ -4,11 +4,11 @@
 interface Props {
   glyph: string;        // contenido SVG en un viewBox 0 0 24 24, en trazo
   color: string;        // color del software, p. ej. "var(--pms)"
-  ink?: string;         // color del glifo; blanco por defecto (azul marino en colores claros)
+  ink?: string;         // color del glifo; azul marino por defecto (los colores de software son claros)
   size?: string;        // tamaño CSS, p. ej. "48px" o ".8em"
   class?: string;
 }
-const { glyph, color, ink = '#fff', size = '48px', class: cls = '' } = Astro.props;
+const { glyph, color, ink = 'var(--navy)', size = '48px', class: cls = '' } = Astro.props;
 ---
 <span class={`gi ${cls}`} style={`--c:${color};--gl:${ink};--s:${size}`} aria-hidden="true">
   <i class="gi-back"></i>

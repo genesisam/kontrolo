@@ -69,7 +69,7 @@ const comparativa = [
               <p class="mega-label">Productos Kontrolo</p>
               {productos.map(p => (
                 <a class="mega-item" href={p.href} style={`--c:${p.c}`}>
-                  <GlassIcon glyph={duo[p.k].line} color={p.c} ink={p.c === 'var(--erp)' ? 'var(--navy)' : '#fff'} size="46px" />
+                  <GlassIcon glyph={duo[p.k].line} color={p.c} size="46px" />
                   <span class="mega-txt"><b>{p.t}</b><small>{p.d}</small></span>
                 </a>
               ))}
@@ -96,7 +96,7 @@ const comparativa = [
               <p class="mega-label">Recursos</p>
               {recursos.map(p => (
                 <a class="mega-item" href={p.href} style={`--c:${p.c}`}>
-                  <GlassIcon glyph={duo[p.k].line} color={p.c} ink={p.c === 'var(--erp)' ? 'var(--navy)' : '#fff'} size="46px" />
+                  <GlassIcon glyph={duo[p.k].line} color={p.c} size="46px" />
                   <span class="mega-txt"><b>{p.t}</b><small>{p.d}</small></span>
                 </a>
               ))}
@@ -105,7 +105,7 @@ const comparativa = [
               <p class="mega-label">Comparativa</p>
               {comparativa.map(p => (
                 <a class="mega-item" href={p.href} style={`--c:${p.c}`}>
-                  <GlassIcon glyph={duo[p.k].line} color={p.c} ink={p.c === 'var(--erp)' ? 'var(--navy)' : '#fff'} size="46px" />
+                  <GlassIcon glyph={duo[p.k].line} color={p.c} size="46px" />
                   <span class="mega-txt"><b>{p.t}</b><small>{p.d}</small></span>
                 </a>
               ))}

@@ -290,7 +290,7 @@ html.nav-lock{overflow:hidden}
 .uc-dian{background:var(--blue);padding:.8em}
 .uc-dian .uc-btn{background:var(--erp)}
 .uc-pos{background:#ffd9cc;padding:.8em}
-.uc-pos .uc-btn{background:var(--pos);color:#fff}
+.uc-pos .uc-btn{background:var(--pos);color:var(--navy)}
 .uc-list{list-style:none;margin:.3em 0 0;padding:0;display:flex;flex-direction:column;gap:.35em;font-size:.95em}
 .uc-list li,.uc-tot{display:flex;justify-content:space-between;gap:1em}
 .uc-tot{border-top:1px dashed var(--line);padding-top:.5em;margin-top:.2em;font-weight:600}
@@ -298,7 +298,7 @@ html.nav-lock{overflow:hidden}
 /* ---------- Reserva / Vende / Factura ---------- */
 .verbs{padding:clamp(80px,12vw,160px) 24px;text-align:center}
 .verbs-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;align-items:center;gap:.08em;font:600 clamp(56px,9vw,136px)/1.08 var(--head);letter-spacing:-.035em}
-.verbs-list li{display:flex;align-items:center;gap:.26em;color:var(--ink)}
+.verbs-list li{display:flex;align-items:center;gap:.26em;color:var(--navy)}
 .verbs-sub{margin:40px auto 0;max-width:44ch;font-size:clamp(17px,1.4vw,20px);color:var(--muted,#55607a)}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 
@@ -445,7 +445,7 @@ html.nav-lock{overflow:hidden}
 .end-grid,.end-bottom{max-width:var(--wrap);margin:0 auto;padding-inline:24px}
 .end-grid{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:32px;padding-top:72px;padding-bottom:96px}
 .end-logo img{height:32px;width:auto}
-.end h4{font:500 14px/1 var(--body);color:rgba(255,255,255,.45);margin:0 0 14px}
+.end h4{font:500 14px/1 var(--body);color:rgba(255,255,255,.66);margin:0 0 14px}
 .end ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
 .end-foot a{color:rgba(255,255,255,.88);text-decoration:none;font-size:15px;transition:color .2s}
 .end-foot a:hover{color:#fff}
@@ -454,8 +454,8 @@ html.nav-lock{overflow:hidden}
 .end-social a{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;color:rgba(255,255,255,.6)}
 .end-social a:hover{background:rgba(255,255,255,.08);color:#fff}
 .end-social svg{width:18px;height:18px}
-.end-legal{display:flex;gap:20px;flex-wrap:wrap;font-size:13px;color:rgba(255,255,255,.45)}
-.end-legal a{font-size:13px;color:rgba(255,255,255,.45)}
+.end-legal{display:flex;gap:20px;flex-wrap:wrap;font-size:13px;color:rgba(255,255,255,.66)}
+.end-legal a{font-size:13px;color:rgba(255,255,255,.66)}
 
 /* ==========================================================================
    FOOTER
